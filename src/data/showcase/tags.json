@@ -1,0 +1,104 @@
+[
+  {
+    "name": "CharacterPlatform",
+    "ja": "3Dキャラクターのプラットフォーム",
+    "en": "Platform for 3D models",
+    "color": "#2f62fc"
+  },
+  {
+    "name": "Metaverse",
+    "ja": "メタバース",
+    "en": "Metaverse",
+    "color": "#4267b2"
+  },
+  {
+    "name": "UsingInternally",
+    "ja": "内部でVRMを使っている",
+    "en": "Using VRM internally",
+    "color": "#42b2a3"
+  },
+  {
+    "name": "CharacterCreation",
+    "ja": "Vrm作成(キャラメイクツール)",
+    "en": "MakeVrm(Character maker)",
+    "color": "#127f82"
+  },
+  {
+    "name": "ImporterExporter",
+    "ja": "プラグイン",
+    "en": "Plugin",
+    "color": "#21731b"
+  },
+  {
+    "name": "Game",
+    "ja": "ゲーム",
+    "en": "Game",
+    "color": "#f34545"
+  },
+  {
+    "name": "Streaming",
+    "ja": "配信ツール",
+    "en": "Live streaming tool",
+    "color": "#801cea"
+  },
+  {
+    "name": "Photography",
+    "ja": "撮影",
+    "en": "Photography",
+    "color": "#73df45"
+  },
+  {
+    "name": "MotionCapture",
+    "ja": "モーションキャプチャー",
+    "en": "MotionCapture",
+    "color": "#ffb300"
+  },
+  {
+    "name": "Animation",
+    "ja": "アニメーション",
+    "en": "Animation",
+    "color": "#fe6829"
+  },
+  {
+    "name": "WebBrowser",
+    "ja": "ウェブブラウザー",
+    "en": "WebBrowser",
+    "color": "#ffcfc3"
+  },
+  {
+    "name": "Viewer",
+    "ja": "ビューワー",
+    "en": "Viewer",
+    "color": "#ed62ff"
+  },
+  {
+    "name": "VrmAnimation",
+    "ja": "Vrmアニメーション",
+    "en": "VrmAnimation",
+    "color": "#8c2f00"
+  },
+  {
+    "name": "Vrm10",
+    "ja": "Vrm-1.0",
+    "en": "Vrm-1.0",
+    "color": "#8c2f00"
+  },
+  {
+    "name": "FaceTracking",
+    "ja": "フェイストラッキング",
+    "en": "FaceTracking",
+    "color": "#ffb300"
+  },
+  {
+    "name": "VrmHelper",
+    "ja": "Vrm作成(Baseモデルが必要)",
+    "en": "VrmMakeHelper(Requires base model)",
+    "color": "#127f82"
+  },
+  {
+    "name": "Other",
+    "ja": "その他",
+    "en": "Other",
+    "color": "#6b6b6b"
+  }
+]

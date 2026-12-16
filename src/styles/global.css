@@ -144,3 +144,27 @@ main h1 { margin-top: 0.5rem; line-height: 1.3; }
 /* 本文の無い目次ページに出す、配下のページの一覧 */
 .child-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.6rem; list-style: none; padding: 0; }
 .child-list li { border: 1px solid var(--border); border-left: 4px solid var(--key); border-radius: 6px; padding: 0.6rem 0.8rem; }
+
+/* ShowCase（src/components/showcase/ShowCase.vue） */
+.showcase { max-width: 90rem; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+.sc-filters { border: 1px solid var(--border); border-radius: 8px; padding: 0.8rem 1rem; margin: 1rem 0 1.5rem; }
+.sc-filter-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.2rem; }
+.sc-filter-head h2 { margin: 0; font-size: 1.1rem; }
+.sc-count { color: var(--fg-muted); }
+.sc-clear { margin-left: auto; }
+.sc-filters fieldset { border: none; margin: 0.6rem 0 0; padding: 0; }
+.sc-filters legend { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.2rem; }
+.sc-checks { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; list-style: none; margin: 0; padding: 0; font-size: 0.9rem; }
+.sc-search { margin-top: 0.8rem; width: min(24rem, 100%); padding: 0.35rem 0.6rem; }
+.sc-dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; margin-left: 0.35rem; vertical-align: 0.05em; }
+.sc-noresult { text-align: center; font-size: 1.1rem; color: var(--fg-muted); }
+.sc-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1.2rem; list-style: none; padding: 0; }
+.sc-card { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--bg); }
+.sc-image { aspect-ratio: 570 / 270; background: var(--bg-soft); }
+.sc-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sc-body { padding: 0.6rem 0.9rem; flex: 1; }
+.sc-body h3 { margin: 0 0 0.3rem; font-size: 1.05rem; }
+.sc-desc { font-size: 0.88rem; overflow-wrap: anywhere; }
+.sc-desc ul { margin: 0.2rem 0; padding-left: 1.2rem; }
+.sc-labels { display: flex; flex-wrap: wrap; gap: 0.3rem; list-style: none; margin: 0; padding: 0 0.9rem 0.6rem; font-size: 0.78rem; }
+.sc-labels a { display: inline-block; padding: 0.05rem 0.5rem; border: 1px solid var(--border); border-radius: 999px; color: var(--fg); text-decoration: none; }

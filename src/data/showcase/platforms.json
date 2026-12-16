@@ -1,0 +1,47 @@
+[
+  {
+    "name": "Windows",
+    "label": "Windows",
+    "color": "#888888"
+  },
+  {
+    "name": "macOS",
+    "label": "macOS",
+    "color": "#888888"
+  },
+  {
+    "name": "Android",
+    "label": "Android",
+    "color": "#888888"
+  },
+  {
+    "name": "iOS",
+    "label": "iOS",
+    "color": "#888888"
+  },
+  {
+    "name": "WebBrowser",
+    "label": "WebBrowser",
+    "color": "#888888"
+  },
+  {
+    "name": "WindowsVR",
+    "label": "WindowsVR(stream or oculus)",
+    "color": "#888888"
+  },
+  {
+    "name": "MetaQuest",
+    "label": "MetaQuest",
+    "color": "#888888"
+  },
+  {
+    "name": "Linux",
+    "label": "Linux",
+    "color": "#888888"
+  },
+  {
+    "name": "WebXR",
+    "label": "WebXR",
+    "color": "#888888"
+  }
+]

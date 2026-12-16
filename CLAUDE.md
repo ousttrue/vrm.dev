@@ -23,7 +23,8 @@ VRM の公式ドキュメントサイト vrm.dev を、Docusaurus から Astro �
   4. 開発(UniVRM)（API、UniGLTF、エラー、リリース情報）
 - 旧 blog は削除し、移行しない。旧 blog の URL はトップページへリダイレクトする。
 - リリースノートは移行しない。GitHub Releases へのリンクに切り替え、旧リリースノートの URL は対応する GitHub Releases のページへリダイレクトする。
-- ShowCase は掲載内容を完全に引き継ぐ（機能ではなく内容）。旧 `src/data/users.ts`・`tags.ts` のデータを移し、画面は Astro のページ＋Vue で作り直す。移行前後で件数と中身を突き合わせる（移行時点で 178 件）。
+- ShowCase は掲載内容を完全に引き継ぐ（機能ではなく内容）。旧 `src/data/users.ts`・`tags.ts`・`platforms.ts` を `scripts/convert-showcase.mjs` で `src/data/showcase/*.json` に移し、画面は Astro のページ（`src/pages/showcase.astro`）＋Vue（`src/components/showcase/ShowCase.vue`）で作り直した。移行時点で 186 件（以前の「178 件」は数え間違い。公開中の旧ページも 186 件）。変換スクリプトは旧データとの突き合わせもする。旧ページとはタイトルと表示順が全件一致することを確認済み。
+- ShowCase のデータはタグ・プラットフォームを名前の配列で持つ。旧サイトのクエリ（`?flags=<数値>`、`?operator=AND`、`?name=`、`?platform=<数値>`）はそのまま使える（`src/data/showcase/flags.ts`）。説明文の Markdown は、インラインコード・リンク・改行・箇条書きだけを自前で HTML にする。
 - 英語版：既存の英訳は使わない。日本語版の完成後に改めて翻訳する。ただしディレクトリと設定は最初から英語版を置ける形にする。
 
 ## ディレクトリと多言語
@@ -75,7 +76,7 @@ VRM の公式ドキュメントサイト vrm.dev を、Docusaurus から Astro �
 
 1. 下準備：旧サイトの全 URL 一覧を保存し、Astro と依存を監査する（済み：`urls/`、`audit/2026-12-16-astro.md`）。
 2. 試作：ドキュメント用のレイアウト（サイドバー、目次、言語の切り替え）を作り、VRM 1.0 仕様と UniVRM 1.0（計 29 ページ）を移す。キーカラー、注記、キャプション、独自部品、検索、`/en/` を置ける構成を確認する。
-3. 日本語版の本移行：リリースノートを除く 158 ページと ShowCase 全件を移し、リダイレクト HTML を生成し、GitHub Pages のデプロイを Astro 用に差し替える。vrm.dev.en はアーカイブする。
+3. 日本語版の本移行：リリースノートを除く 158 ページと ShowCase 全件（186 件）を移し、リダイレクト HTML を生成し、GitHub Pages のデプロイを Astro 用に差し替える。vrm.dev.en はアーカイブする。
 4. デザインの仕上げ：トップページ（目的別の入口）、キーカラー、ShowCase の外観。
 5. 英訳：新しい日本語版から訳し、`src/content/docs/en/` に置く。よく読まれるページから進める。
 
