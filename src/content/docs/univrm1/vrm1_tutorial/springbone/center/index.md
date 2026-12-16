@@ -4,7 +4,8 @@ sourcePath: "docs/univrm1/vrm1_tutorial/springbone/center.md"
 ---
 SpringBoneにはCenterというプロパティが存在し、設定することで揺れを制御することができます。
 
-Centerは、SpringBoneそれぞれに設定することができる、揺れの計算を行う際の相対的な原点を示すプロパティです。
+Centerは、Spring（SpringBone の揺れものの単位）ごとに設定できる、揺れの計算を行う際の相対的な原点を示すプロパティです。
+正式仕様では [Center Space](https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_springBone-1.0/README.ja.md#center-space) として定義されています。
 Centerが設定されていない場合、SpringBoneはワールド座標の原点を基準として揺れを計算します。
 アプリケーションの実装によっては、ワールド原点ではなく、シーン内の特定のオブジェクトやVRMモデルのルートを基準として揺れが計算されることがあります。
 
@@ -24,6 +25,12 @@ VRMモデルのルート直下にCenterとなる空のGameObjectを作成しま�
 
 ![モデルのルート直下にCenterとなる空のGameObjectを作成](./center_root_empty.jpg)
 
-VRMモデルのルートにある `VRMInstance` コンポーネントの `Spring Bone > Springs` よりSpringBoneの一覧を開き、SpringBoneごとの `Center` に上で作成した空のGameObjectを設定します。
+VRMモデルのルートにある `Vrm10Instance` コンポーネントの Inspector で `Springs` ボタンを押し、`VRM10Springs` ウィンドウを開きます。
+Spring を選び、`Center` に上で作成した空のGameObjectを設定します。設定は Spring ごとに行います。
+操作の詳細は [SpringBone の設定](/univrm1/vrm1_tutorial/springbone/) を参照してください。
 
-![SpringBoneごとのCenterに空のGameObjectを設定](./center_root_specify.jpg)
+![SpringごとのCenterに空のGameObjectを設定（旧版の画面）](./center_root_specify.jpg)
+
+:::note[照合した版]
+UniVRM v0.131.5 のソース（`Vrm10InstanceEditor.cs`、`Vrm10SpringsWindow.cs`、`Vrm10InstanceSpringBone.cs`）と照合しました。画像は旧版の画面で、v0.131.5 では Springs の一覧は `Vrm10Instance` の Inspector ではなく、`VRM10Springs` ウィンドウで編集します。
+:::

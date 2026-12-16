@@ -20,21 +20,24 @@ Task<RuntimeGltfInstance> GltfUtility.LoadAsync(
   string path,
   IAwaitCaller awaitCaller = null,
   IMaterialDescriptorGenerator materialGenerator = null
-) `
+)
 ```
 
 ### awaitCaller: 非同期の制御
 
-`await` しない場合は以下のようにしてください。
-`ImmediateCaller` により内部の await が即時実行されるので、
-完了済みの Task が返ります。
+`awaitCaller` を省略すると、警告を出したうえで `ImmediateCaller` を使います。
+Play 中は、処理を複数フレームに分ける `RuntimeOnlyAwaitCaller` の指定が推奨されています。
+各実装の違いは [UniGLTF.IAwaitCaller](/api/runtime-import/UniGLTF_IAwaitCaller/) を参照してください。
 
 ```cs
-var task = GltfUtility.LoadAsync(path, new ImmediateCaller());
-var gltf = task.Value;
+RuntimeGltfInstance instance = await GltfUtility.LoadAsync(path, awaitCaller: new RuntimeOnlyAwaitCaller());
+instance.ShowMeshes();
 ```
 
-### `advanced` materialGenerator
+### materialGenerator（上級者向け）
+
+マテリアルの作り方を差し替えるときに指定します。
+例は [CustomMaterial の作り方](/api/material/make_custom_material/) を参照してください（VRM-1.0 向けの説明ですが、`IMaterialDescriptorGenerator` は共通です）。
 
 ## LoadBytesAsync
 
@@ -51,3 +54,7 @@ Task<RuntimeGltfInstance> GltfUtility.LoadBytesAsync(
   IMaterialDescriptorGenerator materialGenerator = null
 )
 ```
+
+:::note[照合した版]
+署名と `awaitCaller` の既定値は UniVRM v0.131.5 の `Packages/UniGLTF/Runtime/UniGLTF/IO/GltfUtility.cs` と照合しました。コード例はコンパイルしていません。
+:::

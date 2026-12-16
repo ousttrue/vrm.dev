@@ -30,7 +30,7 @@ VRM-1.0 を扱うには、次の 2 つのパッケージが必要です。
 - `com.vrmc.gltf`（UniGLTF）
 - `com.vrmc.vrm`（VRM-1.0）
 
-unitypackage の場合は `VRM-0.XXX.X-YYYY.unitypackage` に両方が入っています。
+unitypackage の場合は `VRM-0.XXX.X_YYYY.unitypackage`（[インストール](/univrm1/install/) を参照） に両方が入っています。
 詳しくは [Install](/univrm1/install/) を見てください。
 
 導入できると、Unity のメニューに `VRM1` が現れます。
