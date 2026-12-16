@@ -673,4 +673,4 @@ old	action	new	source	title	note
 /vrma/openxr/	page	/vrma/openxr/	docs/vrma/openxr.md		
 /vrma/univrm-vrma/vrma-export/	page	/vrma/univrm-vrma/vrma-export/	docs/vrma/univrm-vrma/vrma-export.md		
 /vrma/univrm-vrma/vrma-import/	page	/vrma/univrm-vrma/vrma-import/	docs/vrma/univrm-vrma/vrma-import.md		
-/vrma/vrma-application/	redirect	/showcase/?flags=2			VRMA 対応アプリの一覧は ShowCase の「Vrmアニメーション」タグの絞り込みに統合
+/vrma/vrma-application/	redirect	/showcase/?flags=2			VRMA 対応アプリの一覧は ShowCase の「Vrma形式」タグの絞り込みに統合
