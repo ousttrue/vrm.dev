@@ -53,7 +53,7 @@ VRM の公式ドキュメントサイト vrm.dev を、Docusaurus から Astro �
 - 検索は Pagefind を使う。ビルド後に Pagefind で `dist/` の索引を作り、Pagefind 同梱の UI を使う。旧サイトの検索プラグイン（easyops-cn）は移さない。
 - 旧 frontmatter の `aliases`（旧 URL）は、リダイレクト HTML の生成元に使ってから削除する。
 - 変換は手作業でなくスクリプトで行い、スクリプトはリポジトリに残す（`scripts/convert.mjs`）。
-- 試作の段階では、ページの URL は旧サイトと同じパス（例: `/vrm1/`、`/univrm1/install/`。末尾は `/`）にしている。サイト内の絶対リンクは、変換時に末尾を `/` にそろえる。
+- 新サイトの URL は、URL 対応表 `urls/url-map.tsv` が正本（説明は `urls/README.md`）。上部メニューの区分とは切り離す（区分は仮のもので、まだ変わる）。初版は旧 URL と同じパス。変換スクリプトはこの表を見て、出力先と本文中のサイト内リンクを決める。対応表は手で直す（`scripts/seed-url-map.mjs` は初版を作っただけ）。
 - 旧サイトの全 URL 一覧は `urls/old-urls.tsv`（`scripts/crawl-old-site.mjs` で、公開中のサイトの sitemap とリンクをたどって作成。説明は `urls/README.md`）。旧リポジトリの `scripts/dump_url.py` は Docusaurus 以前の構成向けで使えない。この一覧と新 URL の対応表を持ち、公開後に旧 URL を全件チェックする。
 
 ## 外部パッケージの扱い（組織ルール）
@@ -78,9 +78,9 @@ VRM の公式ドキュメントサイト vrm.dev を、Docusaurus から Astro �
 
 ## 構成
 
-- `src/content/docs/`：変換したページ。`src/content.config.ts` のスキーマで `title` を必須にしている。id はファイルのパス（拡張子なし、大文字小文字はそのまま）。
+- `src/content/docs/`：変換したページ。手で編集せず、変換スクリプトで作り直す（本移行が終わって旧サイトを手放すまで）。`<URL のパス>/index.md(x)` の形で置く。`src/content.config.ts` のスキーマで `title` を必須にしている。id はファイルのパス（拡張子なし、大文字小文字はそのまま）。
 - `src/pages/[...slug].astro`：全ページの出力。英語を有効にすると、訳の無いページは日本語ページを「未翻訳」のお知らせ付きで `/en/` 以下に出す（その言語の検索索引には入れない）。
-- `src/sidebar.ts`：上部メニューの 4 区分とサイドバーの定義。ページはタイトルを表示し、区分やグループのラベルは日英で持つ。
+- `src/sidebar.ts`：上部メニューの 4 区分とサイドバーの定義。ページは URL（ロケールの接頭辞なし）で指し、タイトルを表示する。区分やグループのラベルは日英で持つ。
 - `src/lib/docs.ts`：id から URL・言語・キーカラーを決める。キーカラーはパスの先頭（`vrm1`・`vrma`・`univrm1` → オレンジ、`vrm`・`univrm` → 青、`gltf` → 緑）で決まる。
 - `src/i18n/ui.ts`：画面上の文言（日英）と、公開する言語（`enabledLocales`）。英語を公開するときは、ここと `astro.config.mjs` の `i18n.locales` の両方に `en` を足す。
 - `src/markdown/`：Sätteri の mdast プラグイン。`callout.mjs`（注記）と `figure.mjs`（キャプション）。Markdown の `directive` 機能を有効にすると、本文中の `12:30` の `:30` のような文字列までテキスト指令として解釈される。`callout.mjs` は、それを元の文字列に戻す処理も持っている。
@@ -94,7 +94,7 @@ npm ci --ignore-scripts      # 依存のインストール（lockfile どおり�
 npm run dev                  # 開発サーバー
 npm run build                # dist/ へビルドし、続けて Pagefind で検索索引を作る
 npm run preview              # ビルド結果の確認（検索は build の後でしか動かない）
-node scripts/convert.mjs ../../vrm-c/vrm.dev [--static] vrm1 univrm1 ...   # 旧サイトから変換（対象は旧 docs/ からの相対パス）
+node scripts/convert.mjs ../../vrm-c/vrm.dev [--static] [docs/vrm1 ...]   # 旧サイトから変換（対象を省くと url-map の全ページ）
 ```
 
 - 旧サイトのリポジトリは `C:/ghq/github.com/vrm-c/vrm.dev` に clone してある。

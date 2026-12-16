@@ -3,7 +3,7 @@
 import Header from '../components/Header.astro';
 import { sections } from '../sidebar';
 import { t, defaultLocale } from '../i18n/ui';
-import { urlOf } from '../lib/docs';
+import { localizeUrl } from '../lib/docs';
 import '../styles/global.css';
 
 const locale = defaultLocale;
@@ -21,7 +21,7 @@ const locale = defaultLocale;
       <h1>VRM</h1>
       <ul class="cards">
         {sections.filter((s) => s.link).map((s) => (
-          <li><a class={`card-${s.id}`} href={urlOf(s.link, locale)}>{s.label[locale]}</a></li>
+          <li><a class={`card-${s.id}`} href={localizeUrl(s.link, locale)}>{s.label[locale]}</a></li>
         ))}
       </ul>
     </div>

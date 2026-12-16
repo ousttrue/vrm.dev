@@ -2,29 +2,29 @@
 // 上部の帯：サイト名、4 区分のメニュー、検索。
 import { sections, type Section } from '../sidebar';
 import { t, enabledLocales, localeNames, type Locale } from '../i18n/ui';
-import { urlOf } from '../lib/docs';
+import { localizeUrl } from '../lib/docs';
 
 interface Props {
   locale: Locale;
   current?: Section;
-  /** 表示中のページの id（言語の切り替え先を作るのに使う）。 */
-  baseId?: string;
+  /** 表示中のページの URL（ロケールの接頭辞なし。言語の切り替え先を作るのに使う）。 */
+  pageUrl?: string;
 }
-const { locale, current, baseId = 'index' } = Astro.props;
+const { locale, current, pageUrl = '/' } = Astro.props;
 ---
 <header class="site-header">
-  <a class="site-title" href={urlOf('index', locale)}>{t(locale, 'site.title')}</a>
+  <a class="site-title" href={localizeUrl('/', locale)}>{t(locale, 'site.title')}</a>
   <nav class="top-menu" aria-label={t(locale, 'sidebar.label')}>
     <ul>
       {sections.filter((s) => s.link).map((s) => (
-        <li><a href={urlOf(s.link, locale)} aria-current={s.id === current?.id ? 'true' : undefined}>{s.label[locale]}</a></li>
+        <li><a href={localizeUrl(s.link, locale)} aria-current={s.id === current?.id ? 'true' : undefined}>{s.label[locale]}</a></li>
       ))}
     </ul>
   </nav>
   {enabledLocales.length > 1 && (
     <nav class="lang" aria-label={t(locale, 'lang.label')}>
       {enabledLocales.map((l) => (
-        <a href={urlOf(baseId, l)} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined}>{localeNames[l]}</a>
+        <a href={localizeUrl(pageUrl, l)} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined}>{localeNames[l]}</a>
       ))}
     </nav>
   )}

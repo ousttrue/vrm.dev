@@ -1,7 +1,7 @@
 // ページの id・URL・言語・キーカラーの対応。
 import { defaultLocale, type Locale } from '../i18n/ui';
 
-/** id（src/content/docs からの相対パス、拡張子なし）から、ロケール接頭辞を除いた id と言語を得る。 */
+/** id（src/content/docs からの相対パス、拡張子なし。変換スクリプトは `<URL のパス>/index` で出力する）から、ロケール接頭辞を除いた id と言語を得る。 */
 export function splitLocale(id: string): { locale: Locale; baseId: string } {
   if (id === 'en' || id.startsWith('en/')) return { locale: 'en', baseId: id.slice(3) || 'index' };
   return { locale: defaultLocale, baseId: id };
@@ -12,6 +12,11 @@ export function urlOf(baseId: string, locale: Locale = defaultLocale): string {
   const path = baseId.replace(/(^|\/)index$/, '');
   const prefix = locale === defaultLocale ? '/' : `/${locale}/`;
   return (prefix + path + '/').replace(/\/+/g, '/');
+}
+
+/** ロケールの接頭辞なしの URL（/a/b/）を、その言語の URL にする。 */
+export function localizeUrl(url: string, locale: Locale = defaultLocale): string {
+  return locale === defaultLocale ? url : `/${locale}${url}`;
 }
 
 /** ビルドの出力先のパス（getStaticPaths の slug）。トップは undefined。 */

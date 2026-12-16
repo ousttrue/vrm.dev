@@ -49,3 +49,35 @@
 
 - sitemap に無く、リンクをたどって見つかったページは、`/tags/` 以下、`/showcase/?platform=…` などのクエリ付き URL（28 件。ページとしては同じもの）、`/univrm/shaders/` など。
 - 画像などのファイル（`/images/…`、`/licenses/…`）はこの一覧に入れていない。新サイトでは旧 `static/` と同じパスで `public/` に置いている。
+
+# URL 対応表（url-map.tsv）
+
+旧 URL ごとに、新サイトでどう扱うかを決める表。**新サイトの URL はこの表が正本**。上部メニューやサイドバーの区分とは切り離してある（区分を組み替えても URL は変わらない）。
+
+- 変換スクリプト（`scripts/convert.mjs`）は、`action` が `page` の行を変換し、`new` の URL に出力する。本文中のサイト内リンクも、この表で新 URL に書き換える。
+- リダイレクト HTML と、公開後の旧 URL の全件チェックも、この表から作る（未実装）。
+- 初版は `scripts/seed-url-map.mjs` で作った。**以後は手で直す**（スクリプトを再実行すると手直しが消えるので、`--force` を付けない限り上書きしない）。
+- URL を変えたいときは、そのページの行の `new` を書き換え、旧 URL（`old`）はそのまま残す。旧 URL からは新 URL へ転送される。
+
+列：`old`（旧 URL）、`action`、`new`（新 URL か転送先）、`source`（変換元）、`note`。`action` は次の 4 つ。
+
+| action | 意味 | 件数（初版） |
+|---|---|---|
+| page | 新サイトのページになる | 161 |
+| redirect | `new` へ転送する | 490（初版 469） |
+| gone | 何もしない（旧サイトでも 404 だったリンク切れ） | 24 |
+| undecided | 未決（`note` に論点） | 0（初版 21） |
+
+初版の方針：
+
+- ドキュメント 158 ページは、新 URL を旧 URL と同じにした。ほかに ShowCase、トップページ、`/licenses/1.0/index.html` がページとして残る。
+- リリースノートは GitHub Releases の該当タグへ、blog はトップへ転送する。
+- 英語版（`/en/…`）は、英訳を始めるまで日本語の対応ページへ転送する。
+- aliases（旧々 URL）は、そのページの新 URL へ転送する（旧サイトでは 404 だったもの）。
+- Docusaurus はフォルダと同じ名前のファイル（`api/firstperson/firstperson.md`）を、フォルダの URL（`/api/firstperson/`）で出していた。対応表もそれに合わせている。
+
+初版の後に決めたこと（2026-12-16）：
+
+- `docs/release/` にあるリリースノート以外のページ（how_to_release、how_to_translation、unitypackage）は移さない。旧 URL はトップへ転送する。
+- タグのページ（`/tags/…`）はトップへ転送する。
+- 英語版だけのページ `/en/api/spring/spring_and_scaling/` はトップへ転送する。

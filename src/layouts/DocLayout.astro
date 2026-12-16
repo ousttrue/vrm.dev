@@ -8,7 +8,7 @@ import SidebarItems from '../components/SidebarItems.astro';
 import Toc from '../components/Toc.astro';
 import { sectionOf, flatten } from '../sidebar';
 import { t, type Locale } from '../i18n/ui';
-import { keyColorOf, splitLocale, urlOf } from '../lib/docs';
+import { keyColorOf, localizeUrl, splitLocale, urlOf } from '../lib/docs';
 import '../styles/global.css';
 
 interface Props {
@@ -21,14 +21,16 @@ interface Props {
 }
 const { title, baseId, locale, headings, untranslated } = Astro.props;
 
+// URL（ロケールの接頭辞なし）→ タイトル。その言語の訳があれば訳のタイトルを使う。
 const titles = new Map<string, string>();
 for (const e of await getCollection('docs')) {
   const { locale: l, baseId: b } = splitLocale(e.id);
-  if (l === locale || !titles.has(b)) titles.set(b, e.data.title);
+  if (l === locale || !titles.has(urlOf(b))) titles.set(urlOf(b), e.data.title);
 }
-const section = sectionOf(baseId);
+const pageUrl = urlOf(baseId);
+const section = sectionOf(pageUrl);
 const order = section ? flatten(section.items) : [];
-const i = order.indexOf(baseId);
+const i = order.indexOf(pageUrl);
 const prev = i > 0 ? order[i - 1] : undefined;
 const next = i >= 0 && i < order.length - 1 ? order[i + 1] : undefined;
 ---
@@ -40,13 +42,13 @@ const next = i >= 0 && i < order.length - 1 ? order[i + 1] : undefined;
     <link rel="icon" href="/favicon.ico" />
   </head>
   <body data-key-color={keyColorOf(baseId)}>
-    <Header locale={locale} current={section} baseId={baseId} />
+    <Header locale={locale} current={section} pageUrl={pageUrl} />
     <div class="doc-grid">
       <nav class="sidebar" aria-label={t(locale, 'sidebar.label')}>
         {section && (
           <>
             <p class="sidebar-section">{section.label[locale]}</p>
-            <SidebarItems items={section.items} titles={titles} current={baseId} locale={locale} />
+            <SidebarItems items={section.items} titles={titles} current={pageUrl} locale={locale} />
           </>
         )}
       </nav>
@@ -57,8 +59,8 @@ const next = i >= 0 && i < order.length - 1 ? order[i + 1] : undefined;
         <h1>{title}</h1>
         <div class="content"><slot /></div>
         <nav class="pager" data-pagefind-ignore>
-          {prev ? <a class="prev" href={urlOf(prev, locale)}>← {titles.get(prev) ?? prev}</a> : <span />}
-          {next ? <a class="next" href={urlOf(next, locale)}>{titles.get(next) ?? next} →</a> : <span />}
+          {prev ? <a class="prev" href={localizeUrl(prev, locale)}>← {titles.get(prev) ?? prev}</a> : <span />}
+          {next ? <a class="next" href={localizeUrl(next, locale)}>{titles.get(next) ?? next} →</a> : <span />}
         </nav>
       </main>
       <aside class="toc-column">

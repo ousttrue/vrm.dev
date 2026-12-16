@@ -2,11 +2,13 @@
 // サイドバーの項目を再帰的に描く。
 import type { SidebarItem } from '../sidebar';
 import type { Locale } from '../i18n/ui';
-import { urlOf } from '../lib/docs';
+import { localizeUrl } from '../lib/docs';
 
 interface Props {
   items: SidebarItem[];
+  /** URL → ページのタイトル */
   titles: Map<string, string>;
+  /** 表示中のページの URL（ロケールの接頭辞なし） */
   current: string;
   locale: Locale;
 }
@@ -20,7 +22,7 @@ const contains = (it: SidebarItem): boolean =>
     if (typeof it === 'string') {
       return (
         <li>
-          <a href={urlOf(it, locale)} aria-current={it === current ? 'page' : undefined}>{titles.get(it) ?? it}</a>
+          <a href={localizeUrl(it, locale)} aria-current={it === current ? 'page' : undefined}>{titles.get(it) ?? it}</a>
         </li>
       );
     }
@@ -32,7 +34,7 @@ const contains = (it: SidebarItem): boolean =>
         <details open={contains(it) || undefined}>
           <summary>
             {it.link
-              ? <a href={urlOf(it.link, locale)} aria-current={it.link === current ? 'page' : undefined}>{it.label[locale]}</a>
+              ? <a href={localizeUrl(it.link, locale)} aria-current={it.link === current ? 'page' : undefined}>{it.label[locale]}</a>
               : <span>{it.label[locale]}</span>}
           </summary>
           {it.items.length > 0 && <Astro.self items={it.items} titles={titles} current={current} locale={locale} />}
