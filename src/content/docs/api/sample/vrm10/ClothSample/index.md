@@ -36,6 +36,16 @@ SpringBone のランタイムを差し替える仕組みの例としても読め
 
 設定項目（stiffness、force、dragforce など）と未実装の項目の一覧は、同梱の [ClothWarp/README.md](https://github.com/vrm-c/UniVRM/blob/v0.131.5/Packages/VRM10/Samples~/ClothSample/ClothWarp/README.md) にあります。
 
+## 確認の手順
+
+`ClothViewer/ClothViewer.unity` を開いて Play し、画面のボタンから `.vrm` を読み込みます。
+
+- 読み込みは `Vrm10.LoadPathAsync` の `springboneRuntime` 引数に `ClothWarpRuntime`（または Job 版の `ClothWarpJobRuntime`）を渡して行います。揺れものの計算が、通常の SpringBone から布の実装に差し替わります。
+- モデルに Spring があれば、各 Spring の最初の Joint に `ClothWarpRoot` を付けます。Spring が無いモデルでは、ボーンの名前（`skirt` など）から布の候補を推測し、ColliderGroup も無ければ Humanoid のボーンに Collider を追加します。
+- モーションは BVH を読み込めます（Windows のビルドでは `.vrma` なども選べます）。
+
+関連：[SpringBone のランタイムの差し替え（IVrm10SpringBoneRuntime）](/api/springbone/vrm1/IVrm10SpringBoneRuntime/)、[Vrm10.LoadPathAsync](/api/runtime-import/UniVRM10_Vrm10/)
+
 :::note[照合した版]
 UniVRM v0.131.5 の `Packages/VRM10/package.json`、`Samples~/ClothSample` 以下のソースと README と照合しました。Unity での動作は確認していません。
 :::

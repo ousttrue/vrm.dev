@@ -34,3 +34,8 @@ Spring を選び、`Center` に上で作成した空のGameObjectを設定しま
 :::note[照合した版]
 UniVRM v0.131.5 のソース（`Vrm10InstanceEditor.cs`、`Vrm10SpringsWindow.cs`、`Vrm10InstanceSpringBone.cs`）と照合しました。画像は旧版の画面で、v0.131.5 では Springs の一覧は `Vrm10Instance` の Inspector ではなく、`VRM10Springs` ウィンドウで編集します。
 :::
+
+## 関連ページ
+
+- [VRMC_springBone](/vrm1/springbone/)：仕様上の Center の考え方（「Center」の節）
+- [SpringBone の設定](/univrm1/vrm1_tutorial/springbone/)：Spring・Joint・Collider の設定と、「調整の順番と確認方法」

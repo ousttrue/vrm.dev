@@ -4,6 +4,12 @@ sourcePath: "docs/vrma/vrma-application.md"
 ---
 [showcase](/showcase/?flags=2)
 
+:::tip[最新の一覧]
+VRMA に対応したアプリケーションの一覧は、[ShowCase の「Vrmアニメーション」タグの絞り込み](/showcase/?flags=2) を正本として更新しています。
+下のリストは旧サイトから引き継いだもので、ShowCase と内容が異なる場合は ShowCase を見てください。
+VRM Animation そのものの説明は [VRM Animation](/vrma/) にあります。
+:::
+
 :::caution
 
 VRM アニメーションの仕様を検討するにあたり、多くのアプリケーションに draft 仕様への対応にご協力いただきました。draft 版に対応したアプリケーションを利用する場合、正式版の仕様と動作が異なったり、想定通りの動作をしない場合があります。

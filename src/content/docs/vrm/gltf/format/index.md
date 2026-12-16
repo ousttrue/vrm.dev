@@ -34,6 +34,17 @@ VRM と 並用することが想定される他の glTF extension
 
 - https://github.com/vrm-c/vrm-specification/tree/master/specification/VRMC_vrm_animation-1.0
 
+## VRM 1.0 と VRM 0.x（旧版）の見分け方
+
+どちらも glb 形式で、拡張子は `.vrm` です。JSON チャンクの `extensions` で見分けます。
+
+| 版 | `extensionsUsed` に含まれる名前 | 判定に使う値 |
+| --- | --- | --- |
+| VRM 1.0 | `VRMC_vrm` | `extensions.VRMC_vrm.specVersion` が `"1.0"`（[VRMC_vrm の仕様バージョン](https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_vrm-1.0/README.ja.md#vrmc_vrm-の仕様バージョン)） |
+| VRM 0.x（旧版） | `VRM` | `extensions.VRM` がある（[0.x の Json拡張](https://github.com/vrm-c/vrm-specification/blob/master/specification/0.0/README.ja.md#json拡張)）。`extensions.VRM.specVersion` は `"0.0"` だが必須ではない |
+
+VRM 1.0 の変更点は [VRM-1.0の変更点](/vrm1/changed/) を参照してください。
+
 ## glb フォーマット概説
 
 :::note[仕様]
@@ -42,86 +53,82 @@ https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#glb-file-format-specif
 
 シーンヒエラルキーをJSONで記述するテキスト部と、画像や頂点配列を記録するバイナリ部の２つの部分からなります。
 
-`glTFヘッダ + JSON CHUNk + BINARY CHUNK`という構成です。
+`glTFヘッダ + JSON CHUNK + BINARY CHUNK`という構成です。
+数値はすべてリトルエンディアンです。最初のチャンクは JSON で、BINARY チャンクは無い場合もあります。
 
 ### glTFヘッダ部
 
 | 長さ | 内容           | 型    | 値     |
 | :--- | :------------- | :---- | :----- |
-| 4    |                | ascii | "glTF" |
-| 4    | gltfバージョン | int32 | 2      |
-| 4    | file size      | int32 |        |
+| 4    | magic          | ascii | "glTF" |
+| 4    | gltfバージョン | uint32 | 2      |
+| 4    | file size      | uint32 | ヘッダとすべてのチャンクを合わせた長さ |
 
 ### チャンク部
 
 | 長さ       | 内容       | 型       | 値                  |
 | :--------- | :--------- | :------- | :------------------ |
-| 4          | chunk size | int32    |                     |
+| 4          | chunk size | uint32   | chunk body の長さ   |
 | 4          | chunk type | ascii    | "JSON" or "BIN\x00" |
 | chunk size | chunk body | バイト列 |                     |
 
 ```python title="python3によるパース例"
-import struct
 import json
-
-class Reader:
-    def __init__(self, data: bytes)->None:
-        self.data = data
-        self.pos = 0
-
-    def read_str(self, size):
-        result = self.data[self.pos: self.pos + size]
-        self.pos += size
-        return result.strip()
-
-    def read(self, size):
-        result = self.data[self.pos: self.pos + size]
-        self.pos += size
-        return result
-
-    def read_uint(self):
-        result = struct.unpack('I', self.data[self.pos:self.pos + 4])[0]
-        self.pos += 4
-        return result
+import struct
+import sys
 
 
 def parse_glb(data: bytes):
-    reader = Reader(data)
-    magic = reader.read_str(4)
-    if  magic != b'glTF':
-        raise Exception(f'magic not found: #{magic}')
-
-    version = reader.read_uint()
+    """glb を JSON（dict）と BIN チャンク（bytes または None）に分ける"""
+    if len(data) < 12:
+        raise ValueError('glb header not found')
+    magic, version, length = struct.unpack_from('<4sII', data, 0)
+    if magic != b'glTF':
+        raise ValueError(f'magic not found: {magic!r}')
     if version != 2:
-        raise Exception(f'version:#{version} is not 2')
+        raise ValueError(f'version {version} is not 2')
+    if length > len(data):
+        raise ValueError(f'length {length} exceeds data size {len(data)}')
 
-    size = reader.read_uint()
-    size -= 12
+    json_chunk = None
+    bin_chunk = None
+    pos = 12
+    while pos < length:
+        if pos + 8 > length:
+            raise ValueError('chunk header is truncated')
+        chunk_length, chunk_type = struct.unpack_from('<I4s', data, pos)
+        pos += 8
+        if pos + chunk_length > length:
+            raise ValueError('chunk data is truncated')
+        chunk = data[pos:pos + chunk_length]
+        pos += chunk_length
 
-    json_str = None
-    body = None
-    while size > 0:
-        #print(size)
+        if chunk_type == b'JSON' and json_chunk is None:
+            json_chunk = chunk
+        elif chunk_type == b'BIN\x00' and bin_chunk is None:
+            bin_chunk = chunk
+        # ほかのチャンクは読み飛ばす
 
-        chunk_size = reader.read_uint()
-        size -= 4
-
-        chunk_type = reader.read_str(4)
-        size -= 4
-
-        chunk_data = reader.read(chunk_size)
-        size -= chunk_size
-
-        if chunk_type == b'BIN\x00':
-            body = chunk_data
-        elif chunk_type == b'JSON':
-            json_str = chunk_data
-        else:
-            raise Exception(f'unknown chunk_type: {chunk_type}')
-
-    return json.loads(json_str), body
+    if json_chunk is None:
+        raise ValueError('JSON chunk not found')
+    return json.loads(json_chunk), bin_chunk
 
 
-with open('AliciaSolid.vrm', 'rb') as f:
-    parsed, body = parse_glb(f.read())
+def vrm_version(gltf: dict):
+    """VRM 1.0 なら specVersion（"1.0"）、VRM 0.x なら "0.x"、どちらでもなければ None"""
+    extensions = gltf.get('extensions', {})
+    if 'VRMC_vrm' in extensions:
+        return extensions['VRMC_vrm'].get('specVersion')
+    if 'VRM' in extensions:
+        return '0.x'
+    return None
+
+
+with open(sys.argv[1], 'rb') as f:
+    gltf, bin_chunk = parse_glb(f.read())
+print(vrm_version(gltf))
 ```
+
+`python3 parse_glb.py model.vrm` のように実行すると、VRM の版を表示します。
+ヘッダとチャンクの長さがデータの範囲に収まっているかは確かめますが、JSON の中身（glTF として正しいか）は検証しません。
+厳密に検証する場合は [glTF Validator](https://github.com/KhronosGroup/glTF-Validator) などを使ってください。
