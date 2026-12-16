@@ -27,7 +27,9 @@ const contains = (it: SidebarItem): boolean =>
       );
     }
     if ('href' in it) {
-      return <li><a href={it.href} class="external">{it.label[locale]}</a></li>;
+      // href はサイトの外（GitHub Releases など）か、Markdown 以外のページ（/showcase/）。外だけに ↗ を付ける
+      const external = /^https?:\/\//.test(it.href);
+      return <li><a href={external ? it.href : localizeUrl(it.href, locale)} class={external ? 'external' : undefined}>{it.label[locale]}</a></li>;
     }
     return (
       <li>

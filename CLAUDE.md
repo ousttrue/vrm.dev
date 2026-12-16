@@ -73,6 +73,12 @@ VRM の公式ドキュメントサイト vrm.dev を、Docusaurus から Astro �
 - Astro のコミュニティ連携（integration）は原則使わない。使う場合は同じ監査を通す。
 - 依存を増やすより、小さな処理は自前で書くことを優先する。
 
+## デプロイ
+
+- GitHub Pages に GitHub Actions でデプロイする（`.github/workflows/deploy.yml`。master への push と手動実行）。アクションは GitHub 公式のものだけを SHA で固定して使う（監査: `audit/2026-12-16-github-actions.md`）。アクションの版を上げるときも同じ監査をする。
+- vrm-c/vrm.dev では https://vrm.dev に、それ以外のリポジトリ（テスト用の ousttrue/vrm.dev）では `https://<owner>.github.io/<repo>/` に置く。サブパスに置くときは、環境変数 `SITE`（オリジン）と `BASE_PATH`（例 `/vrm.dev`）を渡し、`src/integrations/base-path.mjs` がビルドの最後に dist/ の HTML のサイト内 URL に `BASE_PATH` を付ける。Pagefind の置き場所は `<pagefind-config bundle-path>` で渡す（module の script では自動で検出されない）。
+- Git Bash で `BASE_PATH=/vrm.dev` を渡すときは、Windows のパスに変換されないよう `MSYS2_ENV_CONV_EXCL=BASE_PATH` を付ける。
+
 ## 進め方
 
 1. 下準備：旧サイトの全 URL 一覧を保存し、Astro と依存を監査する（済み：`urls/`、`audit/2026-12-16-astro.md`）。

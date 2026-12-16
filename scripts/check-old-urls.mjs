@@ -3,6 +3,8 @@
 // 使い方:
 //   node scripts/check-old-urls.mjs dist                    # ビルド結果（dist/）に対して確かめる
 //   node scripts/check-old-urls.mjs https://vrm.dev         # 公開後のサイトに対して確かめる
+//   node scripts/check-old-urls.mjs https://ousttrue.github.io/vrm.dev   # サブパスに置いたテスト公開
+//   （BASE_PATH を付けてビルドした dist を確かめるときは、同じ BASE_PATH を環境変数で渡す）
 //   ... --external                                          # サイト外への転送先（GitHub Releases など）も実在を確かめる
 //
 // 判定:
@@ -14,6 +16,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { normalizeBase } from '../src/integrations/base-path.mjs';
 
 const args = process.argv.slice(2);
 const base = args.find((a) => !a.startsWith('--'));
@@ -23,13 +26,16 @@ if (!base) {
   process.exit(1);
 }
 const remote = /^https?:\/\//.test(base);
+// サイトを置いたサブパス（例: /vrm.dev）。リダイレクト HTML の転送先にも付いているので、比べる前に外す
+const basePath = remote ? normalizeBase(new URL(base).pathname) : normalizeBase(process.env.BASE_PATH);
+const stripBase = (u) => (basePath && u.startsWith(basePath + '/') ? u.slice(basePath.length) : u);
 const UA = 'vrm-dev-migration-url-check';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** URL のパスの中身（HTML）を返す。無ければ null。 */
 async function load(url) {
   if (remote) {
-    const res = await fetch(new URL(encodeURI(url), base), { headers: { 'user-agent': UA } });
+    const res = await fetch(new URL(basePath + encodeURI(url), base), { headers: { 'user-agent': UA } });
     await sleep(100);
     return res.ok ? await res.text() : null;
   }
@@ -38,7 +44,10 @@ async function load(url) {
   return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
 }
 
-const refreshTarget = (html) => html.match(/<meta http-equiv="refresh" content="0; url=([^"]+)">/)?.[1]?.replace(/&amp;/g, '&');
+const refreshTarget = (html) => {
+  const u = html.match(/<meta http-equiv="refresh" content="0; url=([^"]+)">/)?.[1]?.replace(/&amp;/g, '&');
+  return u && stripBase(u);
+};
 
 const [header, ...lines] = fs.readFileSync('urls/url-map.tsv', 'utf8').trim().split('\n');
 const keys = header.split('\t');

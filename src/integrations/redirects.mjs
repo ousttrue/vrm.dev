@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { normalizeBase } from './base-path.mjs';
 
 const escapeAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
@@ -22,7 +23,8 @@ function readRedirects(mapFile) {
 }
 
 function html(target, site) {
-  const abs = /^https?:\/\//.test(target) ? target : new URL(target, site).href;
+  // canonical は絶対 URL なので、base-path.mjs の書き換えの対象外。ここで BASE_PATH を付ける
+  const abs = /^https?:\/\//.test(target) ? target : new URL(normalizeBase(process.env.BASE_PATH) + target, site).href;
   const t = escapeAttr(target);
   return `<!doctype html>
 <html lang="ja">

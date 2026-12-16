@@ -32,6 +32,9 @@ const { locale, current, pageUrl = '/' } = Astro.props;
     <!-- Pagefind 同梱の検索 UI。npm run build の後でしか動かない（dev では索引が無い）。 -->
     <link href="/pagefind/pagefind-component-ui.css" rel="stylesheet" />
     <script is:inline type="module" src="/pagefind/pagefind-component-ui.js"></script>
+    <!-- module の script では Pagefind が自分の置き場所を検出できないので明示する（BASE_PATH は base-path.mjs が付ける）。
+         検索結果のリンクの base も、ここから決まる。 -->
+    <pagefind-config bundle-path="/pagefind/"></pagefind-config>
     <pagefind-modal-trigger></pagefind-modal-trigger>
     <pagefind-modal></pagefind-modal>
   </div>
