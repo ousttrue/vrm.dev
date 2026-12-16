@@ -54,7 +54,7 @@ VRM の公式ドキュメントサイト vrm.dev を、Docusaurus から Astro �
 - 旧 frontmatter の `aliases`（旧 URL）は、リダイレクト HTML の生成元に使ってから削除する。
 - 変換は手作業でなくスクリプトで行い、スクリプトはリポジトリに残す（`scripts/convert.mjs`）。
 - 試作の段階では、ページの URL は旧サイトと同じパス（例: `/vrm1/`、`/univrm1/install/`。末尾は `/`）にしている。サイト内の絶対リンクは、変換時に末尾を `/` にそろえる。
-- 旧サイトの全 URL 一覧（旧リポジトリの `scripts/dump_url.py` で作成）と新 URL の対応表を持ち、公開後に旧 URL を全件チェックする。
+- 旧サイトの全 URL 一覧は `urls/old-urls.tsv`（`scripts/crawl-old-site.mjs` で、公開中のサイトの sitemap とリンクをたどって作成。説明は `urls/README.md`）。旧リポジトリの `scripts/dump_url.py` は Docusaurus 以前の構成向けで使えない。この一覧と新 URL の対応表を持ち、公開後に旧 URL を全件チェックする。
 
 ## 外部パッケージの扱い（組織ルール）
 
@@ -70,7 +70,7 @@ VRM の公式ドキュメントサイト vrm.dev を、Docusaurus から Astro �
 
 ## 進め方
 
-1. 下準備：旧サイトの全 URL 一覧を保存し、Astro と依存を監査する（監査は済み：`audit/2026-12-16-astro.md`）。
+1. 下準備：旧サイトの全 URL 一覧を保存し、Astro と依存を監査する（済み：`urls/`、`audit/2026-12-16-astro.md`）。
 2. 試作：ドキュメント用のレイアウト（サイドバー、目次、言語の切り替え）を作り、VRM 1.0 仕様と UniVRM 1.0（計 29 ページ）を移す。キーカラー、注記、キャプション、独自部品、検索、`/en/` を置ける構成を確認する。
 3. 日本語版の本移行：リリースノートを除く 158 ページと ShowCase 全件を移し、リダイレクト HTML を生成し、GitHub Pages のデプロイを Astro 用に差し替える。vrm.dev.en はアーカイブする。
 4. デザインの仕上げ：トップページ（目的別の入口）、キーカラー、ShowCase の外観。

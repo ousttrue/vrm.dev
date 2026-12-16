@@ -42,21 +42,35 @@ function listMarkdown(base, target) {
     .sort();
 }
 
-// 旧ページの frontmatter は「key: value」と「key:」の下の「- item」程度なので、その範囲だけ読む。
+// 旧ページの frontmatter は「key: value」と、配列（`key: ["a", "b"]`、複数行の `[ ... ]`、`- item` の並び）
+// 程度なので、その範囲だけ読む。
 function splitFrontmatter(src) {
   const m = src.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
   if (!m) return { data: {}, body: src };
   const data = {};
   let listKey = null;
+  let flow = null; // 複数行の [ ... ] を読んでいる途中のキーと中身
   for (const line of m[1].split(/\r?\n/)) {
+    if (flow) {
+      flow.text += ' ' + line;
+      if (line.includes(']')) { data[flow.key] = parseFlowList(flow.text); flow = null; }
+      continue;
+    }
     const item = line.match(/^\s+-\s+(.*)$/);
     if (item && listKey) { data[listKey].push(unquote(item[1])); continue; }
     const kv = line.match(/^([A-Za-z_][\w-]*):\s*(.*)$/);
     if (!kv) continue;
-    if (kv[2] === '') { listKey = kv[1]; data[listKey] = []; } else { listKey = null; data[kv[1]] = unquote(kv[2]); }
+    listKey = null;
+    const [, key, value] = kv;
+    if (value === '') { listKey = key; data[key] = []; }
+    else if (value.startsWith('[')) {
+      if (value.includes(']')) data[key] = parseFlowList(value);
+      else flow = { key, text: value };
+    } else data[key] = unquote(value);
   }
   return { data, body: src.slice(m[0].length) };
 }
+const parseFlowList = (s) => [...s.matchAll(/["']([^"']*)["']|([^\s,\[\]"'][^,\]]*)/g)].map((x) => (x[1] ?? x[2]).trim()).filter(Boolean);
 const unquote = (s) => s.trim().replace(/^(['"])(.*)\1$/, '$2');
 const yamlString = (s) => JSON.stringify(s); // JSON の文字列は YAML の二重引用符文字列としても正しい
 
