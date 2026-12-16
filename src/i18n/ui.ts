@@ -9,6 +9,9 @@ export const localeNames: Record<Locale, string> = { ja: '日本語', en: 'Engli
 export const ui = {
   ja: {
     'site.title': 'VRM',
+    'site.logoAlt': 'VRM のロゴ',
+    'home.tagline': 'VR向け3Dアバターファイルフォーマット',
+    'home.about': '「VRM」って何？',
     'callout.note': '注記',
     'callout.tip': 'ヒント',
     'callout.caution': '注意',
@@ -32,6 +35,9 @@ export const ui = {
   },
   en: {
     'site.title': 'VRM',
+    'site.logoAlt': 'VRM logo',
+    'home.tagline': '3D humanoid avatar file format for VR',
+    'home.about': 'What is VRM?',
     'callout.note': 'Note',
     'callout.tip': 'Tip',
     'callout.caution': 'Caution',

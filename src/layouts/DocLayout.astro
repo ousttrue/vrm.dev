@@ -36,13 +36,14 @@ const i = order.indexOf(pageUrl);
 const children = empty ? childrenOf(pageUrl) ?? [] : [];
 const prev = i > 0 ? order[i - 1] : undefined;
 const next = i >= 0 && i < order.length - 1 ? order[i + 1] : undefined;
+import HeadIcons from '../components/HeadIcons.astro';
 ---
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title} | {t(locale, 'site.title')}</title>
-    <link rel="icon" href="/favicon.ico" />
+    <HeadIcons />
   </head>
   <body data-key-color={keyColorOf(baseId)}>
     <Header locale={locale} current={section} pageUrl={pageUrl} />

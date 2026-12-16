@@ -8,18 +8,24 @@ import { homeLinks } from '../data/home-links';
 import '../styles/global.css';
 
 const locale = defaultLocale;
+import HeadIcons from '../components/HeadIcons.astro';
 ---
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{t(locale, 'site.title')}</title>
-    <link rel="icon" href="/favicon.ico" />
+    <title>{t(locale, 'site.title')} | {t(locale, 'home.tagline')}</title>
+    <meta name="description" content={t(locale, 'home.tagline')} />
+    <HeadIcons />
   </head>
   <body data-key-color="other">
     <Header locale={locale} />
+    <header class="hero">
+      <h1>{t(locale, 'site.title')}</h1>
+      <p class="hero-tagline">{t(locale, 'home.tagline')}</p>
+      <a class="hero-button" href={localizeUrl('/vrm/vrm_about/', locale)}>{t(locale, 'home.about')}</a>
+    </header>
     <div class="home">
-      <h1>VRM</h1>
       <ul class="cards">
         {sections.filter((s) => s.link).map((s) => (
           <li><a class={`card-${s.id}`} href={localizeUrl(s.link, locale)}>{s.label[locale]}</a></li>

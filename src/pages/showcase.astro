@@ -43,13 +43,14 @@ const tagList = tags.map((x) => ({ name: x.name, label: x[locale], color: x.colo
 const platformList = platforms.map((x) => ({ name: x.name, label: x.label, color: x.color }));
 const labels = Object.fromEntries(Object.keys(ui[locale]).filter((k) => k.startsWith('showcase.')).map((k) => [k, t(locale, k as any)]));
 const section = sections.find((s) => s.id === 'about');
+import HeadIcons from '../components/HeadIcons.astro';
 ---
 <html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{t(locale, 'showcase.title')} | {t(locale, 'site.title')}</title>
-    <link rel="icon" href="/favicon.ico" />
+    <HeadIcons />
   </head>
   <body data-key-color="other">
     <Header locale={locale} current={section} pageUrl="/showcase/" />

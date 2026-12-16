@@ -13,7 +13,7 @@ interface Props {
 const { locale, current, pageUrl = '/' } = Astro.props;
 ---
 <header class="site-header">
-  <a class="site-title" href={localizeUrl('/', locale)}>{t(locale, 'site.title')}</a>
+  <a class="site-title" href={localizeUrl('/', locale)}><img src="/images/vrm/card.png" alt={t(locale, 'site.logoAlt')} width="61" height="32" /></a>
   <nav class="top-menu" aria-label={t(locale, 'sidebar.label')}>
     <ul>
       {sections.filter((s) => s.link).map((s) => (
