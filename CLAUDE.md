@@ -89,7 +89,7 @@ VRM の公式ドキュメントサイト vrm.dev を、Docusaurus から Astro �
 
 ## 構成
 
-- `src/content/docs/`：変換したページ。手で編集せず、変換スクリプトで作り直す（本移行が終わって旧サイトを手放すまで）。`<URL のパス>/index.md(x)` の形で置く。`src/content.config.ts` のスキーマで `title` を必須にしている。id はファイルのパス（拡張子なし、大文字小文字はそのまま）。
+- `src/content/docs/`：変換したページ。2026-12-16 に変換を打ち切り、以後はここを直接編集する（旧サイトのその後の変更は取り込まない。`scripts/convert.mjs` を再実行すると手で直した内容が消える）。`<URL のパス>/index.md(x)` の形で置く。`src/content.config.ts` のスキーマで `title` を必須にしている。id はファイルのパス（拡張子なし、大文字小文字はそのまま）。
 - `src/pages/[...slug].astro`：全ページの出力。英語を有効にすると、訳の無いページは日本語ページを「未翻訳」のお知らせ付きで `/en/` 以下に出す（その言語の検索索引には入れない）。
 - `src/sidebar.ts`：上部メニューの 4 区分とサイドバーの定義。ページは URL（ロケールの接頭辞なし）で指し、タイトルを表示する。区分やグループのラベルは日英で持つ。
 - `src/lib/docs.ts`：id から URL・言語・キーカラーを決める。キーカラーはパスの先頭で決まる（`vrm1`・`vrma`・`univrm1` → オレンジ、`univrm`・`vrm/how_to_make_vrm` → 青、`gltf`・`api/gltf` → 緑、ほか → グレー）。
@@ -117,6 +117,12 @@ node scripts/check-old-urls.mjs dist [--external]                         # 旧 
 ## Git
 
 - 主ブランチは `master`。
+
+## 内容の修正
+
+- VRM1 関連の文書は、社内の棚卸し表（`VRM1_document_inventory_20261030.xlsx`。リポジトリには入れない）の「修正・整備する内容」に沿って直す。ID は既存文書が E001〜E085、新規案が N01〜N11。
+- E071〜E085（vrm-c/vrm-specification の正式仕様）はこのリポジトリの対象外。
+- API・UI 名・手順は UniVRM のソース（照合した版をページに書く）と正式仕様に照らして書く。照合できないことは書かず、確認が要る点として残す。
 
 ## 書き方
 

@@ -4,6 +4,9 @@ sourcePath: "docs/api/gltf/how_to_impl_extension.md"
 ---
 `UniVRM-0.63.2` から `UniGLTF` の構成が変わって、 `extensions` / `extras` の実装方法が変わりました。
 
+このページのクラス名・ファイルの場所は UniVRM `v0.131.5` のソースで確認しています。
+`v0.131.5` では、ソースは `Packages/UniGLTF`、`Packages/VRM`（VRM-0.x）、`Packages/VRM10`（VRM-1.0）の下にあります。
+
 ## GLTF 拡張とは
 
 `glTF` は各所に `extensions`, `extras` が定義してありその中身を拡張できます。
@@ -54,17 +57,31 @@ class GLTF
 UniGLTF は `import/export` の具体的な内容を知らずに中間データの入れ物として扱います。
 
 ```csharp
+// Packages/UniGLTF/Runtime/UniGLTF/Format/ExtensionsAndExtras/gltfExtension.cs
 // extensions / extras の入れ物として使う型
-// 実行時は、 glTFExtensionImport / glTFExtensionExport を使う
-public abstract class glTFExtension
-{
+public abstract class glTFExtension { }
 
+// import 時。パース済みの JSON の部分を保持する
+public class glTFExtensionImport : glTFExtension
+{
+    public IEnumerable<KeyValuePair<JsonNode, JsonNode>> ObjectItems();
 }
 
-class GLTF
+// export 時。キーごとに UTF-8 の JSON を保持する
+public class glTFExtensionExport : glTFExtension
+{
+    public glTFExtensionExport Add(string key, ArraySegment<byte> raw);
+    public static glTFExtensionExport GetOrCreate(ref glTFExtension extension);
+}
+```
+
+```csharp
+// Packages/UniGLTF/Runtime/UniGLTF/Format/glTF.cs（抜粋）
+public class glTF
 {
     // UniGLTFは具体的な型を知らない。利用側が処理(serialize/deserialize)する
     public glTFExtension extensions;
+    public glTFExtension extras;
 }
 ```
 
@@ -72,14 +89,14 @@ class GLTF
 
 拡張は、以下の部品要素から作れます。
 
-* 名前(JsonPath)。例: `extensions.VRM`, `materials[*].extensions.KHR_materials_unlit`
+* 名前(JsonPath)。例: `extensions.VRMC_vrm`, `materials[*].extensions.KHR_materials_unlit`
 * 拡張の型。`T型`
-* デシリアライザー(import)。 `jsonバイト列 => T型`
-* シリアライザーexport)。`T型 => jsonバイト列`
+* デシリアライザー(import)。 `JsonNode => T型`
+* シリアライザー(export)。`T型 => jsonバイト列`
 
 ### JSONPATH と 型を決める
 
-```C#
+```csharp
 // 型
 class GoodMaterial
 {
@@ -92,23 +109,27 @@ class GoodMaterial
 
 ### import
 
-```C#
-GoodMaterial DeserializeGoodMaterial(ListTreeNode<JsonValue> json)
+```csharp
+using System;
+using UniGLTF;
+using UniJSON;
+
+GoodMaterial DeserializeGoodMaterial(JsonNode json)
 {
     // デシリアライズ。手で書くかコード生成する(後述)
 }
 
 // ユーティリティ関数例
-bool TryGetExtension<T>(UniGLTF.glTFExtension extension, string key, Func<ListTreeNode<JsonValue>, T> deserializer, out T value)
+bool TryGetExtension<T>(glTFExtension extension, string key, Func<JsonNode, T> deserializer, out T value)
 {
-    if(material.extensions is UniGLTF.glTFExtensionsImport import)
+    if (extension is glTFExtensionImport import)
     {
         // null check 完了
-        foreach(var kv in import.ObjectItems())
+        foreach (var kv in import.ObjectItems())
         {
-            if(kv.key.GetString()==key)
+            if (kv.Key.GetString() == key)
             {
-                value = Deserialize(kv.Value);
+                value = deserializer(kv.Value);
                 return true;
             }
         }
@@ -118,10 +139,10 @@ bool TryGetExtension<T>(UniGLTF.glTFExtension extension, string key, Func<ListTr
     return false;
 }
 
-void ImportMaterial(UniGLTF.glTFMaterial material)
+void ImportMaterial(glTFMaterial material)
 {
     // material の処理に割り込んで
-    if(TryGetExtension(material.extension, GoodMaterial.EXTENSION_NAME, DeserializeGoodMaterial, out GoodMaterial good))
+    if (TryGetExtension(material.extensions, GoodMaterial.EXTENSION_NAME, DeserializeGoodMaterial, out GoodMaterial good))
     {
         // good material 独自の処理
     }
@@ -131,31 +152,23 @@ void ImportMaterial(UniGLTF.glTFMaterial material)
 ### export
 
 ```csharp
-void SerializeGoodMaterial(UniJSON.JsonFormatter f, GoodMaterial value)
+using System;
+using UniGLTF;
+using UniJSON;
+
+void SerializeGoodMaterial(JsonFormatter f, GoodMaterial value)
 {
     // シリアライズ。手で書くかコード生成する(後述)
 }
 
-// ユーティリティ関数例
-public ArraySegment<byte> SerializeExtension<T>(T value, Func<T, ArraySegment<byte>> serialize)
+void ExportGoodMaterial(glTFMaterial material, GoodMaterial good)
 {
-    var f = new UniJSON.JsonFormatter();
-    serialize(f, value);
-    return f.GetStoreBytes();
-}
+    var f = new JsonFormatter();
+    SerializeGoodMaterial(f, good);
+    ArraySegment<byte> bytes = f.GetStoreBytes();
 
-void ExportGoodMaterial(UniGLTF.glTFMaterial material, GoodMaterial good)
-{
-    // material の処理に割り込んで
-    if(!(material.extensions is UniGLTF.glTFExtensionsExport export))
-    {
-        // 無かった。新規作成
-        export = new UniGLTF.glTFExtensionsExport();
-        material.extensions = export;
-    }
-
-    var bytes = SerializeExtension(good, SerializeGoodMaterial);
-    export.Add(GoodMaterial.EXTENSION_NAME, bytes);
+    // material の処理に割り込んで。無ければ新規作成する
+    glTFExtensionExport.GetOrCreate(ref material.extensions).Add(GoodMaterial.EXTENSION_NAME, bytes);
 }
 ```
 
@@ -164,81 +177,109 @@ void ExportGoodMaterial(UniGLTF.glTFMaterial material, GoodMaterial good)
 ### GLTF: GLTF全体
 `C#の型からコード生成`
 
-* `Assets\UniGLTF\Runtime\UniGLTF\Format\GltfSerializer.g.cs`
-* `Assets\UniGLTF\Runtime\UniGLTF\Format\GltfDeserializer.g.cs`
+* `Packages/UniGLTF/Runtime/UniGLTF/Format/GltfSerializer.g.cs`
+* `Packages/UniGLTF/Runtime/UniGLTF/Format/GltfDeserializer.g.cs`
 
 ジェネレーターの呼び出しコード
 
-* `Assets\UniGLTF\Editor\UniGLTF\Serialization\SerializerGenerator.cs`
-* `Assets\UniGLTF\Editor\UniGLTF\Serialization\DeserializerGenerator.cs`
+* `Packages/UniGLTF/Editor/UniGLTF/Serialization/SerializerGenerator.cs`
+* `Packages/UniGLTF/Editor/UniGLTF/Serialization/DeserializerGenerator.cs`
+* メニュー：`UniGLTF/Development/Generate Serialization Code`（`Packages/UniGLTF/Editor/TopMenu.cs`。`VRM_DEVELOP` を定義したときだけ表示）
 
 生成コードの呼び出し
+
+* `Packages/UniGLTF/Runtime/UniGLTF/IO/Parser/GlbLowLevelParser.cs`（`GltfDeserializer.Deserialize`）
+* `Packages/UniGLTF/Runtime/UniGLTF/IO/ExportingGltfData.cs`（`GltfSerializer.Serialize`）
 
 ### GLTF: `meshes[*].extras.targetNames`
 `コード生成せずに手書き`
 
-* `Assets\UniGLTF\Runtime\UniGLTF\Format\ExtensionsAndExtras\gltf_mesh_extras_targetNames.cs`
-
-生成コードの呼び出し
+* `Packages/UniGLTF/Runtime/UniGLTF/Format/ExtensionsAndExtras/gltf_mesh_extras_targetNames.cs`
 
 ### GLTF: `materials[*].extensions.KHR_materials_unlit`
 `コード生成せずに手書き`
 
-* `Assets\UniGLTF\Runtime\UniGLTF\Format\ExtensionsAndExtras\KHR_materials_unlit.cs`
-
-生成コードの呼び出し
+* `Packages/UniGLTF/Runtime/UniGLTF/Format/ExtensionsAndExtras/KHR_materials_unlit.cs`
 
 ### GLTF: `materials[*].extensions.KHR_texture_transform`
 `コード生成せずに手書き`
 
-* `Assets\UniGLTF\Runtime\UniGLTF\Format\ExtensionsAndExtras\KHR_texture_transform.cs`
+* `Packages/UniGLTF/Runtime/UniGLTF/Format/ExtensionsAndExtras/KHR_texture_transform.cs`
 
 生成コードの呼び出し
 
-* https://github.com/vrm-c/UniVRM/blob/master/Assets/UniGLTF/Runtime/UniGLTF/IO/MaterialImporter.cs#L296
-* https://github.com/vrm-c/UniVRM/blob/master/Assets/UniGLTF/Runtime/UniGLTF/IO/MaterialExporter.cs#L193
+* `Packages/UniGLTF/Runtime/UniGLTF/IO/TextureIO/Import/GltfTextureImporter.cs`（`glTF_KHR_texture_transform.TryGet`）
+* `Packages/UniGLTF/Runtime/UniGLTF/IO/MaterialIO/Export/GltfMaterialExportUtils.cs`（`glTF_KHR_texture_transform.Serialize`）
 
-### VRM0: `extensions.VRM`
+### VRM0: `extensions.VRM`（旧版）
 `C#の型からコード生成`
 
-* `Assets\VRM\Runtime\Format\VRMSerializer.g.cs`
-* `Assets\VRM\Runtime\Format\VRMDeserializer.g.cs`
+* `Packages/VRM/Runtime/Format/VRMSerializer.g.cs`
+* `Packages/VRM/Runtime/Format/VRMDeserializer.g.cs`
 
 ジェネレーターの呼び出しコード
 
-* `Assets\VRM\Editor\VRMSerializerGenerator.cs`
-* `Assets\VRM\Editor\VRMDeserializerGenerator.cs`
+* `Packages/VRM/Editor/AOT/VRMSerializerGenerator.cs`
+* `Packages/VRM/Editor/AOT/VRMDeserializerGenerator.cs`
+* メニュー：`Packages/VRM/Editor/VrmTopMenu.cs` の `Development/Generate Serialization Code`（`VRM_DEVELOP` を定義したときだけ表示）
 
 生成コードの呼び出し
 
-* https://github.com/vrm-c/UniVRM/blob/master/Assets/VRM/Runtime/IO/VRMImporterContext.cs#L41
-* https://github.com/vrm-c/UniVRM/blob/master/Assets/VRM/Runtime/IO/VRMExporter.cs#L209
+* `Packages/VRM/Runtime/Format/glTF_VRM_extensions.cs`（`VrmDeserializer.Deserialize`）
+* `Packages/VRM/Runtime/IO/VRMExporter.cs`（`VRMSerializer.Serialize`）
 
 ### VRM1: `extensions.VRMC_vrm` など
 `JsonSchemaからコード生成`
 
-5つの Extensions に分かれたので個別に作成。
-ささる場所(JsonPath)が違うのに注意。
+VRM-1.0 は、拡張ごとに分かれています。
+拡張ごとに、JSON の中で置かれる場所（JsonPath）が違うのに注意してください。
+JsonPath は正式仕様（[vrm-specification](https://github.com/vrm-c/vrm-specification/tree/master/specification)）の各拡張の README に従っています。
 
-#### `extensions.VRMC_vrm`
-* `Assets\VRM10\Runtime\Format\VRM`
+| 拡張 | JSON の場所 | 生成コードの場所 |
+| --- | --- | --- |
+| `VRMC_vrm` | `extensions.VRMC_vrm` | `Packages/VRM10/Runtime/Format/Vrm` |
+| `VRMC_springBone` | `extensions.VRMC_springBone` | `Packages/VRM10/Runtime/Format/SpringBone` |
+| `VRMC_node_constraint` | `nodes[*].extensions.VRMC_node_constraint` | `Packages/VRM10/Runtime/Format/Constraints` |
+| `VRMC_materials_mtoon` | `materials[*].extensions.VRMC_materials_mtoon` | `Packages/VRM10/Runtime/Format/MaterialsMToon` |
+| `VRMC_springBone_extended_collider` | `extensions.VRMC_springBone.colliders[*].extensions.VRMC_springBone_extended_collider` | `Packages/VRM10/Runtime/Format/SpringBoneExtendedCollider` |
+| `VRMC_springBone_limit` | `extensions.VRMC_springBone.springs[*].joints[*].extensions.VRMC_springBone_limit` | `Packages/VRM10/Runtime/Format/SpringBoneLimit` |
+| `VRMC_vrm_animation` | `extensions.VRMC_vrm_animation`（`.vrma` ファイル） | `Packages/VRM10/Runtime/Format/Animation` |
+| `VRMC_materials_hdr_emissiveMultiplier` | `materials[*].extensions.VRMC_materials_hdr_emissiveMultiplier` | `Packages/UniGLTF/Runtime/UniGLTF/Format/ExtensionsAndExtras/EmissiveMultiplier` |
 
-#### `materials[*].extensions.VRMC_materials_mtoon`
-* `Assets\VRM10\Runtime\Format\MaterialsMToon`
+- 揺れものの当たり判定（コライダー）は `VRMC_springBone` の `colliders` に、コンストレイントは各 node の `VRMC_node_constraint` に入ります。`VRMC_node_collider`・`VRMC_vrm_constraints` という拡張はありません。
+- `VRMC_materials_hdr_emissiveMultiplier` は、正式仕様のリポジトリで Status が `Archived` です。
+- `v0.131.5` のジェネレーターは、このほかに実験的な拡張 `VRMC_vrm_expressions_node_transform`（`Packages/VRM10/Runtime/Format/ExpressionsNodeTransform`）も生成します。正式仕様のリポジトリには入っていません。
 
-#### `nodes[*].extensions.VRMC_node_collider`
-* `Assets\VRM10\Runtime\Format\NodeCollider`
-
-#### `extensions.VRMC_springBone`
-* `Assets\VRM10\Runtime\Format\SpringBone`
-
-#### `extensions.VRMC_vrm_constraints`
-* `Assets\VRM10\Runtime\Format\Constraints`
+各フォルダに、型（`Format.g.cs`）、シリアライザー（`Serializer.g.cs`）、デシリアライザー（`Deserializer.g.cs`）が生成されます。
+namespace は `UniGLTF.Extensions.{拡張名}` です。
 
 #### ジェネレーターの呼び出しコード
-* `Assets\VRM10\Editor\GeneratorMenu.cs`
+
+* `Packages/VRM10/Editor/Vrm10SerializerGenerator.cs`：JsonSchema と出力先の対応表を持ち、生成を実行する
+* `Packages/VRM10/Editor/Vrm10TopMenu.cs`：メニュー `VRM1/Development/Generate from JsonSchema`（`VRM_DEVELOP` を定義したときだけ表示）
+* `Packages/UniGLTF/Editor/Generator/`：JsonSchema から C# を生成する本体（namespace `GenerateUniGLTFSerialization`）
+
+以前の版にあった `Assets\VRM10\Editor\GeneratorMenu.cs` は、`v0.131.5` にはありません。
 
 #### 生成コードの呼び出し
+
+生成された `GltfDeserializer.TryGet` と `GltfSerializer.SerializeTo` を使います。
+
+```csharp
+// import（Packages/VRM10/Runtime/IO/Vrm10Importer.cs）
+if (UniGLTF.Extensions.VRMC_node_constraint.GltfDeserializer.TryGet(gltfNode.extensions, out UniGLTF.Extensions.VRMC_node_constraint.VRMC_node_constraint ext))
+{
+    // ...
+}
+
+// export（Packages/VRM10/Runtime/IO/Vrm10Exporter.cs）
+UniGLTF.Extensions.VRMC_node_constraint.GltfSerializer.SerializeTo(ref gltfNode.extensions, vrmConstraint);
+```
+
+* `Packages/VRM10/Runtime/IO/Vrm10Data.cs`（`VRMC_vrm` の読み込み）
+* `Packages/VRM10/Runtime/IO/Vrm10Importer.cs`（`VRMC_springBone`、`VRMC_node_constraint`、`VRMC_springBone_extended_collider`、`VRMC_springBone_limit` などの読み込み）
+* `Packages/VRM10/Runtime/IO/Vrm10Exporter.cs`（書き出し）
+* `Packages/VRM10/Runtime/IO/VrmAnimationImporter.cs`、`Packages/VRM10/Runtime/IO/VrmAnimationExporter.cs`（`VRMC_vrm_animation`）
 
 ## コード生成
 JSON と C# の型との シリアライズ/デシリアライズは定型コードになるので、ジェネレーターがあります。
@@ -246,7 +287,7 @@ C# の型から生成するものと、JsonSchema から C# の型とともに�
 
 ### C# の型から生成
 
-#### シリアライザー
+#### シリアライザー・デシリアライザー
 
 ジェネレーターを呼び出すコードを作成します。
 
@@ -255,155 +296,49 @@ C# の型から生成するものと、JsonSchema から C# の型とともに�
 
 の２つを決めます。static関数を生成するので、namespace と static class で囲ってあげます。
 
-例
-
-* `Assets\UniGLTF\Editor\UniGLTF\Serialization\SerializerGenerator.cs`
+例：`Packages/UniGLTF/Editor/UniGLTF/Serialization/SerializerGenerator.cs`（抜粋）
 
 ```csharp
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Reflection;
-using System.Text;
-using UniJSON;
-using UnityEditor;
-using UnityEngine;
-
-namespace UniGLTF
+public static class SerializerGenerator
 {
-    public static class SerializerGenerator
+    static string OutPath
     {
-        const BindingFlags FIELD_FLAGS = BindingFlags.Instance | BindingFlags.Public;
-
-        const string Begin = @"// Don't edit manually. This is generaged. 
-using System;
-using System.Collections.Generic;
-using UniJSON;
-
-namespace UniGLTF {
-
-    static public class GltfSerializer
-    {
-
-";
-
-        const string End = @"
-    } // class
-} // namespace
-";
-
-        static string OutPath
+        get
         {
-            get
-            {
-                return Path.Combine(UnityEngine.Application.dataPath,
-                "UniGLTF/UniGLTF/Scripts/IO/GltfSerializer.g.cs");
-            }
+            return Path.Combine(UnityEngine.Application.dataPath,
+            "UniGLTF/Runtime/UniGLTF/Format/GltfSerializer.g.cs");
+        }
+    }
+
+    public static void GenerateSerializer()
+    {
+        var info = new ObjectSerialization(typeof(glTF), "gltf", "Serialize_");
+        UniGLTFLogger.Log($"{info}");
+
+        using (var s = File.Open(OutPath, FileMode.Create))
+        using (var w = new StreamWriter(s, new UTF8Encoding(false)))
+        {
+            w.Write(Begin);
+            info.GenerateSerializer(w, "Serialize");
+            w.Write(End);
         }
 
-        [MenuItem(UniGLTFVersion.MENU + "/GLTF: Generate Serializer")]
-        static void GenerateSerializer()
-        {
-            var info = new ObjectSerialization(typeof(glTF), "gltf", "Serialize_");
-            Debug.Log(info);
-
-            using (var s = File.Open(OutPath, FileMode.Create))
-            using (var w = new StreamWriter(s, new UTF8Encoding(false)))
-            {
-                w.Write(Begin);
-                info.GenerateSerializer(w, "Serialize");
-                w.Write(End);
-            }
-
-            Debug.LogFormat("write: {0}", OutPath);
-            UnityPath.FromFullpath(OutPath).ImportAsset();
-        }
+        UniGLTFLogger.Log($"write: {OutPath}");
+        UnityPath.FromFullpath(OutPath).ImportAsset();
     }
 }
 ```
 
-#### デシリアライザー
+デシリアライザーは `Packages/UniGLTF/Editor/UniGLTF/Serialization/DeserializerGenerator.cs` で、同じ形で `info.GenerateDeserializer(w, "Deserialize")` を呼びます。
 
-ジェネレーターを呼び出すコードを作成します。
-
-* 元になる型
-* 出力先
-
-の２つを決めます。static関数を生成するので、namespace と static class で囲ってあげます。
-
-例
-
-* `Assets\UniGLTF\Editor\UniGLTF\Serialization\DeserializerGenerator.cs`
-
-```csharp
-using System.IO;
-using System.Reflection;
-using System.Text;
-using UnityEditor;
-using UnityEngine;
-
-namespace UniGLTF
-{
-    /// <summary>
-    /// Generate deserializer from ListTreeNode<JsonValue> to glTF using type reflection
-    /// </summary>
-    public static class DeserializerGenerator
-    {
-        public const BindingFlags FIELD_FLAGS = BindingFlags.Instance | BindingFlags.Public;
-
-        const string Begin = @"// Don't edit manually. This is generaged. 
-using UniJSON;
-using System;
-using System.Collections.Generic;
-using UnityEngine;
-
-namespace UniGLTF {
-
-public static class GltfDeserializer
-{
-
-";
-
-        const string End = @"
-} // GltfDeserializer
-} // UniGLTF 
-";
-
-        static string OutPath
-        {
-            get
-            {
-                return Path.Combine(UnityEngine.Application.dataPath,
-                "UniGLTF/UniGLTF/Scripts/IO/GltfDeserializer.g.cs");
-            }
-        }
-
-        [MenuItem(UniGLTFVersion.MENU + "/GLTF: Generate Deserializer")]
-        static void GenerateSerializer()
-        {
-            var info = new ObjectSerialization(typeof(glTF), "gltf", "Deserialize_");
-            Debug.Log(info);
-
-            using (var s = File.Open(OutPath, FileMode.Create))
-            using (var w = new StreamWriter(s, new UTF8Encoding(false)))
-            {
-                w.Write(Begin);
-                info.GenerateDeserializer(w, "Deserialize");
-                w.Write(End);
-            }
-
-            Debug.LogFormat("write: {0}", OutPath);
-            UnityPath.FromFullpath(OutPath).ImportAsset();
-        }
-    }
-}
-```
+:::note
+`OutPath` は `Application.dataPath`（`Assets` フォルダ）からの相対パスで書かれています。
+`v0.131.5` では生成先のファイルは `Packages/UniGLTF/...` にあるため、出力先がそのとおりになるかは確認が要ります。
+:::
 
 #### キー出力の抑制
 
 `index` に無効な値として `-1` を入れる場合に、JSONではキーを出力しないとしたいことがあります。
-
-TODO: `int?` にするべきだった
 
 ```csharp
 [JsonSchema(Minimum = 0)]
@@ -437,7 +372,34 @@ public glBufferTarget target;
 public ProjectionType type;
 ```
 
-### JsonSchemaから生成
-VRM-1.0 の実装
+`EnumSerializationType` には `AsInt`、`AsString`、`AsLowerString`、`AsUpperString` があります。
 
-TODO:
+### JsonSchemaから生成
+
+VRM-1.0 の拡張は、正式仕様の JsonSchema から型とシリアライザー・デシリアライザーをまとめて生成します。
+
+`Vrm10SerializerGenerator.Run` は、プロジェクトのルートから次の JsonSchema を読みます。
+
+* glTF の JsonSchema：`glTF/specification/2.0/schema/glTF.schema.json`
+* VRM の JsonSchema：`vrm-specification/specification/{拡張名}-1.0/schema/{拡張名}.schema.json` など
+
+`glTF` と `vrm-specification` は UniVRM リポジトリの git submodule です。生成する前に `git submodule update --init` を実行してください。
+
+生成の手順：
+
+1. Scripting Define Symbols に `VRM_DEVELOP` を追加する
+2. メニュー `VRM1/Development/Generate from JsonSchema` を実行する
+3. 上の表の生成コードの場所に、`Format.g.cs`・`Serializer.g.cs`・`Deserializer.g.cs` が書き出される
+
+拡張を追加する場合は、`Vrm10SerializerGenerator.cs` の `GenerateInfo` の配列に、JsonSchema と出力先の組を追加します。
+
+```csharp
+// Packages/VRM10/Editor/Vrm10SerializerGenerator.cs（抜粋）
+private const string Vrm10SpecDir = "vrm-specification/specification";
+private const string Vrm10FormatGeneratedDir = "Packages/VRM10/Runtime/Format";
+
+new GenerateInfo(
+    $"{Vrm10SpecDir}/VRMC_node_constraint-1.0/schema/VRMC_node_constraint.schema.json",
+    $"{Vrm10FormatGeneratedDir}/Constraints"
+),
+```
