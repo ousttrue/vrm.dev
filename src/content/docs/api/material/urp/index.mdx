@@ -2,59 +2,76 @@
 title: "URP 対応について"
 sourcePath: "docs/api/material/urp.md"
 ---
-| vrm material | urp-shader                                       | note          |
-| ------------ | ------------------------------------------------ | ------------- |
-| pbr          | `unity` Universal Render Pipeline/Lit            |               |
-| Unlit        | `univrm` UniGLTF/UniUnlit                        |               |
-| vrm-1.0      | `univrm` VRM10/Universal Render Pipeline/MToon10 | `from v0.112` |
-| vrm-0.x      | ❌                                               | not supported |
+UniVRM を URP（Universal Render Pipeline）のプロジェクトで使うときの対応状況と、既知の問題です。
 
-## URP で vrm-0.x を描画したい
+:::note[照合した版]
 
-UniVRM は、vrm-0.x の urp shader を提供していません。
+対応状況は UniVRM v0.131.5 のソースと照合しています。
+Built-in を含むマテリアルとシェーダーの対応表は [Material](/univrm1/material/) を正本としています。ビルドに含めるシェーダーは [プロジェクトに含めるシェーダーについて](/api/project/include_shaders/) を見てください。
 
-vrm-1.0 ローダーでvrm-0.x を変換ロードすることができます。
-[UniVRM10_Vrm10](/api/runtime-import/UniVRM10_Vrm10/)
+:::
+
+## 対応状況
+
+URP で読み込むときに使われるシェーダーです。
+
+| マテリアル | VRM-1.0（com.vrmc.vrm） | VRM-0.x（com.vrmc.univrm、旧版） |
+| --- | --- | --- |
+| PBR | `Universal Render Pipeline/Lit`（Unity） | `Universal Render Pipeline/Lit`（Unity） |
+| Unlit | `UniGLTF/UniUnlit`（UniVRM） | `UniGLTF/UniUnlit`（UniVRM） |
+| MToon | `VRM10/Universal Render Pipeline/MToon10`（UniVRM） | ❌ 対応なし |
+
+書き出しは、VRM-1.0（`com.vrmc.vrm`）と glTF（`com.vrmc.gltf`）は URP に対応しています。
+VRM-0.x（`com.vrmc.univrm`）の書き出しは URP に対応していません（v0.131.5 では例外になります）。
+
+## URP で VRM-0.x のモデルを表示したい
+
+`com.vrmc.univrm` は、URP 用の MToon（0.x）シェーダーを持っていません。
+URP で VRM-0.x の MToon を読み込むと、Unlit（`UniGLTF/UniUnlit`）として表示されます。
+
+VRM-1.0 のローダーは、VRM-0.x のファイルを VRM-1.0 に変換して読み込めます。
+このとき MToon は MToon10 に変換されるので、`VRM10/Universal Render Pipeline/MToon10` で表示されます。
+[UniVRM10.Vrm10](/api/runtime-import/UniVRM10_Vrm10/) の `canLoadVrm0X` を見てください。
 
 :::caution
-今後も VRM-0.x 版の URP MToon 提供の予定はありません。
+旧サイトでは、VRM-0.x 版の URP 用 MToon シェーダーは今後も提供しないと案内していました。
+URP で MToon を使う場合は、VRM-1.0 に変換して読み込んでください。
 :::
 
-## 'Universal Render Pipeline/Lit' のビルド時間が長すぎる
-
-:::caution[`Universal Render Pipeline/Lit` は `Always Included Shaders` として使うことが想定されていない]
-https://discussions.unity.com/t/urp-lit-sample-is-missing-all-shaders-in-webgl-build/863894/6
-:::
+## `Universal Render Pipeline/Lit` のビルド時間が長すぎる
 
 <GitHubIssue issue="2498" title="[urp][build] ビルドすると膨大な時間がかかるため削除" />
 
-代替マテリアルを ShaderGraph で作成する例を作りました。
+UniVRM は、URP では glTF の PBR マテリアルを `Universal Render Pipeline/Lit` で作ります。
+ランタイムロードのために `Universal Render Pipeline/Lit` を `Always Included Shaders` に入れると、初回のビルドに非常に長い時間がかかることが報告されています。
+Unity のフォーラムでも、`Universal Render Pipeline/Lit` は `Always Included Shaders` で使うことを想定していないと説明されています（[Unity Discussions](https://discussions.unity.com/t/urp-lit-sample-is-missing-all-shaders-in-webgl-build/863894/6)）。
+
+v0.131.5 の UniVRM 本体には、`Universal Render Pipeline/Lit` の代わりになるシェーダーは含まれていません。
+避けたい場合は、`IMaterialDescriptorGenerator` で PBR のシェーダーを差し替えます。
+ShaderGraph で作った簡易な PBR シェーダー（TinyPbr）の例が、サンプル [VRM10Viewer](/api/sample/vrm10/VRM10Viewer/) にあります（サンプルであり、正式サポート外です）。
 
 - [CustomMaterial の作り方](/api/material/make_custom_material/)
 - [PBR詳細](/api/material/make_custom_material/custom_pbr/)
 
-[VRM10Viewer](/api/sample/vrm10/VRM10Viewer/) に作例が含まれています。
+選び方は [プロジェクトに含めるシェーダーについて](/api/project/include_shaders/) にまとめています。
 
-:::note
-後日、UniVRM 本体に正式版を含める予定ですが、当面 Sample の作成例となります。
-:::
-
-## WebGL で 'VRM10/Universal Render Pipeline/MToon10' のシェーディングが乱れる
-
-:::caution
-WebGL + URP 個有の問題で、他のビルドでは再現しません。
-:::
+## WebGL で `VRM10/Universal Render Pipeline/MToon10` のシェーディングが乱れる
 
 <GitHubIssue issue="2548" title="Unity WebGLで動的にインポートしたvrmのShadeがおかしい" />
 
-代替マテリアルを ShaderGraph で作成する例を作りました。
+:::caution[旧版で報告された問題]
+
+WebGL と URP の組み合わせで報告された問題です。ほかのビルド先では再現しないと報告されています。
+v0.131.5 で解消されているかは確認できていません。
+
+:::
+
+回避策として、ShaderGraph で作った簡易な MToon シェーダー（TinyMToon）に差し替える例が、サンプル [VRM10Viewer](/api/sample/vrm10/VRM10Viewer/) にあります。
 
 - [CustomMaterial の作り方](/api/material/make_custom_material/)
 - [MToon 詳細](/api/material/make_custom_material/custom_mtoon/)
 
-[VRM10Viewer](/api/sample/vrm10/VRM10Viewer/) に作例が含まれています。
-
 :::note
-ShaderGraph で MToon を再現することが難しい機能があります(Outlineなど)。
-簡易な代替シェーダーとなります。
+TinyMToon は簡易な代替シェーダーで、アウトラインなど、ShaderGraph で再現していない MToon の機能があります。
+読み込む項目は [CustomMaterial の作り方](/api/material/make_custom_material/) を見てください。
 :::

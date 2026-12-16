@@ -6,6 +6,19 @@ sourcePath: "docs/univrm/error/index.md"
 - UniVRM の特定のバージョンのエラー
 - Unity の特定のエラーメッセージ
 
+このページは、UniVRM の版ごとの既知の不具合と、修正された版の記録です。
+まず使っている UniVRM の版を確かめ、修正された版より古ければ更新を検討してください。
+各版の変更内容は [UniVRM の GitHub Releases](https://github.com/vrm-c/UniVRM/releases) にあります。
+
+個別のエラーの説明は次のページにあります。
+
+- Export：[Export時にBlendShapeが乱れる](/univrm/error/0_115_0_BlendshapeCollapse/)、[Export時にBoneWeightが無くなる](/univrm/error/0_124_0_NoBoneWeight/)、[AvatarBuilder duplicate human bone 'Hips'](/univrm/error/0_124_1_AvatarBuilderDupBone/)、[NullReferenceExeption(MeshAttachInfo)](/univrm/error/0_124_1_NullReferenceExceptionMeshAttachInfo/)、[Renderer.materials に null が含まれる](/univrm/error/0_123_0_NullMaterial/)
+- SpringBone：[CapsuleCollider の 当たり判定の修正](/univrm/error/0_123_0_CapsuleCollider/)、[SpringBone と正規化の組み合わせ問題](/univrm/error/spring_bake/)
+- その他：[Multiple scripted importers](/univrm/error/0_100_1_multiple_scripted_importers/)、[Couldn't open include file](/univrm/error/0_124_2_could_not_include/)、[SkinnedMeshRenderer.rootBone](/univrm/error/skinnedmeshrenderer_rootbone/)、[CS1061](/univrm/error/cs1061/)
+
+ここに無いエラーは [エラーの報告](/univrm/error/report_error/) を見てください。
+VRM-1.0 の SpringBone を実行時に扱うときの注意は [VRMC_springBone-1.0](/api/springbone/vrm1/) にまとめています。
+
 ## export
 
 :::caution[`0.x` export 時に blendshape の bake が無い]

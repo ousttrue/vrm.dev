@@ -2,6 +2,14 @@
 title: "`vrm-0.x` VRMFirstPersonの使い方"
 sourcePath: "docs/api/firstperson/firstperson.md"
 ---
+:::caution[VRM-0.x（旧版）向けのページです]
+
+このページは、VRM-0.x のコンポーネント（`VRM.VRMFirstPerson`）を使う場合の説明です。
+VRM-1.0 のモデル（VRM-0.x のファイルを `Vrm10.LoadPathAsync` で VRM-1.0 としてロードした場合も含む）では、`Vrm10Instance.Vrm.FirstPerson.SetupAsync` を使います。
+[`vrm-1.0` FirstPerson](/api/firstperson/vrm1_firstperson/) を見てください。
+
+:::
+
 [FirstPerson と Renderer の可視制御 ](/api/firstperson/first_person/)
 
 実行時に**VRMFirstPerson.Setup**を呼び出すことで、FirstPerson設定に応じた Renderer の可視制御を行うことができます。
@@ -73,3 +81,8 @@ public class SetupExample : MonoBehaviour
     }
 }
 ```
+
+## 関連ページ
+
+- [FirstPersonSample](/api/sample/vrm0x/FirstPersonSample/)：VRM-0.x の FirstPerson のサンプル
+- [`vrm-1.0` FirstPerson](/api/firstperson/vrm1_firstperson/)：VRM-1.0 の場合

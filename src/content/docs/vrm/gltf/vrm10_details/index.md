@@ -2,6 +2,12 @@
 title: "vrm-1.0 glTF 格納詳細"
 sourcePath: "docs/vrm/gltf/vrm10_details.md"
 ---
+:::note[関連ページ]
+VRM 1.0 の構成（拡張の一覧）は [VRM-1.0](/vrm1/)、VRM 0.x からの変更点の一覧は [VRM-1.0の変更点](/vrm1/changed/) にあります。
+ヒューマノイドボーンと初期姿勢（T-pose）は [VRMC_vrm: humanoid](/vrm1/humanoid/) を参照してください。
+このページは、VRM 1.0 の glTF への格納のうち、実装で注意が必要な点を補足します。
+:::
+
 :::caution
 import, export の実装で注意が必要です。
 :::
