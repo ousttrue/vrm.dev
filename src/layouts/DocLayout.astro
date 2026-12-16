@@ -6,7 +6,7 @@ import { getCollection } from 'astro:content';
 import Header from '../components/Header.astro';
 import SidebarItems from '../components/SidebarItems.astro';
 import Toc from '../components/Toc.astro';
-import { sectionOf, flatten } from '../sidebar';
+import { sectionOf, flatten, childrenOf } from '../sidebar';
 import { t, type Locale } from '../i18n/ui';
 import { keyColorOf, localizeUrl, splitLocale, urlOf } from '../lib/docs';
 import '../styles/global.css';
@@ -18,8 +18,10 @@ interface Props {
   headings: MarkdownHeading[];
   /** 英訳が無く、日本語ページを代わりに表示しているとき true。 */
   untranslated?: boolean;
+  /** 本文が空のとき true。サイドバーで配下にあるページの一覧を代わりに出す。 */
+  empty?: boolean;
 }
-const { title, baseId, locale, headings, untranslated } = Astro.props;
+const { title, baseId, locale, headings, untranslated, empty } = Astro.props;
 
 // URL（ロケールの接頭辞なし）→ タイトル。その言語の訳があれば訳のタイトルを使う。
 const titles = new Map<string, string>();
@@ -31,6 +33,7 @@ const pageUrl = urlOf(baseId);
 const section = sectionOf(pageUrl);
 const order = section ? flatten(section.items) : [];
 const i = order.indexOf(pageUrl);
+const children = empty ? childrenOf(pageUrl) ?? [] : [];
 const prev = i > 0 ? order[i - 1] : undefined;
 const next = i >= 0 && i < order.length - 1 ? order[i + 1] : undefined;
 ---
@@ -58,6 +61,17 @@ const next = i >= 0 && i < order.length - 1 ? order[i + 1] : undefined;
         {untranslated && <p class="untranslated" data-pagefind-ignore>{t(locale, 'untranslated')}</p>}
         <h1>{title}</h1>
         <div class="content"><slot /></div>
+        {children.length > 0 && (
+          <ul class="child-list">
+            {children.map((c) =>
+              typeof c === 'string'
+                ? <li><a href={localizeUrl(c, locale)}>{titles.get(c) ?? c}</a></li>
+                : 'href' in c
+                  ? <li><a href={c.href}>{c.label[locale]}</a></li>
+                  : <li>{c.link ? <a href={localizeUrl(c.link, locale)}>{c.label[locale]}</a> : c.label[locale]}</li>,
+            )}
+          </ul>
+        )}
         <nav class="pager" data-pagefind-ignore>
           {prev ? <a class="prev" href={localizeUrl(prev, locale)}>← {titles.get(prev) ?? prev}</a> : <span />}
           {next ? <a class="next" href={localizeUrl(next, locale)}>{titles.get(next) ?? next} →</a> : <span />}

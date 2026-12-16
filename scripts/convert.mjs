@@ -9,10 +9,16 @@
 // source が docs/ のものが対象。出力先は new の URL（例: /api/firstperson/ → api/firstperson/index.md）。
 //
 // 変換内容（詳細は CLAUDE.md「旧サイトからの変換ルール」）:
-//   - 本文の最初の `# 見出し` を frontmatter の title にし、本文から外す。
+//   - タイトル：対応表の title 列 → 旧 frontmatter の title → 本文の最初の `# 見出し`（本文から外す）の順に使う。
+//     `# 見出し` が無く、本文が `## 見出し` で始まるページは、その見出しを使う。
 //   - `:::info タイトル` → `:::note[タイトル]`（info→note、warning→caution）。
 //   - サイト内のリンク（`/foo/`、`pathname:///foo`、`https://vrm.dev/foo/`）を、対応表で新 URL に書き換える。
 //     対応表に無い・転送先が決まっていないリンクは、そのまま残して最後に一覧を出す。
+//     リリースノート（/release/<番号>/<タグ>）へのリンクは、対応表に無くても GitHub Releases のタグに向ける。
+//   - `import x from './y.svg'` と `<img src={x} />` は `![](./y.svg)` にする。SVG が参照している
+//     jpg・png は、SVG の中に data URI で埋め込む（旧サイトの custom_svg_loader.ts と同じ。<img> で表示する
+//     SVG は外部の画像を読めないため）。
+//   - Docusaurus の `<DocCardList />` とその import は外す（中身の無い目次ページには、レイアウトが配下の一覧を出す）。
 //   - 独自部品（GitHubIssue など）を使うページは .mdx、それ以外は .md で出力する。
 //   - 旧 frontmatter の aliases などは出力しない（aliases は対応表に入っている）。
 
@@ -49,9 +55,13 @@ const idOfUrl = (url) => (url === '/' ? 'index' : url.replace(/^\/|\/$/g, '') + 
 function makeLinkResolver(map) {
   const byOld = new Map(map.map((r) => [r.old, r]));
   return (p) => {
-    const key = /\.[A-Za-z0-9]+$/.test(p) || p.endsWith('/') ? p : p + '/';
+    // ファイル（/licenses/1.0/index.html など）以外は末尾を / にそろえる。v0.44 のような版番号は拡張子ではない
+    const key = /\.(html?|png|jpe?g|gif|svg|webp|pdf|zip)$/i.test(p) || p.endsWith('/') ? p : p + '/';
     const row = byOld.get(key) ?? byOld.get(key.replace(/index\.html$/, ''));
-    if (!row || !row.new || row.action === 'gone' || row.action === 'undecided') return null;
+    if (!row || !row.new || row.action === 'gone' || row.action === 'undecided') {
+      const rel = key.match(/^\/release\/\d+\/(v[\d.]+)\/$/);
+      return rel ? `https://github.com/vrm-c/UniVRM/releases/tag/${rel[1]}` : null;
+    }
     return row.new;
   };
 }
@@ -93,6 +103,7 @@ function convertBody(body, file, resolveLink, unresolved) {
   let title = null;
   let inFence = null;
   const out = [];
+  const svgImports = new Map(); // 変数名 → './y.svg'
   for (const line of lines) {
     const fence = line.match(/^\s*(`{3,}|~{3,})/);
     if (fence) {
@@ -107,6 +118,12 @@ function convertBody(body, file, resolveLink, unresolved) {
       title = line.replace(/^#\s+/, '').replace(/\s+#*\s*$/, '').trim();
       continue;
     }
+    const svgImport = line.match(/^import\s+(\w+)\s+from\s+['"](\.\/[^'"]+\.svg)['"];?\s*$/);
+    if (svgImport) { svgImports.set(svgImport[1], svgImport[2]); continue; }
+    if (/^import\s+DocCardList\s+from\s+['"]@theme\/DocCardList['"];?\s*$/.test(line) || /^\s*<DocCardList\s*\/>\s*$/.test(line)) continue;
+    if (/^import\s.*\sfrom\s+['"]/.test(line)) throw new Error(`${file}: unsupported import: ${line}`);
+    const svgImg = line.match(/^(\s*)<img\s+src=\{(\w+)\}\s*\/>\s*$/);
+    if (svgImg && svgImports.has(svgImg[2])) { out.push(`${svgImg[1]}![](${svgImports.get(svgImg[2])})`); continue; }
     const adm = line.match(/^(\s*):::(\w+)(?:\s+(.*))?$/);
     if (adm) {
       const kind = ADMONITION[adm[2]];
@@ -129,7 +146,22 @@ function convertBody(body, file, resolveLink, unresolved) {
   }
   // タイトルを抜いた後の先頭の空行を詰める
   while (out.length && out[0].trim() === '') out.shift();
+  // `# 見出し` が無く、本文が `## 見出し` で始まるときは、それをタイトルにする
+  if (title === null && /^##\s+/.test(out[0] ?? '')) {
+    title = out.shift().replace(/^##\s+/, '').replace(/\s+#*\s*$/, '').trim();
+    while (out.length && out[0].trim() === '') out.shift();
+  }
   return { title, body: out.join('\n') };
+}
+
+/** SVG が相対パスで参照している jpg・png を data URI にして埋め込む。 */
+function inlineSvgImages(svg, dir) {
+  return svg.replace(/(href=")([^"#:]+\.(png|jpe?g))(")/gi, (m, a, file, ext, b) => {
+    const p = path.join(dir, file);
+    if (!fs.existsSync(p)) return m;
+    const mime = /png/i.test(ext) ? 'image/png' : 'image/jpeg';
+    return `${a}data:${mime};base64,${fs.readFileSync(p).toString('base64')}${b}`;
+  });
 }
 
 function main() {
@@ -140,14 +172,14 @@ function main() {
     .filter((r) => targets.length === 0 || targets.some((t) => r.source === t || r.source.startsWith(t.replace(/\/?$/, '/'))));
   const report = { md: 0, mdx: 0, noTitle: [], unresolved: [] };
 
-  for (const { source: rel, new: url } of pages) {
+  for (const { source: rel, new: url, title: titleOverride } of pages) {
     const srcPath = path.join(oldRepo, rel);
     const src = fs.readFileSync(srcPath, 'utf8');
     const { data, body: rawBody } = splitFrontmatter(src);
     const { title: heading, body } = convertBody(rawBody, rel, resolveLink, report.unresolved);
     const id = idOfUrl(url);
-    const title = data.title ?? heading ?? path.basename(rel).replace(/\.mdx?$/, '');
-    if (!data.title && !heading) report.noTitle.push(rel);
+    const title = titleOverride || data.title || heading || path.basename(rel).replace(/\.mdx?$/, '');
+    if (!titleOverride && !data.title && !heading) report.noTitle.push(rel);
 
     const usesComponents = COMPONENTS.some((c) => new RegExp(`<${c}[\\s/>]`).test(body));
     const ext = usesComponents ? '.mdx' : '.md';
@@ -164,8 +196,10 @@ function main() {
     fs.writeFileSync(dest, fm.join('\n') + body.replace(/\s*$/, '\n'));
 
     // 同じフォルダにある画像などのファイルも、出力先のフォルダへ複製する（相対パスの画像参照のため）
-    for (const f of fs.readdirSync(path.dirname(srcPath))) {
-      if (/\.(png|jpe?g|gif|svg|webp)$/i.test(f)) fs.copyFileSync(path.join(path.dirname(srcPath), f), path.join(path.dirname(dest), f));
+    const srcDir = path.dirname(srcPath);
+    for (const f of fs.readdirSync(srcDir)) {
+      if (/\.svg$/i.test(f)) fs.writeFileSync(path.join(path.dirname(dest), f), inlineSvgImages(fs.readFileSync(path.join(srcDir, f), 'utf8'), srcDir));
+      else if (/\.(png|jpe?g|gif|webp)$/i.test(f)) fs.copyFileSync(path.join(srcDir, f), path.join(path.dirname(dest), f));
     }
   }
 

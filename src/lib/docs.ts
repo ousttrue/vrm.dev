@@ -28,10 +28,11 @@ export function slugOf(baseId: string, locale: Locale = defaultLocale): string |
 // キーカラーの区分。CLAUDE.md「配色（キーカラー）」を参照。
 export type KeyColor = 'vrm1' | 'vrm0' | 'gltf' | 'other';
 
+// 上から順に当てはめ、最初に一致したものを使う。どれにも一致しなければグレー。
 const KEY_COLOR_RULES: [RegExp, KeyColor][] = [
   [/^(vrm1|vrma|univrm1)(\/|$)/, 'vrm1'],
-  [/^(vrm|univrm)(\/|$)/, 'vrm0'],
-  [/^gltf(\/|$)/, 'gltf'],
+  [/^(univrm|vrm\/how_to_make_vrm)(\/|$)/, 'vrm0'],
+  [/^(gltf|api\/gltf)(\/|$)/, 'gltf'],
 ];
 
 export function keyColorOf(baseId: string): KeyColor {

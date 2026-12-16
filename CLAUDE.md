@@ -17,10 +17,10 @@ VRM の公式ドキュメントサイト vrm.dev を、Docusaurus から Astro �
 - Astro のテレメトリーは止める。ローカルと CI の両方で `ASTRO_TELEMETRY_DISABLED=1` を設定する。開発用ツールバーも外部と通信するので、`devToolbar: { enabled: false }` にする。
 - 構成と URL は全面的に変えてよい。旧 URL は「移動先へ飛ばすだけの HTML」を別フォルダに生成して救う。
 - 上部メニューは次の 4 区分。
-  1. VRM について（対応アプリ＝ShowCase を前の方に置く。VRM とは、仕様解説 1.0 / VRMA / 0.x）
-  2. UniVRM の使い方（VRM-1.0 向け）
-  3. UniVRM の使い方（VRM-0.x 向け）
-  4. UniVRM を使った開発（API、UniGLTF、リリース情報）
+  1. VRMについて（対応アプリ＝ShowCase を前の方に置く。VRM とは、仕様解説 1.0 / VRMA / 0.x）
+  2. VRM-1.0(UniVRM)（UniVRM の使い方、VRM-1.0 向け）
+  3. VRM-0.X(UniVRM)（UniVRM の使い方、VRM-0.x 向け）
+  4. 開発(UniVRM)（API、UniGLTF、エラー、リリース情報）
 - 旧 blog は削除し、移行しない。旧 blog の URL はトップページへリダイレクトする。
 - リリースノートは移行しない。GitHub Releases へのリンクに切り替え、旧リリースノートの URL は対応する GitHub Releases のページへリダイレクトする。
 - ShowCase は掲載内容を完全に引き継ぐ（機能ではなく内容）。旧 `src/data/users.ts`・`tags.ts` のデータを移し、画面は Astro のページ＋Vue で作り直す。移行前後で件数と中身を突き合わせる（移行時点で 178 件）。
@@ -45,11 +45,14 @@ VRM の公式ドキュメントサイト vrm.dev を、Docusaurus から Astro �
 
 ## 旧サイトからの変換ルール
 
-- ページタイトル：コンテンツコレクションのスキーマで frontmatter の `title` を必須にする。旧ページにはほぼ無いので、本文の最初の見出しから生成し、その見出しは本文から外す。
+- ページタイトル：コンテンツコレクションのスキーマで frontmatter の `title` を必須にする。旧ページにはほぼ無いので、本文の最初の見出しから生成し、その見出しは本文から外す。見出しの無いページ（旧サイトではファイル名が表示されていた）は、URL 対応表の `title` 列で手で付ける。
 - 注記ボックス：Docusaurus の `:::info タイトル` などを、`:::note[タイトル]` 形式のコンテナ指令に変換する。種類は note / tip / caution / danger の 4 つで、info → note、warning → caution。
 - 独自 MDX 部品（GitHubIssue、GitHubRelease、GitHubMilestone）は Vue コンポーネントにする。UniVRMSource だけは、ビルド時に UniVRM のソースを取得して Astro の `<Code>` で表示するため、Astro コンポーネントにした（取得に失敗してもビルドは止めない）。部品は `src/pages/[...slug].astro` で `<Content components>` に渡すので、ページ側で import しない（旧サイトの MDXComponents.js と同じ）。部品を使うページは `.mdx` にし、それ以外は `.md` のままにする。
 - 画像キャプション（旧 `remark_plugin.ts`）：Astro 7 の標準の Markdown 処理は Sätteri で、remark プラグインは動かない（動かすには @astrojs/markdown-remark が要る）。そのため Sätteri の mdast プラグインとして書き直した（`src/markdown/figure.mjs`）。alt が `img` などの意味の無い文字列のときはキャプションを出さない。
-- サイドバー（旧 `sidebars.ts`）は、自前のサイドバー定義ファイルに 4 区分で書き直す。
+- サイドバー（旧 `sidebars.ts`）は、`src/sidebar.ts` に 4 区分で書き直した。旧サイトでリリースノートの下にあった「Error」は「開発(UniVRM)」に入れた。旧サイトでもサイドバーに無かったページ（`/api/`、`/api/load/` など 6 件）は、URL の近いページの区分のサイドバーを表示する。
+- コードブロックの `title="…"` は、コードの上に見出しとして出す（`src/markdown/code-title.mjs`）。
+- Docusaurus の `<DocCardList />` は外す。本文の無い目次ページには、レイアウトがサイドバーで配下にあるページの一覧を出す。
+- MDX の `import x from './y.svg'` で読み込んでいた SVG は、普通の画像にし、SVG が参照する jpg は SVG に埋め込む（旧 `custom_svg_loader.ts` と同じ）。
 - 検索は Pagefind を使う。ビルド後に Pagefind で `dist/` の索引を作り、Pagefind 同梱の UI を使う。旧サイトの検索プラグイン（easyops-cn）は移さない。
 - 旧 frontmatter の `aliases`（旧 URL）は、リダイレクト HTML の生成元に使ってから削除する。
 - 変換は手作業でなくスクリプトで行い、スクリプトはリポジトリに残す（`scripts/convert.mjs`）。
@@ -81,9 +84,9 @@ VRM の公式ドキュメントサイト vrm.dev を、Docusaurus から Astro �
 - `src/content/docs/`：変換したページ。手で編集せず、変換スクリプトで作り直す（本移行が終わって旧サイトを手放すまで）。`<URL のパス>/index.md(x)` の形で置く。`src/content.config.ts` のスキーマで `title` を必須にしている。id はファイルのパス（拡張子なし、大文字小文字はそのまま）。
 - `src/pages/[...slug].astro`：全ページの出力。英語を有効にすると、訳の無いページは日本語ページを「未翻訳」のお知らせ付きで `/en/` 以下に出す（その言語の検索索引には入れない）。
 - `src/sidebar.ts`：上部メニューの 4 区分とサイドバーの定義。ページは URL（ロケールの接頭辞なし）で指し、タイトルを表示する。区分やグループのラベルは日英で持つ。
-- `src/lib/docs.ts`：id から URL・言語・キーカラーを決める。キーカラーはパスの先頭（`vrm1`・`vrma`・`univrm1` → オレンジ、`vrm`・`univrm` → 青、`gltf` → 緑）で決まる。
+- `src/lib/docs.ts`：id から URL・言語・キーカラーを決める。キーカラーはパスの先頭で決まる（`vrm1`・`vrma`・`univrm1` → オレンジ、`univrm`・`vrm/how_to_make_vrm` → 青、`gltf`・`api/gltf` → 緑、ほか → グレー）。
 - `src/i18n/ui.ts`：画面上の文言（日英）と、公開する言語（`enabledLocales`）。英語を公開するときは、ここと `astro.config.mjs` の `i18n.locales` の両方に `en` を足す。
-- `src/markdown/`：Sätteri の mdast プラグイン。`callout.mjs`（注記）と `figure.mjs`（キャプション）。Markdown の `directive` 機能を有効にすると、本文中の `12:30` の `:30` のような文字列までテキスト指令として解釈される。`callout.mjs` は、それを元の文字列に戻す処理も持っている。
+- `src/markdown/`：Sätteri の mdast プラグイン。`callout.mjs`（注記）、`figure.mjs`（キャプション）、`code-title.mjs`（コードブロックの見出し）。Markdown の `directive` 機能を有効にすると、本文中の `12:30` の `:30` のような文字列までテキスト指令として解釈される。`callout.mjs` は、それを元の文字列に戻す処理も持っている。
 - `src/styles/global.css`：配色とレイアウト。キーカラーは `<body data-key-color>` で切り替える。
 - `public/`：旧 `static/` の images・licenses・favicons を変換スクリプトで複製したもの。
 

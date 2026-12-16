@@ -5,6 +5,7 @@ import vue from '@astrojs/vue';
 import { satteri } from '@astrojs/markdown-satteri';
 import { calloutPlugin } from './src/markdown/callout.mjs';
 import { figurePlugin } from './src/markdown/figure.mjs';
+import { codeTitlePlugin } from './src/markdown/code-title.mjs';
 
 export default defineConfig({
   site: 'https://vrm.dev',
@@ -15,7 +16,7 @@ export default defineConfig({
   markdown: {
     processor: satteri({
       features: { directive: true },
-      mdastPlugins: [calloutPlugin, figurePlugin],
+      mdastPlugins: [calloutPlugin, figurePlugin, codeTitlePlugin],
     }),
   },
   i18n: {

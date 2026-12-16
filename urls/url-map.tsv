@@ -1,676 +1,676 @@
-old	action	new	source	note
-/	page	/	src/pages/index.tsx	トップページ
-/api/	page	/api/	docs/api/index.md	
-/api/api_update/	page	/api/api_update/	docs/api/api_update.md	
-/api/build/	gone			旧サイトでも 404（link: /release/112/v0.125.0/）
-/api/coordinate/	page	/api/coordinate/	docs/api/coordinate.md	
-/api/editor-import/scripted_importer/	page	/api/editor-import/scripted_importer/	docs/api/editor-import/scripted_importer.md	
-/api/editor-import/vrm0x/	page	/api/editor-import/vrm0x/	docs/api/editor-import/vrm0x.md	
-/api/firstperson/	page	/api/firstperson/	docs/api/firstperson/firstperson.md	
-/api/firstperson/first_person/	page	/api/firstperson/first_person/	docs/api/firstperson/first_person.md	
-/api/firstperson/vrm1_firstperson/	page	/api/firstperson/vrm1_firstperson/	docs/api/firstperson/vrm1_firstperson.md	
-/api/gltf/0_36_update/	page	/api/gltf/0_36_update/	docs/api/gltf/0_36_update.md	
-/api/gltf/how_to_impl_extension/	page	/api/gltf/how_to_impl_extension/	docs/api/gltf/how_to_impl_extension.md	
-/api/humanoid/	page	/api/humanoid/	docs/api/humanoid/index.md	
-/api/humanoid/UniHumanoid/	page	/api/humanoid/UniHumanoid/	docs/api/humanoid/UniHumanoid.md	
-/api/humanoid/Vrm10RuntimeControlRig/	page	/api/humanoid/Vrm10RuntimeControlRig/	docs/api/humanoid/Vrm10RuntimeControlRig.md	
-/api/humanoid/runtime_vrma/	page	/api/humanoid/runtime_vrma/	docs/api/humanoid/runtime_vrma.md	
-/api/humanoid/useAnimator/	page	/api/humanoid/useAnimator/	docs/api/humanoid/useAnimator.md	
-/api/humanoid/vrm0_copy_rotation/	page	/api/humanoid/vrm0_copy_rotation/	docs/api/humanoid/vrm0_copy_rotation.md	
-/api/load/	page	/api/load/	docs/api/load/index.md	
-/api/material/0_76_texture_deserializer/	page	/api/material/0_76_texture_deserializer/	docs/api/material/0_76_texture_deserializer.md	
-/api/material/0_96_1_use_gamma_colorspace/	page	/api/material/0_96_1_use_gamma_colorspace/	docs/api/material/0_96_1_use_gamma_colorspace.md	
-/api/material/make_custom_material/	page	/api/material/make_custom_material/	docs/api/material/make_custom_material/index.md	
-/api/material/make_custom_material/IMaterialDescriptorGenerator/	page	/api/material/make_custom_material/IMaterialDescriptorGenerator/	docs/api/material/make_custom_material/IMaterialDescriptorGenerator.md	
-/api/material/make_custom_material/custom_mtoon/	page	/api/material/make_custom_material/custom_mtoon/	docs/api/material/make_custom_material/custom_mtoon.md	
-/api/material/make_custom_material/custom_pbr/	page	/api/material/make_custom_material/custom_pbr/	docs/api/material/make_custom_material/custom_pbr.md	
-/api/material/texture_manipulation/	page	/api/material/texture_manipulation/	docs/api/material/texture_manipulation.md	
-/api/material/transparent_zwrite/	page	/api/material/transparent_zwrite/	docs/api/material/transparent_zwrite.md	
-/api/material/urp/	page	/api/material/urp/	docs/api/material/urp.md	
-/api/mesh/bake/	page	/api/mesh/bake/	docs/api/mesh/bake.md	
-/api/project/include_shaders/	page	/api/project/include_shaders/	docs/api/project/include_shaders.md	
-/api/project/packages/	page	/api/project/packages/	docs/api/project/packages.md	
-/api/runtime-import/	page	/api/runtime-import/	docs/api/runtime-import/index.md	
-/api/runtime-import/UniGLTF_GltfData/	page	/api/runtime-import/UniGLTF_GltfData/	docs/api/runtime-import/UniGLTF_GltfData.md	
-/api/runtime-import/UniGLTF_GltfUtility/	page	/api/runtime-import/UniGLTF_GltfUtility/	docs/api/runtime-import/UniGLTF_GltfUtility.md	
-/api/runtime-import/UniGLTF_IAwaitCaller/	page	/api/runtime-import/UniGLTF_IAwaitCaller/	docs/api/runtime-import/UniGLTF_IAwaitCaller.md	
-/api/runtime-import/UniGLTF_RuntimeGltfInstance/	page	/api/runtime-import/UniGLTF_RuntimeGltfInstance/	docs/api/runtime-import/UniGLTF_RuntimeGltfInstance.md	
-/api/runtime-import/UniVRM10_Vrm10/	page	/api/runtime-import/UniVRM10_Vrm10/	docs/api/runtime-import/UniVRM10_Vrm10.md	
-/api/runtime-import/UniVRM10_Vrm10Instance/	page	/api/runtime-import/UniVRM10_Vrm10Instance/	docs/api/runtime-import/UniVRM10_Vrm10Instance.md	
-/api/runtime-import/UniVRM10_Vrm10Runtime/	page	/api/runtime-import/UniVRM10_Vrm10Runtime/	docs/api/runtime-import/UniVRM10_Vrm10Runtime.md	
-/api/runtime-import/VRM_BlendShapeProxy/	page	/api/runtime-import/VRM_BlendShapeProxy/	docs/api/runtime-import/VRM_BlendShapeProxy.md	
-/api/runtime-import/VRM_VRMData/	page	/api/runtime-import/VRM_VRMData/	docs/api/runtime-import/VRM_VRMData.md	
-/api/runtime-import/VRM_VrmUtility/	page	/api/runtime-import/VRM_VrmUtility/	docs/api/runtime-import/VRM_VrmUtility.md	
-/api/runtime-import/import_basisu/	page	/api/runtime-import/import_basisu/	docs/api/runtime-import/import_basisu.md	
-/api/sample/	page	/api/sample/	docs/api/sample/index.md	
-/api/sample/sample_install/	page	/api/sample/sample_install/	docs/api/sample/sample_install.md	
-/api/sample/vrm0x/AnimationBridgeSample/	page	/api/sample/vrm0x/AnimationBridgeSample/	docs/api/sample/vrm0x/AnimationBridgeSample.md	
-/api/sample/vrm0x/FirstPersonSample/	page	/api/sample/vrm0x/FirstPersonSample/	docs/api/sample/vrm0x/FirstPersonSample.md	
-/api/sample/vrm0x/RuntimeExporterSample/	page	/api/sample/vrm0x/RuntimeExporterSample/	docs/api/sample/vrm0x/RuntimeExporterSample.md	
-/api/sample/vrm0x/SimpleViewer/	page	/api/sample/vrm0x/SimpleViewer/	docs/api/sample/vrm0x/SimpleViewer.md	
-/api/sample/vrm10/ClothSample/	page	/api/sample/vrm10/ClothSample/	docs/api/sample/vrm10/ClothSample.md	
-/api/sample/vrm10/SimpleVrma/	page	/api/sample/vrm10/SimpleVrma/	docs/api/sample/vrm10/SimpleVrma.md	
-/api/sample/vrm10/VRM10FirstPersonSample/	page	/api/sample/vrm10/VRM10FirstPersonSample/	docs/api/sample/vrm10/VRM10FirstPersonSample.md	
-/api/sample/vrm10/VRM10RuntimeExporterSample/	page	/api/sample/vrm10/VRM10RuntimeExporterSample/	docs/api/sample/vrm10/VRM10RuntimeExporterSample.md	
-/api/sample/vrm10/VRM10Viewer/	page	/api/sample/vrm10/VRM10Viewer/	docs/api/sample/vrm10/VRM10Viewer.md	
-/api/spring/spring_and_scaling/	gone			旧サイトでも 404（link: /en/api/spring/spring_and_scaling/）
-/api/springbone/vrm0/	page	/api/springbone/vrm0/	docs/api/springbone/vrm0/index.md	
-/api/springbone/vrm0/VRM_IVrm0XSpringBoneRuntime/	page	/api/springbone/vrm0/VRM_IVrm0XSpringBoneRuntime/	docs/api/springbone/vrm0/VRM_IVrm0XSpringBoneRuntime.md	
-/api/springbone/vrm0/VRM_VRMSpringBone/	page	/api/springbone/vrm0/VRM_VRMSpringBone/	docs/api/springbone/vrm0/VRM_VRMSpringBone.md	
-/api/springbone/vrm0/jobs/	page	/api/springbone/vrm0/jobs/	docs/api/springbone/vrm0/jobs.md	
-/api/springbone/vrm1/	page	/api/springbone/vrm1/	docs/api/springbone/vrm1/index.md	
-/api/springbone/vrm1/IVrm10SpringBoneRuntime/	page	/api/springbone/vrm1/IVrm10SpringBoneRuntime/	docs/api/springbone/vrm1/IVrm10SpringBoneRuntime.md	
-/api/springbone/vrm1/VRMC_springBone_extended_collider/	page	/api/springbone/vrm1/VRMC_springBone_extended_collider/	docs/api/springbone/vrm1/VRMC_springBone_extended_collider.md	
-/blog/	redirect	/		blog は移行しない
-/blog/2024/01/01/contributing/	redirect	/		blog は移行しない
-/blog/2024/01/02/translation/	redirect	/		blog は移行しない
-/blog/2024/01/03/build/	redirect	/		blog は移行しない
-/blog/2024/01/04/system/	redirect	/		blog は移行しない
-/blog/2024/01/05/vrm_application/	redirect	/		blog は移行しない
-/blog/2024/01/12/blog-post/	redirect	/		blog は移行しない
-/blog/2024/01/17/english-url/	redirect	/		blog は移行しない
-/blog/2024/02/19/api/	redirect	/		blog は移行しない
-/blog/2024/07/03/	redirect	/		blog は移行しない
-/blog/archive/	redirect	/		blog は移行しない
-/blog/authors/	redirect	/		blog は移行しない
-/blog/tags/	redirect	/		blog は移行しない
-/blog/tags/maintenance/	redirect	/		blog は移行しない
-/dev/univrm-0.xx/gltf/animation_exporter/	redirect	/gltf/animation_exporter/		alias of docs/gltf/animation_exporter.md（旧サイトでは 404）
-/dev/univrm-0.xx/gltf/how_to_create_glb/	redirect	/gltf/glb_export/		alias of docs/gltf/glb_export.md（旧サイトでは 404）
-/dev/univrm-0.xx/programming/	redirect	/univrm/programming/		alias of docs/univrm/programming/index.md（旧サイトでは 404）
-/dev/univrm-0.xx/programming/univrm_use_blendshape/	gone			旧サイトでも 404（link: /release/056/v0.58.0/）
-/docs/gltf/scripted_importer/	redirect	/gltf/		alias of docs/gltf/index.md（旧サイトでは 404）
-/docs/gltf/unigltf/	redirect	/gltf/		alias of docs/gltf/index.md（旧サイトでは 404）
-/docs/gltf/update/	redirect	/gltf/		alias of docs/gltf/index.md（旧サイトでは 404）
-/docs/univrm	gone			旧サイトでも 404（link: /release/079/v0.81.0/）
-/docs/univrm/blendshape/univrm_bake_blendshape/	gone			旧サイトでも 404（link: /release/056/v0.62.0/）
-/docs/univrm/export/univrm_export/	gone			旧サイトでも 404（link: /release/056/v0.58.0/）
-/docs/univrm/gltf/glb_import/	gone			旧サイトでも 404（link: /release/068/v0.68.0/）
-/docs/univrm/gltf/gltf_about/	redirect	/gltf/		alias of docs/gltf/index.md（旧サイトでは 404）
-/docs/univrm/gltf/how_to_create_glb/	redirect	/gltf/glb_export/		alias of docs/gltf/glb_export.md（旧サイトでは 404）
-/docs/univrm/gltf/how_to_impl_extension/	redirect	/univrm/programming/		alias of docs/univrm/programming/index.md（旧サイトでは 404）
-/docs/univrm/gltf/unigltf/	redirect	/gltf/		alias of docs/gltf/index.md（旧サイトでは 404）
-/docs/univrm/humanoid/humanoid/	redirect	/univrm/humanoid/humanoid_overview/		alias of docs/univrm/humanoid/humanoid_overview.md（旧サイトでは 404）
-/docs/univrm/humanoid/meshutility_humanoid/	gone			旧サイトでも 404（link: /release/056/v0.60.0/）
-/docs/univrm/humanoid/t_pose/	redirect	/univrm/humanoid/humanoid_overview/		alias of docs/univrm/humanoid/humanoid_overview.md（旧サイトでは 404）
-/docs/univrm/humanoid/vrm_tpose/	redirect	/univrm/humanoid/humanoid_overview/		alias of docs/univrm/humanoid/humanoid_overview.md（旧サイトでは 404）
-/docs/univrm/install/unity_version/	gone			旧サイトでも 404（link: /release/079/v0.81.0/）
-/docs/univrm/install/univrm_uninstall/	gone			旧サイトでも 404（link: /release/079/v0.81.0/）
-/docs/univrm/install/univrm_version/	gone			旧サイトでも 404（link: /release/079/v0.81.0/）
-/docs/univrm/programming/runtime_import/	redirect	/univrm/programming/		alias of docs/univrm/programming/index.md（旧サイトでは 404）
-/docs/univrm/programming/univrm_api_history/	redirect	/univrm/programming/		alias of docs/univrm/programming/index.md（旧サイトでは 404）
-/docs/univrm/programming/univrm_use_blendshape/	redirect	/univrm/programming/		alias of docs/univrm/programming/index.md（旧サイトでは 404）
-/docs/univrm/programming/univrm_use_firstperson/	redirect	/univrm/programming/		alias of docs/univrm/programming/index.md（旧サイトでは 404）
-/docs/univrm/settings/lookat_settings/	redirect	/univrm/lookat/lookat_blendshape/		alias of docs/univrm/lookat/lookat_blendshape.md（旧サイトでは 404）
-/docs/univrm/shaders/mtoon/	redirect	/univrm/shaders/shader_mtoon/		alias of docs/univrm/shaders/shader_mtoon.md（旧サイトでは 404）
-/docs/univrm/shaders/texture_import/	gone			旧サイトでも 404（link: /release/068/v0.69.0/）
-/docs/univrm/shaders/univrm_vrmshaders/	gone			旧サイトでも 404（link: /release/068/v0.76.0/）
-/docs/univrm/univrm_workflow/	redirect	/vrm/how_to_make_vrm/		alias of docs/vrm/how_to_make_vrm/index.md（旧サイトでは 404）
-/en	gone			旧サイトでも 301（link: /blog/2024/01/02/translation/）
-/en/	redirect	/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/	redirect	/api/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/0_58_blendshape/	gone			旧サイトでも 404（link: /en/vrm/vrm_development/）
-/en/api/api_update/	redirect	/api/api_update/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/coordinate/	redirect	/api/coordinate/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/editor-import/scripted_importer/	redirect	/api/editor-import/scripted_importer/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/editor-import/vrm0x/	redirect	/api/editor-import/vrm0x/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/firstperson/	redirect	/api/firstperson/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/firstperson/first_person/	redirect	/api/firstperson/first_person/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/firstperson/vrm1_firstperson/	redirect	/api/firstperson/vrm1_firstperson/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/gltf/0_36_update/	redirect	/api/gltf/0_36_update/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/gltf/how_to_impl_extension/	redirect	/api/gltf/how_to_impl_extension/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/humanoid/	redirect	/api/humanoid/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/humanoid/UniHumanoid/	redirect	/api/humanoid/UniHumanoid/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/humanoid/Vrm10RuntimeControlRig/	redirect	/api/humanoid/Vrm10RuntimeControlRig/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/humanoid/runtime_vrma/	redirect	/api/humanoid/runtime_vrma/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/humanoid/useAnimator/	redirect	/api/humanoid/useAnimator/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/humanoid/vrm0_copy_rotation/	redirect	/api/humanoid/vrm0_copy_rotation/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/load/	redirect	/api/load/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/material/0_76_texture_deserializer/	redirect	/api/material/0_76_texture_deserializer/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/material/0_96_1_use_gamma_colorspace/	redirect	/api/material/0_96_1_use_gamma_colorspace/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/material/make_custom_material/	redirect	/api/material/make_custom_material/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/material/make_custom_material/IMaterialDescriptorGenerator/	redirect	/api/material/make_custom_material/IMaterialDescriptorGenerator/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/material/make_custom_material/custom_mtoon/	redirect	/api/material/make_custom_material/custom_mtoon/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/material/make_custom_material/custom_pbr/	redirect	/api/material/make_custom_material/custom_pbr/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/material/texture_manipulation/	redirect	/api/material/texture_manipulation/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/material/transparent_zwrite/	redirect	/api/material/transparent_zwrite/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/material/urp/	redirect	/api/material/urp/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/mesh/bake/	redirect	/api/mesh/bake/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/project/include_shaders/	redirect	/api/project/include_shaders/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/project/packages/	redirect	/api/project/packages/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/	redirect	/api/runtime-import/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/UniGLTF_GltfData/	redirect	/api/runtime-import/UniGLTF_GltfData/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/UniGLTF_GltfUtility/	redirect	/api/runtime-import/UniGLTF_GltfUtility/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/UniGLTF_IAwaitCaller/	redirect	/api/runtime-import/UniGLTF_IAwaitCaller/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/UniGLTF_RuntimeGltfInstance/	redirect	/api/runtime-import/UniGLTF_RuntimeGltfInstance/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/UniVRM10_Vrm10/	redirect	/api/runtime-import/UniVRM10_Vrm10/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/UniVRM10_Vrm10Instance/	redirect	/api/runtime-import/UniVRM10_Vrm10Instance/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/UniVRM10_Vrm10Runtime/	redirect	/api/runtime-import/UniVRM10_Vrm10Runtime/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/VRM_BlendShapeProxy/	redirect	/api/runtime-import/VRM_BlendShapeProxy/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/VRM_VRMData/	redirect	/api/runtime-import/VRM_VRMData/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/VRM_VrmUtility/	redirect	/api/runtime-import/VRM_VrmUtility/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/import_basisu/	redirect	/api/runtime-import/import_basisu/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/	redirect	/api/sample/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/sample_install/	redirect	/api/sample/sample_install/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/vrm0x/AnimationBridgeSample/	redirect	/api/sample/vrm0x/AnimationBridgeSample/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/vrm0x/FirstPersonSample/	redirect	/api/sample/vrm0x/FirstPersonSample/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/vrm0x/RuntimeExporterSample/	redirect	/api/sample/vrm0x/RuntimeExporterSample/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/vrm0x/SimpleViewer/	redirect	/api/sample/vrm0x/SimpleViewer/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/vrm10/ClothSample/	redirect	/api/sample/vrm10/ClothSample/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/vrm10/SimpleVrma/	redirect	/api/sample/vrm10/SimpleVrma/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/vrm10/VRM10FirstPersonSample/	redirect	/api/sample/vrm10/VRM10FirstPersonSample/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/vrm10/VRM10RuntimeExporterSample/	redirect	/api/sample/vrm10/VRM10RuntimeExporterSample/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/vrm10/VRM10Viewer/	redirect	/api/sample/vrm10/VRM10Viewer/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/spring/spring_and_scaling/	redirect	/		英語版だけのページ（SpringBone の実装一覧）。日本語版に対応するページが無い（2026-12-16 決定）
-/en/api/springbone/vrm0/	redirect	/api/springbone/vrm0/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/springbone/vrm0/VRM_IVrm0XSpringBoneRuntime/	redirect	/api/springbone/vrm0/VRM_IVrm0XSpringBoneRuntime/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/springbone/vrm0/VRM_VRMSpringBone/	redirect	/api/springbone/vrm0/VRM_VRMSpringBone/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/springbone/vrm0/jobs/	redirect	/api/springbone/vrm0/jobs/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/springbone/vrm1/	redirect	/api/springbone/vrm1/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/springbone/vrm1/IVrm10SpringBoneRuntime/	redirect	/api/springbone/vrm1/IVrm10SpringBoneRuntime/		英語版。英訳を始めるまで日本語ページへ転送
-/en/api/springbone/vrm1/VRMC_springBone_extended_collider/	redirect	/api/springbone/vrm1/VRMC_springBone_extended_collider/		英語版。英訳を始めるまで日本語ページへ転送
-/en/blog/	redirect	/		英語版の blog
-/en/blog/2024/01/01/contributing/	redirect	/		英語版の blog
-/en/blog/2024/01/02/translation/	redirect	/		英語版の blog
-/en/blog/2024/01/03/build/	redirect	/		英語版の blog
-/en/blog/2024/01/04/system/	redirect	/		英語版の blog
-/en/blog/2024/01/05/vrm_application/	redirect	/		英語版の blog
-/en/blog/2024/01/12/blog-post/	redirect	/		英語版の blog
-/en/blog/2024/01/17/english-url/	redirect	/		英語版の blog
-/en/blog/2024/02/19/api/	redirect	/		英語版の blog
-/en/blog/2024/07/03/	redirect	/		英語版の blog
-/en/blog/archive/	redirect	/		英語版の blog
-/en/blog/authors/	redirect	/		英語版の blog
-/en/blog/tags/	redirect	/		英語版の blog
-/en/blog/tags/maintenance/	redirect	/		英語版の blog
-/en/docs/univrm	gone			旧サイトでも 404（link: /release/079/v0.81.0/）
-/en/docs/univrm/export/univrm_export/	gone			旧サイトでも 404（link: /release/079/v0.81.0/）
-/en/docs/univrm/install/univrm_uninstall/	gone			旧サイトでも 404（link: /release/079/v0.81.0/）
-/en/docs/univrm/install/univrm_version/	gone			旧サイトでも 404（link: /release/079/v0.81.0/）
-/en/gltf/	redirect	/gltf/		英語版。英訳を始めるまで日本語ページへ転送
-/en/gltf/animation_exporter/	redirect	/gltf/animation_exporter/		英語版。英訳を始めるまで日本語ページへ転送
-/en/gltf/emission_glow/	redirect	/gltf/emission_glow/		英語版。英訳を始めるまで日本語ページへ転送
-/en/gltf/glb_export/	redirect	/gltf/glb_export/		英語版。英訳を始めるまで日本語ページへ転送
-/en/gltf/glb_import/	redirect	/gltf/glb_import/		英語版。英訳を始めるまで日本語ページへ転送
-/en/gltf/mesh_utility/	redirect	/gltf/mesh_utility/		英語版。英訳を始めるまで日本語ページへ転送
-/en/gltf/root_node/	redirect	/gltf/root_node/		英語版。英訳を始めるまで日本語ページへ転送
-/en/licenses/1.0/index.html	redirect	/licenses/1.0/index.html		英語版。static のファイルへ転送
-/en/markdown-page/	redirect	/		Docusaurus の見本ページ
-/en/release/	redirect	https://github.com/vrm-c/UniVRM/releases		リリースノートの一覧
-/en/release/055/	redirect	https://github.com/vrm-c/UniVRM/releases		リリースノートの一覧
-/en/release/055/v0.40/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.40		英語版のリリースノート
-/en/release/055/v0.41/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.41		英語版のリリースノート
-/en/release/055/v0.42/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.42		英語版のリリースノート
-/en/release/055/v0.43/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.43		英語版のリリースノート
-/en/release/055/v0.44/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.44		英語版のリリースノート
-/en/release/055/v0.45/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.45		英語版のリリースノート
-/en/release/055/v0.46/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.46		英語版のリリースノート
-/en/release/055/v0.47/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.47		英語版のリリースノート
-/en/release/055/v0.48/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.48		英語版のリリースノート
-/en/release/055/v0.49/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.49		英語版のリリースノート
-/en/release/055/v0.50/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.50		英語版のリリースノート
-/en/release/055/v0.51.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.51.0		英語版のリリースノート
-/en/release/055/v0.52.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.52.0		英語版のリリースノート
-/en/release/055/v0.53.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.53.0		英語版のリリースノート
-/en/release/055/v0.54.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.54.0		英語版のリリースノート
-/en/release/055/v0.55.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.55.0		英語版のリリースノート
-/en/release/056/	redirect	https://github.com/vrm-c/UniVRM/releases		リリースノートの一覧
-/en/release/056/v0.56.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.56.0		英語版のリリースノート
-/en/release/056/v0.57.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.57.0		英語版のリリースノート
-/en/release/056/v0.58.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.58.0		英語版のリリースノート
-/en/release/056/v0.59.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.59.0		英語版のリリースノート
-/en/release/056/v0.60.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.60.0		英語版のリリースノート
-/en/release/056/v0.61.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.61.0		英語版のリリースノート
-/en/release/056/v0.62.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.62.0		英語版のリリースノート
-/en/release/056/v0.63.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.63.0		英語版のリリースノート
-/en/release/056/v0.64.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.64.0		英語版のリリースノート
-/en/release/056/v0.65.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.65.0		英語版のリリースノート
-/en/release/056/v0.66.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.66.0		英語版のリリースノート
-/en/release/056/v0.67.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.67.0		英語版のリリースノート
-/en/release/068/	redirect	https://github.com/vrm-c/UniVRM/releases		リリースノートの一覧
-/en/release/068/v0.68.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.68.0		英語版のリリースノート
-/en/release/068/v0.69.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.69.0		英語版のリリースノート
-/en/release/068/v0.70.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.70.0		英語版のリリースノート
-/en/release/068/v0.71.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.71.0		英語版のリリースノート
-/en/release/068/v0.72.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.72.0		英語版のリリースノート
-/en/release/068/v0.73.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.73.0		英語版のリリースノート
-/en/release/068/v0.74.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.74.0		英語版のリリースノート
-/en/release/068/v0.75.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.75.0		英語版のリリースノート
-/en/release/068/v0.76.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.76.0		英語版のリリースノート
-/en/release/068/v0.77.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.77.0		英語版のリリースノート
-/en/release/068/v0.78.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.78.0		英語版のリリースノート
-/en/release/079/	redirect	https://github.com/vrm-c/UniVRM/releases		リリースノートの一覧
-/en/release/079/v0.79.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.79.0		英語版のリリースノート
-/en/release/079/v0.80.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.80.0		英語版のリリースノート
-/en/release/079/v0.81.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.81.0		英語版のリリースノート
-/en/release/079/v0.82.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.82.0		英語版のリリースノート
-/en/release/079/v0.83.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.83.0		英語版のリリースノート
-/en/release/079/v0.84.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.84.0		英語版のリリースノート
-/en/release/079/v0.85.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.85.0		英語版のリリースノート
-/en/release/079/v0.86.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.86.0		英語版のリリースノート
-/en/release/079/v0.87.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.87.0		英語版のリリースノート
-/en/release/079/v0.88.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.88.0		英語版のリリースノート
-/en/release/079/v0.89.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.89.0		英語版のリリースノート
-/en/release/079/v0.90.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.90.0		英語版のリリースノート
-/en/release/079/v0.91.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.91.0		英語版のリリースノート
-/en/release/079/v0.92.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.92.0		英語版のリリースノート
-/en/release/079/v0.93.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.93.0		英語版のリリースノート
-/en/release/079/v0.94.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.94.0		英語版のリリースノート
-/en/release/079/v0.95.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.95.1		英語版のリリースノート
-/en/release/079/v0.96.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.96.0		英語版のリリースノート
-/en/release/079/v0.96.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.96.1		英語版のリリースノート
-/en/release/079/v0.96.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.96.2		英語版のリリースノート
-/en/release/079/v0.97.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.97.0		英語版のリリースノート
-/en/release/079/v0.98.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.98.0		英語版のリリースノート
-/en/release/079/v0.99.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.99.0		英語版のリリースノート
-/en/release/100/	redirect	https://github.com/vrm-c/UniVRM/releases		リリースノートの一覧
-/en/release/100/v0.100.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.100.0		英語版のリリースノート
-/en/release/100/v0.101.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.101.0		英語版のリリースノート
-/en/release/100/v0.102.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.102.0		英語版のリリースノート
-/en/release/100/v0.103.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.103.0		英語版のリリースノート
-/en/release/100/v0.104.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.104.0		英語版のリリースノート
-/en/release/100/v0.105.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.105.0		英語版のリリースノート
-/en/release/100/v0.106.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.106.0		英語版のリリースノート
-/en/release/100/v0.107.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.107.0		英語版のリリースノート
-/en/release/100/v0.108.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.108.0		英語版のリリースノート
-/en/release/100/v0.109.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.109.0		英語版のリリースノート
-/en/release/100/v0.111.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.111.0		英語版のリリースノート
-/en/release/112/	redirect	https://github.com/vrm-c/UniVRM/releases		リリースノートの一覧
-/en/release/112/v0.112.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.112.0		英語版のリリースノート
-/en/release/112/v0.113.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.113.0		英語版のリリースノート
-/en/release/112/v0.114.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.114.0		英語版のリリースノート
-/en/release/112/v0.115.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.115.0		英語版のリリースノート
-/en/release/112/v0.116.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.116.0		英語版のリリースノート
-/en/release/112/v0.117.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.117.0		英語版のリリースノート
-/en/release/112/v0.118.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.118.0		英語版のリリースノート
-/en/release/112/v0.119.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.119.0		英語版のリリースノート
-/en/release/112/v0.120.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.120.0		英語版のリリースノート
-/en/release/112/v0.121.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.121.0		英語版のリリースノート
-/en/release/112/v0.122.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.122.0		英語版のリリースノート
-/en/release/112/v0.123.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.123.0		英語版のリリースノート
-/en/release/112/v0.124.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.124.0		英語版のリリースノート
-/en/release/112/v0.124.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.124.1		英語版のリリースノート
-/en/release/112/v0.124.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.124.2		英語版のリリースノート
-/en/release/112/v0.125.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.125.0		英語版のリリースノート
-/en/release/112/v0.126.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.126.0		英語版のリリースノート
-/en/release/112/v0.127.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.127.0		英語版のリリースノート
-/en/release/112/v0.127.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.127.1		英語版のリリースノート
-/en/release/112/v0.127.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.127.2		英語版のリリースノート
-/en/release/128/	redirect	https://github.com/vrm-c/UniVRM/releases		リリースノートの一覧
-/en/release/128/v0.128.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.128.0		英語版のリリースノート
-/en/release/128/v0.128.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.128.1		英語版のリリースノート
-/en/release/128/v0.128.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.128.2		英語版のリリースノート
-/en/release/128/v0.128.3/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.128.3		英語版のリリースノート
-/en/release/128/v0.129.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.129.0		英語版のリリースノート
-/en/release/128/v0.129.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.129.1		英語版のリリースノート
-/en/release/128/v0.129.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.129.2		英語版のリリースノート
-/en/release/128/v0.129.3/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.129.3		英語版のリリースノート
-/en/release/128/v0.130.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.130.0		英語版のリリースノート
-/en/release/128/v0.130.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.130.1		英語版のリリースノート
-/en/release/131/	redirect	https://github.com/vrm-c/UniVRM/releases		リリースノートの一覧
-/en/release/131/v0.131.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.131.0		英語版のリリースノート
-/en/release/131/v0.131.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.131.1		英語版のリリースノート
-/en/release/131/v0.131.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.131.2		英語版のリリースノート
-/en/release/131/v0.131.3/	gone			旧サイトでも 404（link: /release/131/v0.131.3/）
-/en/release/131/v0.131.4/	gone			旧サイトでも 404（link: /release/131/v0.131.4/）
-/en/release/131/v_next/	redirect	https://github.com/vrm-c/UniVRM/releases		未リリース分の下書き
-/en/release/131/v_nextnext/	redirect	https://github.com/vrm-c/UniVRM/releases		未リリース分の下書き
-/en/release/how_to_release/	redirect	/		docs/release/ 内のリリースノート以外のページ。移さない（2026-12-16 決定）
-/en/release/how_to_translation/	redirect	/		docs/release/ 内のリリースノート以外のページ。移さない（2026-12-16 決定）
-/en/release/unitypackage/	redirect	/		docs/release/ 内のリリースノート以外のページ。移さない（2026-12-16 決定）
-/en/search/	redirect	/		旧検索ページ。新サイトの検索はヘッダーにある
-/en/showcase/	redirect	/showcase/		英語版。英訳を始めるまで日本語ページへ転送
-/en/site/vrm_application/	redirect	/showcase/		英語版だけのページ（ShowCase への登録方法）
-/en/tags/	redirect	/		タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/en/tags/api/	redirect	/		タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/en/tags/detail/	redirect	/		タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/en/tags/fbx/	redirect	/		タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/en/tags/gltf/	redirect	/		タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/en/tags/mtoon-1-0/	redirect	/		タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/en/tags/unity/	redirect	/		タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/en/univrm/	redirect	/univrm/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/blendshape/blendshape_setup/	redirect	/univrm/blendshape/blendshape_setup/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/blendshape/check_blendshape_normal/	redirect	/univrm/blendshape/check_blendshape_normal/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/blendshape/univrm_bake_blendshape/	redirect	/univrm/blendshape/univrm_bake_blendshape/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/blendshape/univrm_blendshape/	redirect	/univrm/blendshape/univrm_blendshape/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/	redirect	/univrm/error/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/0_100_1_multiple_scripted_importers/	redirect	/univrm/error/0_100_1_multiple_scripted_importers/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/0_115_0_BlendshapeCollapse/	redirect	/univrm/error/0_115_0_BlendshapeCollapse/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/0_123_0_CapsuleCollider/	redirect	/univrm/error/0_123_0_CapsuleCollider/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/0_123_0_NullMaterial/	redirect	/univrm/error/0_123_0_NullMaterial/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/0_124_0_NoBoneWeight/	redirect	/univrm/error/0_124_0_NoBoneWeight/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/0_124_1_AvatarBuilderDupBone/	redirect	/univrm/error/0_124_1_AvatarBuilderDupBone/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/0_124_1_NullReferenceExceptionMeshAttachInfo/	redirect	/univrm/error/0_124_1_NullReferenceExceptionMeshAttachInfo/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/0_124_2_could_not_include/	redirect	/univrm/error/0_124_2_could_not_include/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/cs1061/	redirect	/univrm/error/cs1061/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/report_error/	redirect	/univrm/error/report_error/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/skinnedmeshrenderer_rootbone/	redirect	/univrm/error/skinnedmeshrenderer_rootbone/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/spring_bake/	redirect	/univrm/error/spring_bake/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/export/univrm_export/	redirect	/univrm/export/univrm_export/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/export/vrm_size/	redirect	/univrm/export/vrm_size/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/firstperson/univrm_firstperson/	redirect	/univrm/firstperson/univrm_firstperson/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/humanoid/base_model/	redirect	/univrm/humanoid/base_model/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/humanoid/humanoid_overview/	redirect	/univrm/humanoid/humanoid_overview/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/humanoid/meshutility_humanoid/	redirect	/univrm/humanoid/meshutility_humanoid/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/import/prefab_importer_behaviour/	redirect	/univrm/import/prefab_importer_behaviour/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/import/univrm_import/	redirect	/univrm/import/univrm_import/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/install/	redirect	/univrm/install/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/install/unity_version/	redirect	/univrm/install/unity_version/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/install/univrm_install/	redirect	/univrm/install/univrm_install/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/install/univrm_install_samples/	redirect	/univrm/install/univrm_install_samples/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/install/univrm_uninstall/	redirect	/univrm/install/univrm_uninstall/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/install/univrm_version/	redirect	/univrm/install/univrm_version/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/lookat/lookat_blendshape/	redirect	/univrm/lookat/lookat_blendshape/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/lookat/lookat_bone/	redirect	/univrm/lookat/lookat_bone/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/lookat/lookat_uv/	redirect	/univrm/lookat/lookat_uv/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/lookat/univrm_lookat/	redirect	/univrm/lookat/univrm_lookat/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/meta/univrm_meta/	redirect	/univrm/meta/univrm_meta/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/programming/	redirect	/univrm/programming/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/shaders/	redirect	/univrm/shaders/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/shaders/shader_mtoon/	redirect	/univrm/shaders/shader_mtoon/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/shaders/univrm_standard/	redirect	/univrm/shaders/univrm_standard/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/shaders/univrm_unlit/	redirect	/univrm/shaders/univrm_unlit/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/springbone/univrm_secondary/	redirect	/univrm/springbone/univrm_secondary/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/	redirect	/univrm1/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/install/	redirect	/univrm1/install/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/material/	redirect	/univrm1/material/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/migrate_vrm0/	redirect	/univrm1/migrate_vrm0/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/migrate_vrm0/feature/	redirect	/univrm1/migrate_vrm0/feature/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/migrate_vrm0/migrate_editor/	redirect	/univrm1/migrate_vrm0/migrate_editor/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/prefab/	redirect	/univrm1/prefab/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/	redirect	/univrm1/vrm1_tutorial/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/constraint/	redirect	/univrm1/vrm1_tutorial/constraint/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/expression/	redirect	/univrm1/vrm1_tutorial/expression/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/first_export_from_fbx/	redirect	/univrm1/vrm1_tutorial/first_export_from_fbx/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/firstperson/	redirect	/univrm1/vrm1_tutorial/firstperson/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/lookat/	redirect	/univrm1/vrm1_tutorial/lookat/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/material/	redirect	/univrm1/vrm1_tutorial/material/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/meta/	redirect	/univrm1/vrm1_tutorial/meta/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/springbone/	redirect	/univrm1/vrm1_tutorial/springbone/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/springbone/center/	redirect	/univrm1/vrm1_tutorial/springbone/center/		英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/vrm_object/	redirect	/univrm1/vrm1_tutorial/vrm_object/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/	redirect	/		英語版だけのページ（vrm/ の目次）
-/en/vrm/gltf/format/	redirect	/vrm/gltf/format/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/gltf/vrm10_details/	redirect	/vrm/gltf/vrm10_details/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/how_to_make_vrm/	redirect	/vrm/how_to_make_vrm/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/how_to_make_vrm/convert_from_humanoid_model/	redirect	/vrm/how_to_make_vrm/convert_from_humanoid_model/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/how_to_make_vrm/setup_unity/	redirect	/vrm/how_to_make_vrm/setup_unity/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/how_to_make_vrm/setup_vrm/	redirect	/vrm/how_to_make_vrm/setup_vrm/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/how_to_make_vrm/vrm_behavior_confirmation/	redirect	/vrm/how_to_make_vrm/vrm_behavior_confirmation/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/how_to_view_vrm/	redirect	/vrm/how_to_view_vrm/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/material/	redirect	/vrm/material/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/meta/	redirect	/vrm/meta/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/meta/license/	redirect	/vrm/meta/license/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/showcase/	redirect	/vrm/showcase/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/vrm_about/	redirect	/vrm/vrm_about/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/vrm_applications/	redirect	/showcase/		英語版だけのページ（対応アプリ一覧の旧ページ）
-/en/vrm/vrm_development/	redirect	/vrm/vrm_development/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/vrm_features/	redirect	/vrm/vrm_features/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/vrm_meta/	gone			旧サイトでも 404（link: /en/vrm/vrm_features/）
-/en/vrm1/	redirect	/vrm1/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/changed/	redirect	/vrm1/changed/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/constraint/	redirect	/vrm1/constraint/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/emission/	redirect	/vrm1/emission/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/expression/	redirect	/vrm1/expression/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/humanoid/	redirect	/vrm1/humanoid/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/lookat_firstperson/	redirect	/vrm1/lookat_firstperson/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/meta/	redirect	/vrm1/meta/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/mtoon/	redirect	/vrm1/mtoon/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/springbone/	redirect	/vrm1/springbone/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/springbone/extended_collider/	redirect	/vrm1/springbone/extended_collider/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrma/	redirect	/vrma/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrma/openxr/	redirect	/vrma/openxr/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrma/univrm-vrma/vrma-export/	redirect	/vrma/univrm-vrma/vrma-export/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrma/univrm-vrma/vrma-import/	redirect	/vrma/univrm-vrma/vrma-import/		英語版。英訳を始めるまで日本語ページへ転送
-/en/vrma/vrma-application/	redirect	/vrma/vrma-application/		英語版。英訳を始めるまで日本語ページへ転送
-/gltf/	page	/gltf/	docs/gltf/index.md	
-/gltf/animation_exporter/	page	/gltf/animation_exporter/	docs/gltf/animation_exporter.md	
-/gltf/emission_glow/	page	/gltf/emission_glow/	docs/gltf/emission_glow.md	
-/gltf/glb_export/	page	/gltf/glb_export/	docs/gltf/glb_export.md	
-/gltf/glb_import/	page	/gltf/glb_import/	docs/gltf/glb_import.md	
-/gltf/mesh_utility/	page	/gltf/mesh_utility/	docs/gltf/mesh_utility.md	
-/gltf/root_node/	page	/gltf/root_node/	docs/gltf/root_node.md	
-/licenses/1.0/index.html	page	/licenses/1.0/index.html	static/licenses/1.0/index.html	旧 static/ のファイル。public/ に同じパスで置く
-/markdown-page/	redirect	/		Docusaurus の見本ページ
-/release/	redirect	https://github.com/vrm-c/UniVRM/releases		リリースノートの一覧
-/release/055/	redirect	https://github.com/vrm-c/UniVRM/releases		リリースノートの一覧
-/release/055/v0.40/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.40		リリースノート
-/release/055/v0.41/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.41		リリースノート
-/release/055/v0.42/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.42		リリースノート
-/release/055/v0.43/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.43		リリースノート
-/release/055/v0.44/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.44		リリースノート
-/release/055/v0.45/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.45		リリースノート
-/release/055/v0.46/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.46		リリースノート
-/release/055/v0.47/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.47		リリースノート
-/release/055/v0.48/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.48		リリースノート
-/release/055/v0.49/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.49		リリースノート
-/release/055/v0.50/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.50		リリースノート
-/release/055/v0.51.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.51.0		リリースノート
-/release/055/v0.52.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.52.0		リリースノート
-/release/055/v0.53.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.53.0		リリースノート
-/release/055/v0.54.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.54.0		リリースノート
-/release/055/v0.55.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.55.0		リリースノート
-/release/056/	redirect	https://github.com/vrm-c/UniVRM/releases		リリースノートの一覧
-/release/056/v0.56.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.56.0		リリースノート
-/release/056/v0.57.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.57.0		リリースノート
-/release/056/v0.58.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.58.0		リリースノート
-/release/056/v0.59.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.59.0		リリースノート
-/release/056/v0.60.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.60.0		リリースノート
-/release/056/v0.61.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.61.0		リリースノート
-/release/056/v0.62.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.62.0		リリースノート
-/release/056/v0.63.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.63.0		リリースノート
-/release/056/v0.64.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.64.0		リリースノート
-/release/056/v0.65.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.65.0		リリースノート
-/release/056/v0.66.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.66.0		リリースノート
-/release/056/v0.67.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.67.0		リリースノート
-/release/068/	redirect	https://github.com/vrm-c/UniVRM/releases		リリースノートの一覧
-/release/068/v0.68.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.68.0		リリースノート
-/release/068/v0.69.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.69.0		リリースノート
-/release/068/v0.70.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.70.0		リリースノート
-/release/068/v0.71.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.71.0		リリースノート
-/release/068/v0.72.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.72.0		リリースノート
-/release/068/v0.73.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.73.0		リリースノート
-/release/068/v0.74.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.74.0		リリースノート
-/release/068/v0.75.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.75.0		リリースノート
-/release/068/v0.76.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.76.0		リリースノート
-/release/068/v0.77.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.77.0		リリースノート
-/release/068/v0.78.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.78.0		リリースノート
-/release/079/	redirect	https://github.com/vrm-c/UniVRM/releases		リリースノートの一覧
-/release/079/v0.79.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.79.0		リリースノート
-/release/079/v0.80.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.80.0		リリースノート
-/release/079/v0.81.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.81.0		リリースノート
-/release/079/v0.82.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.82.0		リリースノート
-/release/079/v0.83.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.83.0		リリースノート
-/release/079/v0.84.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.84.0		リリースノート
-/release/079/v0.85.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.85.0		リリースノート
-/release/079/v0.86.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.86.0		リリースノート
-/release/079/v0.87.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.87.0		リリースノート
-/release/079/v0.88.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.88.0		リリースノート
-/release/079/v0.89.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.89.0		リリースノート
-/release/079/v0.90.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.90.0		リリースノート
-/release/079/v0.91.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.91.0		リリースノート
-/release/079/v0.92.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.92.0		リリースノート
-/release/079/v0.93.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.93.0		リリースノート
-/release/079/v0.94.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.94.0		リリースノート
-/release/079/v0.95.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.95.1		リリースノート
-/release/079/v0.96.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.96.0		リリースノート
-/release/079/v0.96.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.96.1		リリースノート
-/release/079/v0.96.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.96.2		リリースノート
-/release/079/v0.97.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.97.0		リリースノート
-/release/079/v0.98.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.98.0		リリースノート
-/release/079/v0.99.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.99.0		リリースノート
-/release/100/	redirect	https://github.com/vrm-c/UniVRM/releases		リリースノートの一覧
-/release/100/v0.100.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.100.0		リリースノート
-/release/100/v0.101.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.101.0		リリースノート
-/release/100/v0.102.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.102.0		リリースノート
-/release/100/v0.103.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.103.0		リリースノート
-/release/100/v0.104.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.104.0		リリースノート
-/release/100/v0.105.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.105.0		リリースノート
-/release/100/v0.106.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.106.0		リリースノート
-/release/100/v0.107.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.107.0		リリースノート
-/release/100/v0.108.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.108.0		リリースノート
-/release/100/v0.109.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.109.0		リリースノート
-/release/100/v0.111.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.111.0		リリースノート
-/release/112/	redirect	https://github.com/vrm-c/UniVRM/releases		リリースノートの一覧
-/release/112/v0.112.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.112.0		リリースノート
-/release/112/v0.113.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.113.0		リリースノート
-/release/112/v0.114.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.114.0		リリースノート
-/release/112/v0.115.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.115.0		リリースノート
-/release/112/v0.116.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.116.0		リリースノート
-/release/112/v0.117.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.117.0		リリースノート
-/release/112/v0.118.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.118.0		リリースノート
-/release/112/v0.119.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.119.0		リリースノート
-/release/112/v0.120.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.120.0		リリースノート
-/release/112/v0.121.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.121.0		リリースノート
-/release/112/v0.122.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.122.0		リリースノート
-/release/112/v0.123.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.123.0		リリースノート
-/release/112/v0.124.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.124.0		リリースノート
-/release/112/v0.124.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.124.1		リリースノート
-/release/112/v0.124.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.124.2		リリースノート
-/release/112/v0.125.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.125.0		リリースノート
-/release/112/v0.126.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.126.0		リリースノート
-/release/112/v0.127.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.127.0		リリースノート
-/release/112/v0.127.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.127.1		リリースノート
-/release/112/v0.127.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.127.2		リリースノート
-/release/128/	redirect	https://github.com/vrm-c/UniVRM/releases		リリースノートの一覧
-/release/128/v0.128.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.128.0		リリースノート
-/release/128/v0.128.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.128.1		リリースノート
-/release/128/v0.128.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.128.2		リリースノート
-/release/128/v0.128.3/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.128.3		リリースノート
-/release/128/v0.129.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.129.0		リリースノート
-/release/128/v0.129.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.129.1		リリースノート
-/release/128/v0.129.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.129.2		リリースノート
-/release/128/v0.129.3/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.129.3		リリースノート
-/release/128/v0.130.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.130.0		リリースノート
-/release/128/v0.130.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.130.1		リリースノート
-/release/131/	redirect	https://github.com/vrm-c/UniVRM/releases		リリースノートの一覧
-/release/131/v0.131.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.131.0		リリースノート
-/release/131/v0.131.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.131.1		リリースノート
-/release/131/v0.131.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.131.2		リリースノート
-/release/131/v0.131.3/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.131.3		リリースノート
-/release/131/v0.131.4/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.131.4		リリースノート
-/release/131/v_next/	redirect	https://github.com/vrm-c/UniVRM/releases		未リリース分の下書き
-/release/131/v_nextnext/	redirect	https://github.com/vrm-c/UniVRM/releases		未リリース分の下書き
-/release/how_to_release/	redirect	/		docs/release/ 内のリリースノート以外のページ。移さない（2026-12-16 決定）
-/release/how_to_translation/	redirect	/		docs/release/ 内のリリースノート以外のページ。移さない（2026-12-16 決定）
-/release/unitypackage/	redirect	/		docs/release/ 内のリリースノート以外のページ。移さない（2026-12-16 決定）
-/search/	redirect	/		旧検索ページ。新サイトの検索はヘッダーにある
-/showcase/	page	/showcase/	src/data/users.ts	ShowCase
-/site/vrm_application/	gone			旧サイトでも 404（link: /en/site/vrm_application/）
-/tags/	redirect	/		タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/tags/api/	redirect	/		タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/tags/detail/	redirect	/		タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/tags/fbx/	redirect	/		タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/tags/gltf/	redirect	/		タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/tags/mtoon-1-0/	redirect	/		タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/tags/unity/	redirect	/		タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/univrm/	page	/univrm/	docs/univrm/index.md	
-/univrm/blendshape/blendshape_setup/	page	/univrm/blendshape/blendshape_setup/	docs/univrm/blendshape/blendshape_setup.md	
-/univrm/blendshape/check_blendshape_normal/	page	/univrm/blendshape/check_blendshape_normal/	docs/univrm/blendshape/check_blendshape_normal.md	
-/univrm/blendshape/univrm_bake_blendshape/	page	/univrm/blendshape/univrm_bake_blendshape/	docs/univrm/blendshape/univrm_bake_blendshape.md	
-/univrm/blendshape/univrm_blendshape/	page	/univrm/blendshape/univrm_blendshape/	docs/univrm/blendshape/univrm_blendshape.md	
-/univrm/components/univrm_blendshape/	redirect	/univrm/blendshape/univrm_blendshape/		alias of docs/univrm/blendshape/univrm_blendshape.md（旧サイトでは 404）
-/univrm/components/univrm_firstperson/	redirect	/univrm/firstperson/univrm_firstperson/		alias of docs/univrm/firstperson/univrm_firstperson.md（旧サイトでは 404）
-/univrm/components/univrm_lookat/	redirect	/univrm/lookat/univrm_lookat/		alias of docs/univrm/lookat/univrm_lookat.md（旧サイトでは 404）
-/univrm/components/univrm_meta/	redirect	/univrm/meta/univrm_meta/		alias of docs/univrm/meta/univrm_meta.md（旧サイトでは 404）
-/univrm/components/univrm_secondary/	redirect	/univrm/springbone/univrm_secondary/		alias of docs/univrm/springbone/univrm_secondary.md（旧サイトでは 404）
-/univrm/error/	page	/univrm/error/	docs/univrm/error/index.md	
-/univrm/error/0_100_1_multiple_scripted_importers/	page	/univrm/error/0_100_1_multiple_scripted_importers/	docs/univrm/error/0_100_1_multiple_scripted_importers.md	
-/univrm/error/0_115_0_BlendshapeCollapse/	page	/univrm/error/0_115_0_BlendshapeCollapse/	docs/univrm/error/0_115_0_BlendshapeCollapse.md	
-/univrm/error/0_123_0_CapsuleCollider/	page	/univrm/error/0_123_0_CapsuleCollider/	docs/univrm/error/0_123_0_CapsuleCollider.md	
-/univrm/error/0_123_0_NullMaterial/	page	/univrm/error/0_123_0_NullMaterial/	docs/univrm/error/0_123_0_NullMaterial.md	
-/univrm/error/0_124_0_NoBoneWeight/	page	/univrm/error/0_124_0_NoBoneWeight/	docs/univrm/error/0_124_0_NoBoneWeight.md	
-/univrm/error/0_124_1_AvatarBuilderDupBone/	page	/univrm/error/0_124_1_AvatarBuilderDupBone/	docs/univrm/error/0_124_1_AvatarBuilderDupBone.md	
-/univrm/error/0_124_1_NullReferenceExceptionMeshAttachInfo/	page	/univrm/error/0_124_1_NullReferenceExceptionMeshAttachInfo/	docs/univrm/error/0_124_1_NullReferenceExceptionMeshAttachInfo.md	
-/univrm/error/0_124_2_could_not_include/	page	/univrm/error/0_124_2_could_not_include/	docs/univrm/error/0_124_2_could_not_include.md	
-/univrm/error/cs1061/	page	/univrm/error/cs1061/	docs/univrm/error/cs1061.md	
-/univrm/error/report_error/	page	/univrm/error/report_error/	docs/univrm/error/report_error.md	
-/univrm/error/skinnedmeshrenderer_rootbone/	page	/univrm/error/skinnedmeshrenderer_rootbone/	docs/univrm/error/skinnedmeshrenderer_rootbone.md	
-/univrm/error/spring_bake/	page	/univrm/error/spring_bake/	docs/univrm/error/spring_bake.md	
-/univrm/export/univrm_export/	page	/univrm/export/univrm_export/	docs/univrm/export/univrm_export.md	
-/univrm/export/vrm_size/	page	/univrm/export/vrm_size/	docs/univrm/export/vrm_size.md	
-/univrm/firstperson/univrm_firstperson/	page	/univrm/firstperson/univrm_firstperson/	docs/univrm/firstperson/univrm_firstperson.md	
-/univrm/humanoid/base_model/	page	/univrm/humanoid/base_model/	docs/univrm/humanoid/base_model.md	
-/univrm/humanoid/humanoid/	redirect	/univrm/humanoid/humanoid_overview/		alias of docs/univrm/humanoid/humanoid_overview.md（旧サイトでは 404）
-/univrm/humanoid/humanoid_overview/	page	/univrm/humanoid/humanoid_overview/	docs/univrm/humanoid/humanoid_overview.md	
-/univrm/humanoid/meshutility_humanoid/	page	/univrm/humanoid/meshutility_humanoid/	docs/univrm/humanoid/meshutility_humanoid.md	
-/univrm/import/prefab_importer_behaviour/	page	/univrm/import/prefab_importer_behaviour/	docs/univrm/import/prefab_importer_behaviour.md	
-/univrm/import/univrm_import/	page	/univrm/import/univrm_import/	docs/univrm/import/univrm_import.md	
-/univrm/install/	page	/univrm/install/	docs/univrm/install/index.mdx	
-/univrm/install/unity_version/	page	/univrm/install/unity_version/	docs/univrm/install/unity_version.md	
-/univrm/install/univrm_install/	page	/univrm/install/univrm_install/	docs/univrm/install/univrm_install.md	
-/univrm/install/univrm_install_samples/	page	/univrm/install/univrm_install_samples/	docs/univrm/install/univrm_install_samples.md	
-/univrm/install/univrm_uninstall/	page	/univrm/install/univrm_uninstall/	docs/univrm/install/univrm_uninstall.md	
-/univrm/install/univrm_version/	page	/univrm/install/univrm_version/	docs/univrm/install/univrm_version.md	
-/univrm/lookat/lookat_blendshape/	page	/univrm/lookat/lookat_blendshape/	docs/univrm/lookat/lookat_blendshape.md	
-/univrm/lookat/lookat_bone/	page	/univrm/lookat/lookat_bone/	docs/univrm/lookat/lookat_bone.md	
-/univrm/lookat/lookat_uv/	page	/univrm/lookat/lookat_uv/	docs/univrm/lookat/lookat_uv.md	
-/univrm/lookat/univrm_lookat/	page	/univrm/lookat/univrm_lookat/	docs/univrm/lookat/univrm_lookat.md	
-/univrm/meta/univrm_meta/	page	/univrm/meta/univrm_meta/	docs/univrm/meta/univrm_meta.md	
-/univrm/programming/	page	/univrm/programming/	docs/univrm/programming/index.md	
-/univrm/settings/blendshape_setup/	redirect	/univrm/blendshape/blendshape_setup/		alias of docs/univrm/blendshape/blendshape_setup.md（旧サイトでは 404）
-/univrm/settings/lookat_settings/	redirect	/univrm/lookat/lookat_blendshape/		alias of docs/univrm/lookat/lookat_blendshape.md（旧サイトでは 404）
-/univrm/settings/prefab_importer_behaviour/	redirect	/univrm/import/prefab_importer_behaviour/		alias of docs/univrm/import/prefab_importer_behaviour.md（旧サイトでは 404）
-/univrm/settings/t_pose/	redirect	/univrm/humanoid/humanoid_overview/		alias of docs/univrm/humanoid/humanoid_overview.md（旧サイトでは 404）
-/univrm/shaders/	page	/univrm/shaders/	docs/univrm/shaders/index.md	
-/univrm/shaders/mtoon/	redirect	/univrm/shaders/shader_mtoon/		alias of docs/univrm/shaders/shader_mtoon.md（旧サイトでは 404）
-/univrm/shaders/shader_mtoon/	page	/univrm/shaders/shader_mtoon/	docs/univrm/shaders/shader_mtoon.md	
-/univrm/shaders/standard/	redirect	/univrm/shaders/univrm_standard/		alias of docs/univrm/shaders/univrm_standard.md（旧サイトでは 404）
-/univrm/shaders/univrm_shaders/	redirect	/univrm/shaders/		alias of docs/univrm/shaders/index.md（旧サイトでは 404）
-/univrm/shaders/univrm_standard/	page	/univrm/shaders/univrm_standard/	docs/univrm/shaders/univrm_standard.md	
-/univrm/shaders/univrm_unlit/	page	/univrm/shaders/univrm_unlit/	docs/univrm/shaders/univrm_unlit.md	
-/univrm/springbone/univrm_secondary/	page	/univrm/springbone/univrm_secondary/	docs/univrm/springbone/univrm_secondary.md	
-/univrm/univrm_bake_blendshape/	redirect	/univrm/blendshape/univrm_bake_blendshape/		alias of docs/univrm/blendshape/univrm_bake_blendshape.md（旧サイトでは 404）
-/univrm/univrm_export/	redirect	/univrm/export/univrm_export/		alias of docs/univrm/export/univrm_export.md（旧サイトでは 404）
-/univrm/univrm_install/	redirect	/univrm/install/univrm_install/		alias of docs/univrm/install/univrm_install.md（旧サイトでは 404）
-/univrm1/	page	/univrm1/	docs/univrm1/index.md	
-/univrm1/install/	page	/univrm1/install/	docs/univrm1/install.md	
-/univrm1/material/	page	/univrm1/material/	docs/univrm1/material/index.md	
-/univrm1/migrate_vrm0/	page	/univrm1/migrate_vrm0/	docs/univrm1/migrate_vrm0/index.md	
-/univrm1/migrate_vrm0/feature/	page	/univrm1/migrate_vrm0/feature/	docs/univrm1/migrate_vrm0/feature.md	
-/univrm1/migrate_vrm0/migrate_editor/	page	/univrm1/migrate_vrm0/migrate_editor/	docs/univrm1/migrate_vrm0/migrate_editor.md	
-/univrm1/prefab/	page	/univrm1/prefab/	docs/univrm1/prefab.md	
-/univrm1/vrm1_tutorial/	page	/univrm1/vrm1_tutorial/	docs/univrm1/vrm1_tutorial/index.md	
-/univrm1/vrm1_tutorial/constraint/	page	/univrm1/vrm1_tutorial/constraint/	docs/univrm1/vrm1_tutorial/constraint.md	
-/univrm1/vrm1_tutorial/expression/	page	/univrm1/vrm1_tutorial/expression/	docs/univrm1/vrm1_tutorial/expression.md	
-/univrm1/vrm1_tutorial/first_export_from_fbx/	page	/univrm1/vrm1_tutorial/first_export_from_fbx/	docs/univrm1/vrm1_tutorial/first_export_from_fbx.md	
-/univrm1/vrm1_tutorial/firstperson/	page	/univrm1/vrm1_tutorial/firstperson/	docs/univrm1/vrm1_tutorial/firstperson.md	
-/univrm1/vrm1_tutorial/lookat/	page	/univrm1/vrm1_tutorial/lookat/	docs/univrm1/vrm1_tutorial/lookat.md	
-/univrm1/vrm1_tutorial/material/	page	/univrm1/vrm1_tutorial/material/	docs/univrm1/vrm1_tutorial/material.md	
-/univrm1/vrm1_tutorial/meta/	page	/univrm1/vrm1_tutorial/meta/	docs/univrm1/vrm1_tutorial/meta.md	
-/univrm1/vrm1_tutorial/springbone/	page	/univrm1/vrm1_tutorial/springbone/	docs/univrm1/vrm1_tutorial/springbone/index.md	
-/univrm1/vrm1_tutorial/springbone/center/	page	/univrm1/vrm1_tutorial/springbone/center/	docs/univrm1/vrm1_tutorial/springbone/center.md	
-/univrm1/vrm1_tutorial/vrm_object/	page	/univrm1/vrm1_tutorial/vrm_object/	docs/univrm1/vrm1_tutorial/vrm_object.md	
-/vrm/	gone			旧サイトでも 404（link: /en/vrm/）
-/vrm/gltf/format/	page	/vrm/gltf/format/	docs/vrm/gltf/format.md	
-/vrm/gltf/vrm10_details/	page	/vrm/gltf/vrm10_details/	docs/vrm/gltf/vrm10_details.md	
-/vrm/how_to_make_vrm/	page	/vrm/how_to_make_vrm/	docs/vrm/how_to_make_vrm/index.md	
-/vrm/how_to_make_vrm/convert_from_humanoid_model/	page	/vrm/how_to_make_vrm/convert_from_humanoid_model/	docs/vrm/how_to_make_vrm/convert_from_humanoid_model.md	
-/vrm/how_to_make_vrm/setup_unity/	page	/vrm/how_to_make_vrm/setup_unity/	docs/vrm/how_to_make_vrm/setup_unity.md	
-/vrm/how_to_make_vrm/setup_vrm/	page	/vrm/how_to_make_vrm/setup_vrm/	docs/vrm/how_to_make_vrm/setup_vrm.md	
-/vrm/how_to_make_vrm/vrm_behavior_confirmation/	page	/vrm/how_to_make_vrm/vrm_behavior_confirmation/	docs/vrm/how_to_make_vrm/vrm_behavior_confirmation.md	
-/vrm/how_to_view_vrm/	page	/vrm/how_to_view_vrm/	docs/vrm/how_to_view_vrm.md	
-/vrm/material/	page	/vrm/material/	docs/vrm/material/index.md	
-/vrm/meta/	page	/vrm/meta/	docs/vrm/meta/index.md	
-/vrm/meta/license/	page	/vrm/meta/license/	docs/vrm/meta/license.md	
-/vrm/showcase/	page	/vrm/showcase/	docs/vrm/showcase.md	
-/vrm/vrm_about/	page	/vrm/vrm_about/	docs/vrm/vrm_about.md	
-/vrm/vrm_applications/	redirect	/showcase/		docusaurus.config.ts のリダイレクト
-/vrm/vrm_development/	page	/vrm/vrm_development/	docs/vrm/vrm_development.md	
-/vrm/vrm_features/	page	/vrm/vrm_features/	docs/vrm/vrm_features.md	
-/vrm1/	page	/vrm1/	docs/vrm1/index.md	
-/vrm1/changed/	page	/vrm1/changed/	docs/vrm1/changed.md	
-/vrm1/constraint/	page	/vrm1/constraint/	docs/vrm1/constraint.md	
-/vrm1/emission/	page	/vrm1/emission/	docs/vrm1/emission.md	
-/vrm1/expression/	page	/vrm1/expression/	docs/vrm1/expression.md	
-/vrm1/humanoid/	page	/vrm1/humanoid/	docs/vrm1/humanoid.md	
-/vrm1/lookat_firstperson/	page	/vrm1/lookat_firstperson/	docs/vrm1/lookat_firstperson.md	
-/vrm1/meta/	page	/vrm1/meta/	docs/vrm1/meta.md	
-/vrm1/mtoon/	page	/vrm1/mtoon/	docs/vrm1/mtoon.md	
-/vrm1/springbone/	page	/vrm1/springbone/	docs/vrm1/springbone/index.md	
-/vrm1/springbone/extended_collider/	page	/vrm1/springbone/extended_collider/	docs/vrm1/springbone/extended_collider.md	
-/vrma/	page	/vrma/	docs/vrma/index.md	
-/vrma/openxr/	page	/vrma/openxr/	docs/vrma/openxr.md	
-/vrma/univrm-vrma/vrma-export/	page	/vrma/univrm-vrma/vrma-export/	docs/vrma/univrm-vrma/vrma-export.md	
-/vrma/univrm-vrma/vrma-import/	page	/vrma/univrm-vrma/vrma-import/	docs/vrma/univrm-vrma/vrma-import.md	
-/vrma/vrma-application/	page	/vrma/vrma-application/	docs/vrma/vrma-application.md
+old	action	new	source	title	note
+/	page	/	src/pages/index.tsx		トップページ
+/api/	page	/api/	docs/api/index.md	UniVRM API	
+/api/api_update/	page	/api/api_update/	docs/api/api_update.md		
+/api/build/	gone				旧サイトでも 404（link: /release/112/v0.125.0/）
+/api/coordinate/	page	/api/coordinate/	docs/api/coordinate.md		
+/api/editor-import/scripted_importer/	page	/api/editor-import/scripted_importer/	docs/api/editor-import/scripted_importer.md		
+/api/editor-import/vrm0x/	page	/api/editor-import/vrm0x/	docs/api/editor-import/vrm0x.md		
+/api/firstperson/	page	/api/firstperson/	docs/api/firstperson/firstperson.md		
+/api/firstperson/first_person/	page	/api/firstperson/first_person/	docs/api/firstperson/first_person.md		
+/api/firstperson/vrm1_firstperson/	page	/api/firstperson/vrm1_firstperson/	docs/api/firstperson/vrm1_firstperson.md		
+/api/gltf/0_36_update/	page	/api/gltf/0_36_update/	docs/api/gltf/0_36_update.md		
+/api/gltf/how_to_impl_extension/	page	/api/gltf/how_to_impl_extension/	docs/api/gltf/how_to_impl_extension.md		
+/api/humanoid/	page	/api/humanoid/	docs/api/humanoid/index.md	Humanoid	
+/api/humanoid/UniHumanoid/	page	/api/humanoid/UniHumanoid/	docs/api/humanoid/UniHumanoid.md		
+/api/humanoid/Vrm10RuntimeControlRig/	page	/api/humanoid/Vrm10RuntimeControlRig/	docs/api/humanoid/Vrm10RuntimeControlRig.md		
+/api/humanoid/runtime_vrma/	page	/api/humanoid/runtime_vrma/	docs/api/humanoid/runtime_vrma.md		
+/api/humanoid/useAnimator/	page	/api/humanoid/useAnimator/	docs/api/humanoid/useAnimator.md		
+/api/humanoid/vrm0_copy_rotation/	page	/api/humanoid/vrm0_copy_rotation/	docs/api/humanoid/vrm0_copy_rotation.md		
+/api/load/	page	/api/load/	docs/api/load/index.md		
+/api/material/0_76_texture_deserializer/	page	/api/material/0_76_texture_deserializer/	docs/api/material/0_76_texture_deserializer.md		
+/api/material/0_96_1_use_gamma_colorspace/	page	/api/material/0_96_1_use_gamma_colorspace/	docs/api/material/0_96_1_use_gamma_colorspace.md		
+/api/material/make_custom_material/	page	/api/material/make_custom_material/	docs/api/material/make_custom_material/index.md		
+/api/material/make_custom_material/IMaterialDescriptorGenerator/	page	/api/material/make_custom_material/IMaterialDescriptorGenerator/	docs/api/material/make_custom_material/IMaterialDescriptorGenerator.md		
+/api/material/make_custom_material/custom_mtoon/	page	/api/material/make_custom_material/custom_mtoon/	docs/api/material/make_custom_material/custom_mtoon.md		
+/api/material/make_custom_material/custom_pbr/	page	/api/material/make_custom_material/custom_pbr/	docs/api/material/make_custom_material/custom_pbr.md		
+/api/material/texture_manipulation/	page	/api/material/texture_manipulation/	docs/api/material/texture_manipulation.md		
+/api/material/transparent_zwrite/	page	/api/material/transparent_zwrite/	docs/api/material/transparent_zwrite.md		
+/api/material/urp/	page	/api/material/urp/	docs/api/material/urp.md		
+/api/mesh/bake/	page	/api/mesh/bake/	docs/api/mesh/bake.md		
+/api/project/include_shaders/	page	/api/project/include_shaders/	docs/api/project/include_shaders.md		
+/api/project/packages/	page	/api/project/packages/	docs/api/project/packages.md		
+/api/runtime-import/	page	/api/runtime-import/	docs/api/runtime-import/index.md		
+/api/runtime-import/UniGLTF_GltfData/	page	/api/runtime-import/UniGLTF_GltfData/	docs/api/runtime-import/UniGLTF_GltfData.md		
+/api/runtime-import/UniGLTF_GltfUtility/	page	/api/runtime-import/UniGLTF_GltfUtility/	docs/api/runtime-import/UniGLTF_GltfUtility.md		
+/api/runtime-import/UniGLTF_IAwaitCaller/	page	/api/runtime-import/UniGLTF_IAwaitCaller/	docs/api/runtime-import/UniGLTF_IAwaitCaller.md		
+/api/runtime-import/UniGLTF_RuntimeGltfInstance/	page	/api/runtime-import/UniGLTF_RuntimeGltfInstance/	docs/api/runtime-import/UniGLTF_RuntimeGltfInstance.md		
+/api/runtime-import/UniVRM10_Vrm10/	page	/api/runtime-import/UniVRM10_Vrm10/	docs/api/runtime-import/UniVRM10_Vrm10.md		
+/api/runtime-import/UniVRM10_Vrm10Instance/	page	/api/runtime-import/UniVRM10_Vrm10Instance/	docs/api/runtime-import/UniVRM10_Vrm10Instance.md		
+/api/runtime-import/UniVRM10_Vrm10Runtime/	page	/api/runtime-import/UniVRM10_Vrm10Runtime/	docs/api/runtime-import/UniVRM10_Vrm10Runtime.md		
+/api/runtime-import/VRM_BlendShapeProxy/	page	/api/runtime-import/VRM_BlendShapeProxy/	docs/api/runtime-import/VRM_BlendShapeProxy.md		
+/api/runtime-import/VRM_VRMData/	page	/api/runtime-import/VRM_VRMData/	docs/api/runtime-import/VRM_VRMData.md		
+/api/runtime-import/VRM_VrmUtility/	page	/api/runtime-import/VRM_VrmUtility/	docs/api/runtime-import/VRM_VrmUtility.md		
+/api/runtime-import/import_basisu/	page	/api/runtime-import/import_basisu/	docs/api/runtime-import/import_basisu.md		
+/api/sample/	page	/api/sample/	docs/api/sample/index.md	サンプル	
+/api/sample/sample_install/	page	/api/sample/sample_install/	docs/api/sample/sample_install.md		
+/api/sample/vrm0x/AnimationBridgeSample/	page	/api/sample/vrm0x/AnimationBridgeSample/	docs/api/sample/vrm0x/AnimationBridgeSample.md		
+/api/sample/vrm0x/FirstPersonSample/	page	/api/sample/vrm0x/FirstPersonSample/	docs/api/sample/vrm0x/FirstPersonSample.md		
+/api/sample/vrm0x/RuntimeExporterSample/	page	/api/sample/vrm0x/RuntimeExporterSample/	docs/api/sample/vrm0x/RuntimeExporterSample.md		
+/api/sample/vrm0x/SimpleViewer/	page	/api/sample/vrm0x/SimpleViewer/	docs/api/sample/vrm0x/SimpleViewer.md		
+/api/sample/vrm10/ClothSample/	page	/api/sample/vrm10/ClothSample/	docs/api/sample/vrm10/ClothSample.md		
+/api/sample/vrm10/SimpleVrma/	page	/api/sample/vrm10/SimpleVrma/	docs/api/sample/vrm10/SimpleVrma.md		
+/api/sample/vrm10/VRM10FirstPersonSample/	page	/api/sample/vrm10/VRM10FirstPersonSample/	docs/api/sample/vrm10/VRM10FirstPersonSample.md		
+/api/sample/vrm10/VRM10RuntimeExporterSample/	page	/api/sample/vrm10/VRM10RuntimeExporterSample/	docs/api/sample/vrm10/VRM10RuntimeExporterSample.md		
+/api/sample/vrm10/VRM10Viewer/	page	/api/sample/vrm10/VRM10Viewer/	docs/api/sample/vrm10/VRM10Viewer.md		
+/api/spring/spring_and_scaling/	gone				旧サイトでも 404（link: /en/api/spring/spring_and_scaling/）
+/api/springbone/vrm0/	page	/api/springbone/vrm0/	docs/api/springbone/vrm0/index.md		
+/api/springbone/vrm0/VRM_IVrm0XSpringBoneRuntime/	page	/api/springbone/vrm0/VRM_IVrm0XSpringBoneRuntime/	docs/api/springbone/vrm0/VRM_IVrm0XSpringBoneRuntime.md		
+/api/springbone/vrm0/VRM_VRMSpringBone/	page	/api/springbone/vrm0/VRM_VRMSpringBone/	docs/api/springbone/vrm0/VRM_VRMSpringBone.md		
+/api/springbone/vrm0/jobs/	page	/api/springbone/vrm0/jobs/	docs/api/springbone/vrm0/jobs.md		
+/api/springbone/vrm1/	page	/api/springbone/vrm1/	docs/api/springbone/vrm1/index.md		
+/api/springbone/vrm1/IVrm10SpringBoneRuntime/	page	/api/springbone/vrm1/IVrm10SpringBoneRuntime/	docs/api/springbone/vrm1/IVrm10SpringBoneRuntime.md		
+/api/springbone/vrm1/VRMC_springBone_extended_collider/	page	/api/springbone/vrm1/VRMC_springBone_extended_collider/	docs/api/springbone/vrm1/VRMC_springBone_extended_collider.md		
+/blog/	redirect	/			blog は移行しない
+/blog/2024/01/01/contributing/	redirect	/			blog は移行しない
+/blog/2024/01/02/translation/	redirect	/			blog は移行しない
+/blog/2024/01/03/build/	redirect	/			blog は移行しない
+/blog/2024/01/04/system/	redirect	/			blog は移行しない
+/blog/2024/01/05/vrm_application/	redirect	/			blog は移行しない
+/blog/2024/01/12/blog-post/	redirect	/			blog は移行しない
+/blog/2024/01/17/english-url/	redirect	/			blog は移行しない
+/blog/2024/02/19/api/	redirect	/			blog は移行しない
+/blog/2024/07/03/	redirect	/			blog は移行しない
+/blog/archive/	redirect	/			blog は移行しない
+/blog/authors/	redirect	/			blog は移行しない
+/blog/tags/	redirect	/			blog は移行しない
+/blog/tags/maintenance/	redirect	/			blog は移行しない
+/dev/univrm-0.xx/gltf/animation_exporter/	redirect	/gltf/animation_exporter/			alias of docs/gltf/animation_exporter.md（旧サイトでは 404）
+/dev/univrm-0.xx/gltf/how_to_create_glb/	redirect	/gltf/glb_export/			alias of docs/gltf/glb_export.md（旧サイトでは 404）
+/dev/univrm-0.xx/programming/	redirect	/univrm/programming/			alias of docs/univrm/programming/index.md（旧サイトでは 404）
+/dev/univrm-0.xx/programming/univrm_use_blendshape/	gone				旧サイトでも 404（link: /release/056/v0.58.0/）
+/docs/gltf/scripted_importer/	redirect	/gltf/			alias of docs/gltf/index.md（旧サイトでは 404）
+/docs/gltf/unigltf/	redirect	/gltf/			alias of docs/gltf/index.md（旧サイトでは 404）
+/docs/gltf/update/	redirect	/gltf/			alias of docs/gltf/index.md（旧サイトでは 404）
+/docs/univrm	gone				旧サイトでも 404（link: /release/079/v0.81.0/）
+/docs/univrm/blendshape/univrm_bake_blendshape/	gone				旧サイトでも 404（link: /release/056/v0.62.0/）
+/docs/univrm/export/univrm_export/	gone				旧サイトでも 404（link: /release/056/v0.58.0/）
+/docs/univrm/gltf/glb_import/	gone				旧サイトでも 404（link: /release/068/v0.68.0/）
+/docs/univrm/gltf/gltf_about/	redirect	/gltf/			alias of docs/gltf/index.md（旧サイトでは 404）
+/docs/univrm/gltf/how_to_create_glb/	redirect	/gltf/glb_export/			alias of docs/gltf/glb_export.md（旧サイトでは 404）
+/docs/univrm/gltf/how_to_impl_extension/	redirect	/univrm/programming/			alias of docs/univrm/programming/index.md（旧サイトでは 404）
+/docs/univrm/gltf/unigltf/	redirect	/gltf/			alias of docs/gltf/index.md（旧サイトでは 404）
+/docs/univrm/humanoid/humanoid/	redirect	/univrm/humanoid/humanoid_overview/			alias of docs/univrm/humanoid/humanoid_overview.md（旧サイトでは 404）
+/docs/univrm/humanoid/meshutility_humanoid/	gone				旧サイトでも 404（link: /release/056/v0.60.0/）
+/docs/univrm/humanoid/t_pose/	redirect	/univrm/humanoid/humanoid_overview/			alias of docs/univrm/humanoid/humanoid_overview.md（旧サイトでは 404）
+/docs/univrm/humanoid/vrm_tpose/	redirect	/univrm/humanoid/humanoid_overview/			alias of docs/univrm/humanoid/humanoid_overview.md（旧サイトでは 404）
+/docs/univrm/install/unity_version/	gone				旧サイトでも 404（link: /release/079/v0.81.0/）
+/docs/univrm/install/univrm_uninstall/	gone				旧サイトでも 404（link: /release/079/v0.81.0/）
+/docs/univrm/install/univrm_version/	gone				旧サイトでも 404（link: /release/079/v0.81.0/）
+/docs/univrm/programming/runtime_import/	redirect	/univrm/programming/			alias of docs/univrm/programming/index.md（旧サイトでは 404）
+/docs/univrm/programming/univrm_api_history/	redirect	/univrm/programming/			alias of docs/univrm/programming/index.md（旧サイトでは 404）
+/docs/univrm/programming/univrm_use_blendshape/	redirect	/univrm/programming/			alias of docs/univrm/programming/index.md（旧サイトでは 404）
+/docs/univrm/programming/univrm_use_firstperson/	redirect	/univrm/programming/			alias of docs/univrm/programming/index.md（旧サイトでは 404）
+/docs/univrm/settings/lookat_settings/	redirect	/univrm/lookat/lookat_blendshape/			alias of docs/univrm/lookat/lookat_blendshape.md（旧サイトでは 404）
+/docs/univrm/shaders/mtoon/	redirect	/univrm/shaders/shader_mtoon/			alias of docs/univrm/shaders/shader_mtoon.md（旧サイトでは 404）
+/docs/univrm/shaders/texture_import/	gone				旧サイトでも 404（link: /release/068/v0.69.0/）
+/docs/univrm/shaders/univrm_vrmshaders/	gone				旧サイトでも 404（link: /release/068/v0.76.0/）
+/docs/univrm/univrm_workflow/	redirect	/vrm/how_to_make_vrm/			alias of docs/vrm/how_to_make_vrm/index.md（旧サイトでは 404）
+/en	gone				旧サイトでも 301（link: /blog/2024/01/02/translation/）
+/en/	redirect	/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/	redirect	/api/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/0_58_blendshape/	gone				旧サイトでも 404（link: /en/vrm/vrm_development/）
+/en/api/api_update/	redirect	/api/api_update/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/coordinate/	redirect	/api/coordinate/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/editor-import/scripted_importer/	redirect	/api/editor-import/scripted_importer/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/editor-import/vrm0x/	redirect	/api/editor-import/vrm0x/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/firstperson/	redirect	/api/firstperson/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/firstperson/first_person/	redirect	/api/firstperson/first_person/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/firstperson/vrm1_firstperson/	redirect	/api/firstperson/vrm1_firstperson/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/gltf/0_36_update/	redirect	/api/gltf/0_36_update/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/gltf/how_to_impl_extension/	redirect	/api/gltf/how_to_impl_extension/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/humanoid/	redirect	/api/humanoid/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/humanoid/UniHumanoid/	redirect	/api/humanoid/UniHumanoid/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/humanoid/Vrm10RuntimeControlRig/	redirect	/api/humanoid/Vrm10RuntimeControlRig/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/humanoid/runtime_vrma/	redirect	/api/humanoid/runtime_vrma/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/humanoid/useAnimator/	redirect	/api/humanoid/useAnimator/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/humanoid/vrm0_copy_rotation/	redirect	/api/humanoid/vrm0_copy_rotation/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/load/	redirect	/api/load/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/material/0_76_texture_deserializer/	redirect	/api/material/0_76_texture_deserializer/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/material/0_96_1_use_gamma_colorspace/	redirect	/api/material/0_96_1_use_gamma_colorspace/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/material/make_custom_material/	redirect	/api/material/make_custom_material/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/material/make_custom_material/IMaterialDescriptorGenerator/	redirect	/api/material/make_custom_material/IMaterialDescriptorGenerator/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/material/make_custom_material/custom_mtoon/	redirect	/api/material/make_custom_material/custom_mtoon/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/material/make_custom_material/custom_pbr/	redirect	/api/material/make_custom_material/custom_pbr/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/material/texture_manipulation/	redirect	/api/material/texture_manipulation/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/material/transparent_zwrite/	redirect	/api/material/transparent_zwrite/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/material/urp/	redirect	/api/material/urp/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/mesh/bake/	redirect	/api/mesh/bake/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/project/include_shaders/	redirect	/api/project/include_shaders/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/project/packages/	redirect	/api/project/packages/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/runtime-import/	redirect	/api/runtime-import/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/runtime-import/UniGLTF_GltfData/	redirect	/api/runtime-import/UniGLTF_GltfData/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/runtime-import/UniGLTF_GltfUtility/	redirect	/api/runtime-import/UniGLTF_GltfUtility/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/runtime-import/UniGLTF_IAwaitCaller/	redirect	/api/runtime-import/UniGLTF_IAwaitCaller/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/runtime-import/UniGLTF_RuntimeGltfInstance/	redirect	/api/runtime-import/UniGLTF_RuntimeGltfInstance/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/runtime-import/UniVRM10_Vrm10/	redirect	/api/runtime-import/UniVRM10_Vrm10/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/runtime-import/UniVRM10_Vrm10Instance/	redirect	/api/runtime-import/UniVRM10_Vrm10Instance/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/runtime-import/UniVRM10_Vrm10Runtime/	redirect	/api/runtime-import/UniVRM10_Vrm10Runtime/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/runtime-import/VRM_BlendShapeProxy/	redirect	/api/runtime-import/VRM_BlendShapeProxy/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/runtime-import/VRM_VRMData/	redirect	/api/runtime-import/VRM_VRMData/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/runtime-import/VRM_VrmUtility/	redirect	/api/runtime-import/VRM_VrmUtility/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/runtime-import/import_basisu/	redirect	/api/runtime-import/import_basisu/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/sample/	redirect	/api/sample/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/sample/sample_install/	redirect	/api/sample/sample_install/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/sample/vrm0x/AnimationBridgeSample/	redirect	/api/sample/vrm0x/AnimationBridgeSample/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/sample/vrm0x/FirstPersonSample/	redirect	/api/sample/vrm0x/FirstPersonSample/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/sample/vrm0x/RuntimeExporterSample/	redirect	/api/sample/vrm0x/RuntimeExporterSample/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/sample/vrm0x/SimpleViewer/	redirect	/api/sample/vrm0x/SimpleViewer/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/sample/vrm10/ClothSample/	redirect	/api/sample/vrm10/ClothSample/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/sample/vrm10/SimpleVrma/	redirect	/api/sample/vrm10/SimpleVrma/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/sample/vrm10/VRM10FirstPersonSample/	redirect	/api/sample/vrm10/VRM10FirstPersonSample/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/sample/vrm10/VRM10RuntimeExporterSample/	redirect	/api/sample/vrm10/VRM10RuntimeExporterSample/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/sample/vrm10/VRM10Viewer/	redirect	/api/sample/vrm10/VRM10Viewer/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/spring/spring_and_scaling/	redirect	/			英語版だけのページ（SpringBone の実装一覧）。日本語版に対応するページが無い（2026-12-16 決定）
+/en/api/springbone/vrm0/	redirect	/api/springbone/vrm0/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/springbone/vrm0/VRM_IVrm0XSpringBoneRuntime/	redirect	/api/springbone/vrm0/VRM_IVrm0XSpringBoneRuntime/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/springbone/vrm0/VRM_VRMSpringBone/	redirect	/api/springbone/vrm0/VRM_VRMSpringBone/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/springbone/vrm0/jobs/	redirect	/api/springbone/vrm0/jobs/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/springbone/vrm1/	redirect	/api/springbone/vrm1/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/springbone/vrm1/IVrm10SpringBoneRuntime/	redirect	/api/springbone/vrm1/IVrm10SpringBoneRuntime/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/springbone/vrm1/VRMC_springBone_extended_collider/	redirect	/api/springbone/vrm1/VRMC_springBone_extended_collider/			英語版。英訳を始めるまで日本語ページへ転送
+/en/blog/	redirect	/			英語版の blog
+/en/blog/2024/01/01/contributing/	redirect	/			英語版の blog
+/en/blog/2024/01/02/translation/	redirect	/			英語版の blog
+/en/blog/2024/01/03/build/	redirect	/			英語版の blog
+/en/blog/2024/01/04/system/	redirect	/			英語版の blog
+/en/blog/2024/01/05/vrm_application/	redirect	/			英語版の blog
+/en/blog/2024/01/12/blog-post/	redirect	/			英語版の blog
+/en/blog/2024/01/17/english-url/	redirect	/			英語版の blog
+/en/blog/2024/02/19/api/	redirect	/			英語版の blog
+/en/blog/2024/07/03/	redirect	/			英語版の blog
+/en/blog/archive/	redirect	/			英語版の blog
+/en/blog/authors/	redirect	/			英語版の blog
+/en/blog/tags/	redirect	/			英語版の blog
+/en/blog/tags/maintenance/	redirect	/			英語版の blog
+/en/docs/univrm	gone				旧サイトでも 404（link: /release/079/v0.81.0/）
+/en/docs/univrm/export/univrm_export/	gone				旧サイトでも 404（link: /release/079/v0.81.0/）
+/en/docs/univrm/install/univrm_uninstall/	gone				旧サイトでも 404（link: /release/079/v0.81.0/）
+/en/docs/univrm/install/univrm_version/	gone				旧サイトでも 404（link: /release/079/v0.81.0/）
+/en/gltf/	redirect	/gltf/			英語版。英訳を始めるまで日本語ページへ転送
+/en/gltf/animation_exporter/	redirect	/gltf/animation_exporter/			英語版。英訳を始めるまで日本語ページへ転送
+/en/gltf/emission_glow/	redirect	/gltf/emission_glow/			英語版。英訳を始めるまで日本語ページへ転送
+/en/gltf/glb_export/	redirect	/gltf/glb_export/			英語版。英訳を始めるまで日本語ページへ転送
+/en/gltf/glb_import/	redirect	/gltf/glb_import/			英語版。英訳を始めるまで日本語ページへ転送
+/en/gltf/mesh_utility/	redirect	/gltf/mesh_utility/			英語版。英訳を始めるまで日本語ページへ転送
+/en/gltf/root_node/	redirect	/gltf/root_node/			英語版。英訳を始めるまで日本語ページへ転送
+/en/licenses/1.0/index.html	redirect	/licenses/1.0/index.html			英語版。static のファイルへ転送
+/en/markdown-page/	redirect	/			Docusaurus の見本ページ
+/en/release/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
+/en/release/055/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
+/en/release/055/v0.40/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.40			英語版のリリースノート
+/en/release/055/v0.41/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.41			英語版のリリースノート
+/en/release/055/v0.42/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.42			英語版のリリースノート
+/en/release/055/v0.43/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.43			英語版のリリースノート
+/en/release/055/v0.44/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.44			英語版のリリースノート
+/en/release/055/v0.45/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.45			英語版のリリースノート
+/en/release/055/v0.46/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.46			英語版のリリースノート
+/en/release/055/v0.47/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.47			英語版のリリースノート
+/en/release/055/v0.48/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.48			英語版のリリースノート
+/en/release/055/v0.49/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.49			英語版のリリースノート
+/en/release/055/v0.50/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.50			英語版のリリースノート
+/en/release/055/v0.51.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.51.0			英語版のリリースノート
+/en/release/055/v0.52.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.52.0			英語版のリリースノート
+/en/release/055/v0.53.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.53.0			英語版のリリースノート
+/en/release/055/v0.54.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.54.0			英語版のリリースノート
+/en/release/055/v0.55.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.55.0			英語版のリリースノート
+/en/release/056/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
+/en/release/056/v0.56.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.56.0			英語版のリリースノート
+/en/release/056/v0.57.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.57.0			英語版のリリースノート
+/en/release/056/v0.58.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.58.0			英語版のリリースノート
+/en/release/056/v0.59.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.59.0			英語版のリリースノート
+/en/release/056/v0.60.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.60.0			英語版のリリースノート
+/en/release/056/v0.61.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.61.0			英語版のリリースノート
+/en/release/056/v0.62.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.62.0			英語版のリリースノート
+/en/release/056/v0.63.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.63.0			英語版のリリースノート
+/en/release/056/v0.64.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.64.0			英語版のリリースノート
+/en/release/056/v0.65.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.65.0			英語版のリリースノート
+/en/release/056/v0.66.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.66.0			英語版のリリースノート
+/en/release/056/v0.67.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.67.0			英語版のリリースノート
+/en/release/068/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
+/en/release/068/v0.68.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.68.0			英語版のリリースノート
+/en/release/068/v0.69.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.69.0			英語版のリリースノート
+/en/release/068/v0.70.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.70.0			英語版のリリースノート
+/en/release/068/v0.71.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.71.0			英語版のリリースノート
+/en/release/068/v0.72.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.72.0			英語版のリリースノート
+/en/release/068/v0.73.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.73.0			英語版のリリースノート
+/en/release/068/v0.74.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.74.0			英語版のリリースノート
+/en/release/068/v0.75.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.75.0			英語版のリリースノート
+/en/release/068/v0.76.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.76.0			英語版のリリースノート
+/en/release/068/v0.77.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.77.0			英語版のリリースノート
+/en/release/068/v0.78.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.78.0			英語版のリリースノート
+/en/release/079/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
+/en/release/079/v0.79.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.79.0			英語版のリリースノート
+/en/release/079/v0.80.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.80.0			英語版のリリースノート
+/en/release/079/v0.81.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.81.0			英語版のリリースノート
+/en/release/079/v0.82.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.82.0			英語版のリリースノート
+/en/release/079/v0.83.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.83.0			英語版のリリースノート
+/en/release/079/v0.84.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.84.0			英語版のリリースノート
+/en/release/079/v0.85.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.85.0			英語版のリリースノート
+/en/release/079/v0.86.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.86.0			英語版のリリースノート
+/en/release/079/v0.87.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.87.0			英語版のリリースノート
+/en/release/079/v0.88.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.88.0			英語版のリリースノート
+/en/release/079/v0.89.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.89.0			英語版のリリースノート
+/en/release/079/v0.90.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.90.0			英語版のリリースノート
+/en/release/079/v0.91.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.91.0			英語版のリリースノート
+/en/release/079/v0.92.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.92.0			英語版のリリースノート
+/en/release/079/v0.93.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.93.0			英語版のリリースノート
+/en/release/079/v0.94.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.94.0			英語版のリリースノート
+/en/release/079/v0.95.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.95.1			英語版のリリースノート
+/en/release/079/v0.96.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.96.0			英語版のリリースノート
+/en/release/079/v0.96.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.96.1			英語版のリリースノート
+/en/release/079/v0.96.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.96.2			英語版のリリースノート
+/en/release/079/v0.97.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.97.0			英語版のリリースノート
+/en/release/079/v0.98.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.98.0			英語版のリリースノート
+/en/release/079/v0.99.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.99.0			英語版のリリースノート
+/en/release/100/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
+/en/release/100/v0.100.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.100.0			英語版のリリースノート
+/en/release/100/v0.101.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.101.0			英語版のリリースノート
+/en/release/100/v0.102.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.102.0			英語版のリリースノート
+/en/release/100/v0.103.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.103.0			英語版のリリースノート
+/en/release/100/v0.104.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.104.0			英語版のリリースノート
+/en/release/100/v0.105.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.105.0			英語版のリリースノート
+/en/release/100/v0.106.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.106.0			英語版のリリースノート
+/en/release/100/v0.107.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.107.0			英語版のリリースノート
+/en/release/100/v0.108.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.108.0			英語版のリリースノート
+/en/release/100/v0.109.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.109.0			英語版のリリースノート
+/en/release/100/v0.111.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.111.0			英語版のリリースノート
+/en/release/112/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
+/en/release/112/v0.112.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.112.0			英語版のリリースノート
+/en/release/112/v0.113.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.113.0			英語版のリリースノート
+/en/release/112/v0.114.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.114.0			英語版のリリースノート
+/en/release/112/v0.115.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.115.0			英語版のリリースノート
+/en/release/112/v0.116.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.116.0			英語版のリリースノート
+/en/release/112/v0.117.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.117.0			英語版のリリースノート
+/en/release/112/v0.118.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.118.0			英語版のリリースノート
+/en/release/112/v0.119.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.119.0			英語版のリリースノート
+/en/release/112/v0.120.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.120.0			英語版のリリースノート
+/en/release/112/v0.121.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.121.0			英語版のリリースノート
+/en/release/112/v0.122.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.122.0			英語版のリリースノート
+/en/release/112/v0.123.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.123.0			英語版のリリースノート
+/en/release/112/v0.124.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.124.0			英語版のリリースノート
+/en/release/112/v0.124.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.124.1			英語版のリリースノート
+/en/release/112/v0.124.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.124.2			英語版のリリースノート
+/en/release/112/v0.125.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.125.0			英語版のリリースノート
+/en/release/112/v0.126.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.126.0			英語版のリリースノート
+/en/release/112/v0.127.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.127.0			英語版のリリースノート
+/en/release/112/v0.127.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.127.1			英語版のリリースノート
+/en/release/112/v0.127.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.127.2			英語版のリリースノート
+/en/release/128/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
+/en/release/128/v0.128.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.128.0			英語版のリリースノート
+/en/release/128/v0.128.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.128.1			英語版のリリースノート
+/en/release/128/v0.128.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.128.2			英語版のリリースノート
+/en/release/128/v0.128.3/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.128.3			英語版のリリースノート
+/en/release/128/v0.129.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.129.0			英語版のリリースノート
+/en/release/128/v0.129.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.129.1			英語版のリリースノート
+/en/release/128/v0.129.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.129.2			英語版のリリースノート
+/en/release/128/v0.129.3/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.129.3			英語版のリリースノート
+/en/release/128/v0.130.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.130.0			英語版のリリースノート
+/en/release/128/v0.130.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.130.1			英語版のリリースノート
+/en/release/131/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
+/en/release/131/v0.131.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.131.0			英語版のリリースノート
+/en/release/131/v0.131.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.131.1			英語版のリリースノート
+/en/release/131/v0.131.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.131.2			英語版のリリースノート
+/en/release/131/v0.131.3/	gone				旧サイトでも 404（link: /release/131/v0.131.3/）
+/en/release/131/v0.131.4/	gone				旧サイトでも 404（link: /release/131/v0.131.4/）
+/en/release/131/v_next/	redirect	https://github.com/vrm-c/UniVRM/releases			未リリース分の下書き
+/en/release/131/v_nextnext/	redirect	https://github.com/vrm-c/UniVRM/releases			未リリース分の下書き
+/en/release/how_to_release/	redirect	/			docs/release/ 内のリリースノート以外のページ。移さない（2026-12-16 決定）
+/en/release/how_to_translation/	redirect	/			docs/release/ 内のリリースノート以外のページ。移さない（2026-12-16 決定）
+/en/release/unitypackage/	redirect	/			docs/release/ 内のリリースノート以外のページ。移さない（2026-12-16 決定）
+/en/search/	redirect	/			旧検索ページ。新サイトの検索はヘッダーにある
+/en/showcase/	redirect	/showcase/			英語版。英訳を始めるまで日本語ページへ転送
+/en/site/vrm_application/	redirect	/showcase/			英語版だけのページ（ShowCase への登録方法）
+/en/tags/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/en/tags/api/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/en/tags/detail/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/en/tags/fbx/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/en/tags/gltf/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/en/tags/mtoon-1-0/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/en/tags/unity/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/en/univrm/	redirect	/univrm/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/blendshape/blendshape_setup/	redirect	/univrm/blendshape/blendshape_setup/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/blendshape/check_blendshape_normal/	redirect	/univrm/blendshape/check_blendshape_normal/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/blendshape/univrm_bake_blendshape/	redirect	/univrm/blendshape/univrm_bake_blendshape/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/blendshape/univrm_blendshape/	redirect	/univrm/blendshape/univrm_blendshape/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/error/	redirect	/univrm/error/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/error/0_100_1_multiple_scripted_importers/	redirect	/univrm/error/0_100_1_multiple_scripted_importers/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/error/0_115_0_BlendshapeCollapse/	redirect	/univrm/error/0_115_0_BlendshapeCollapse/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/error/0_123_0_CapsuleCollider/	redirect	/univrm/error/0_123_0_CapsuleCollider/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/error/0_123_0_NullMaterial/	redirect	/univrm/error/0_123_0_NullMaterial/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/error/0_124_0_NoBoneWeight/	redirect	/univrm/error/0_124_0_NoBoneWeight/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/error/0_124_1_AvatarBuilderDupBone/	redirect	/univrm/error/0_124_1_AvatarBuilderDupBone/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/error/0_124_1_NullReferenceExceptionMeshAttachInfo/	redirect	/univrm/error/0_124_1_NullReferenceExceptionMeshAttachInfo/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/error/0_124_2_could_not_include/	redirect	/univrm/error/0_124_2_could_not_include/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/error/cs1061/	redirect	/univrm/error/cs1061/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/error/report_error/	redirect	/univrm/error/report_error/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/error/skinnedmeshrenderer_rootbone/	redirect	/univrm/error/skinnedmeshrenderer_rootbone/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/error/spring_bake/	redirect	/univrm/error/spring_bake/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/export/univrm_export/	redirect	/univrm/export/univrm_export/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/export/vrm_size/	redirect	/univrm/export/vrm_size/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/firstperson/univrm_firstperson/	redirect	/univrm/firstperson/univrm_firstperson/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/humanoid/base_model/	redirect	/univrm/humanoid/base_model/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/humanoid/humanoid_overview/	redirect	/univrm/humanoid/humanoid_overview/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/humanoid/meshutility_humanoid/	redirect	/univrm/humanoid/meshutility_humanoid/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/import/prefab_importer_behaviour/	redirect	/univrm/import/prefab_importer_behaviour/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/import/univrm_import/	redirect	/univrm/import/univrm_import/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/install/	redirect	/univrm/install/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/install/unity_version/	redirect	/univrm/install/unity_version/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/install/univrm_install/	redirect	/univrm/install/univrm_install/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/install/univrm_install_samples/	redirect	/univrm/install/univrm_install_samples/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/install/univrm_uninstall/	redirect	/univrm/install/univrm_uninstall/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/install/univrm_version/	redirect	/univrm/install/univrm_version/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/lookat/lookat_blendshape/	redirect	/univrm/lookat/lookat_blendshape/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/lookat/lookat_bone/	redirect	/univrm/lookat/lookat_bone/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/lookat/lookat_uv/	redirect	/univrm/lookat/lookat_uv/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/lookat/univrm_lookat/	redirect	/univrm/lookat/univrm_lookat/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/meta/univrm_meta/	redirect	/univrm/meta/univrm_meta/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/programming/	redirect	/univrm/programming/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/shaders/	redirect	/univrm/shaders/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/shaders/shader_mtoon/	redirect	/univrm/shaders/shader_mtoon/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/shaders/univrm_standard/	redirect	/univrm/shaders/univrm_standard/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/shaders/univrm_unlit/	redirect	/univrm/shaders/univrm_unlit/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm/springbone/univrm_secondary/	redirect	/univrm/springbone/univrm_secondary/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm1/	redirect	/univrm1/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm1/install/	redirect	/univrm1/install/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm1/material/	redirect	/univrm1/material/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm1/migrate_vrm0/	redirect	/univrm1/migrate_vrm0/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm1/migrate_vrm0/feature/	redirect	/univrm1/migrate_vrm0/feature/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm1/migrate_vrm0/migrate_editor/	redirect	/univrm1/migrate_vrm0/migrate_editor/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm1/prefab/	redirect	/univrm1/prefab/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm1/vrm1_tutorial/	redirect	/univrm1/vrm1_tutorial/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm1/vrm1_tutorial/constraint/	redirect	/univrm1/vrm1_tutorial/constraint/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm1/vrm1_tutorial/expression/	redirect	/univrm1/vrm1_tutorial/expression/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm1/vrm1_tutorial/first_export_from_fbx/	redirect	/univrm1/vrm1_tutorial/first_export_from_fbx/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm1/vrm1_tutorial/firstperson/	redirect	/univrm1/vrm1_tutorial/firstperson/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm1/vrm1_tutorial/lookat/	redirect	/univrm1/vrm1_tutorial/lookat/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm1/vrm1_tutorial/material/	redirect	/univrm1/vrm1_tutorial/material/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm1/vrm1_tutorial/meta/	redirect	/univrm1/vrm1_tutorial/meta/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm1/vrm1_tutorial/springbone/	redirect	/univrm1/vrm1_tutorial/springbone/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm1/vrm1_tutorial/springbone/center/	redirect	/univrm1/vrm1_tutorial/springbone/center/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm1/vrm1_tutorial/vrm_object/	redirect	/univrm1/vrm1_tutorial/vrm_object/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm/	redirect	/			英語版だけのページ（vrm/ の目次）
+/en/vrm/gltf/format/	redirect	/vrm/gltf/format/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm/gltf/vrm10_details/	redirect	/vrm/gltf/vrm10_details/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm/how_to_make_vrm/	redirect	/vrm/how_to_make_vrm/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm/how_to_make_vrm/convert_from_humanoid_model/	redirect	/vrm/how_to_make_vrm/convert_from_humanoid_model/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm/how_to_make_vrm/setup_unity/	redirect	/vrm/how_to_make_vrm/setup_unity/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm/how_to_make_vrm/setup_vrm/	redirect	/vrm/how_to_make_vrm/setup_vrm/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm/how_to_make_vrm/vrm_behavior_confirmation/	redirect	/vrm/how_to_make_vrm/vrm_behavior_confirmation/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm/how_to_view_vrm/	redirect	/vrm/how_to_view_vrm/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm/material/	redirect	/vrm/material/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm/meta/	redirect	/vrm/meta/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm/meta/license/	redirect	/vrm/meta/license/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm/showcase/	redirect	/vrm/showcase/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm/vrm_about/	redirect	/vrm/vrm_about/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm/vrm_applications/	redirect	/showcase/			英語版だけのページ（対応アプリ一覧の旧ページ）
+/en/vrm/vrm_development/	redirect	/vrm/vrm_development/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm/vrm_features/	redirect	/vrm/vrm_features/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm/vrm_meta/	gone				旧サイトでも 404（link: /en/vrm/vrm_features/）
+/en/vrm1/	redirect	/vrm1/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm1/changed/	redirect	/vrm1/changed/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm1/constraint/	redirect	/vrm1/constraint/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm1/emission/	redirect	/vrm1/emission/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm1/expression/	redirect	/vrm1/expression/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm1/humanoid/	redirect	/vrm1/humanoid/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm1/lookat_firstperson/	redirect	/vrm1/lookat_firstperson/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm1/meta/	redirect	/vrm1/meta/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm1/mtoon/	redirect	/vrm1/mtoon/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm1/springbone/	redirect	/vrm1/springbone/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrm1/springbone/extended_collider/	redirect	/vrm1/springbone/extended_collider/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrma/	redirect	/vrma/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrma/openxr/	redirect	/vrma/openxr/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrma/univrm-vrma/vrma-export/	redirect	/vrma/univrm-vrma/vrma-export/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrma/univrm-vrma/vrma-import/	redirect	/vrma/univrm-vrma/vrma-import/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrma/vrma-application/	redirect	/vrma/vrma-application/			英語版。英訳を始めるまで日本語ページへ転送
+/gltf/	page	/gltf/	docs/gltf/index.md		
+/gltf/animation_exporter/	page	/gltf/animation_exporter/	docs/gltf/animation_exporter.md		
+/gltf/emission_glow/	page	/gltf/emission_glow/	docs/gltf/emission_glow.md		
+/gltf/glb_export/	page	/gltf/glb_export/	docs/gltf/glb_export.md		
+/gltf/glb_import/	page	/gltf/glb_import/	docs/gltf/glb_import.md		
+/gltf/mesh_utility/	page	/gltf/mesh_utility/	docs/gltf/mesh_utility.md		
+/gltf/root_node/	page	/gltf/root_node/	docs/gltf/root_node.md		
+/licenses/1.0/index.html	page	/licenses/1.0/index.html	static/licenses/1.0/index.html		旧 static/ のファイル。public/ に同じパスで置く
+/markdown-page/	redirect	/			Docusaurus の見本ページ
+/release/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
+/release/055/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
+/release/055/v0.40/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.40			リリースノート
+/release/055/v0.41/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.41			リリースノート
+/release/055/v0.42/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.42			リリースノート
+/release/055/v0.43/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.43			リリースノート
+/release/055/v0.44/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.44			リリースノート
+/release/055/v0.45/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.45			リリースノート
+/release/055/v0.46/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.46			リリースノート
+/release/055/v0.47/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.47			リリースノート
+/release/055/v0.48/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.48			リリースノート
+/release/055/v0.49/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.49			リリースノート
+/release/055/v0.50/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.50			リリースノート
+/release/055/v0.51.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.51.0			リリースノート
+/release/055/v0.52.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.52.0			リリースノート
+/release/055/v0.53.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.53.0			リリースノート
+/release/055/v0.54.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.54.0			リリースノート
+/release/055/v0.55.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.55.0			リリースノート
+/release/056/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
+/release/056/v0.56.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.56.0			リリースノート
+/release/056/v0.57.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.57.0			リリースノート
+/release/056/v0.58.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.58.0			リリースノート
+/release/056/v0.59.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.59.0			リリースノート
+/release/056/v0.60.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.60.0			リリースノート
+/release/056/v0.61.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.61.0			リリースノート
+/release/056/v0.62.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.62.0			リリースノート
+/release/056/v0.63.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.63.0			リリースノート
+/release/056/v0.64.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.64.0			リリースノート
+/release/056/v0.65.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.65.0			リリースノート
+/release/056/v0.66.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.66.0			リリースノート
+/release/056/v0.67.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.67.0			リリースノート
+/release/068/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
+/release/068/v0.68.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.68.0			リリースノート
+/release/068/v0.69.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.69.0			リリースノート
+/release/068/v0.70.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.70.0			リリースノート
+/release/068/v0.71.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.71.0			リリースノート
+/release/068/v0.72.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.72.0			リリースノート
+/release/068/v0.73.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.73.0			リリースノート
+/release/068/v0.74.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.74.0			リリースノート
+/release/068/v0.75.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.75.0			リリースノート
+/release/068/v0.76.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.76.0			リリースノート
+/release/068/v0.77.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.77.0			リリースノート
+/release/068/v0.78.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.78.0			リリースノート
+/release/079/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
+/release/079/v0.79.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.79.0			リリースノート
+/release/079/v0.80.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.80.0			リリースノート
+/release/079/v0.81.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.81.0			リリースノート
+/release/079/v0.82.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.82.0			リリースノート
+/release/079/v0.83.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.83.0			リリースノート
+/release/079/v0.84.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.84.0			リリースノート
+/release/079/v0.85.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.85.0			リリースノート
+/release/079/v0.86.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.86.0			リリースノート
+/release/079/v0.87.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.87.0			リリースノート
+/release/079/v0.88.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.88.0			リリースノート
+/release/079/v0.89.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.89.0			リリースノート
+/release/079/v0.90.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.90.0			リリースノート
+/release/079/v0.91.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.91.0			リリースノート
+/release/079/v0.92.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.92.0			リリースノート
+/release/079/v0.93.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.93.0			リリースノート
+/release/079/v0.94.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.94.0			リリースノート
+/release/079/v0.95.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.95.1			リリースノート
+/release/079/v0.96.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.96.0			リリースノート
+/release/079/v0.96.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.96.1			リリースノート
+/release/079/v0.96.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.96.2			リリースノート
+/release/079/v0.97.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.97.0			リリースノート
+/release/079/v0.98.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.98.0			リリースノート
+/release/079/v0.99.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.99.0			リリースノート
+/release/100/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
+/release/100/v0.100.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.100.0			リリースノート
+/release/100/v0.101.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.101.0			リリースノート
+/release/100/v0.102.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.102.0			リリースノート
+/release/100/v0.103.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.103.0			リリースノート
+/release/100/v0.104.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.104.0			リリースノート
+/release/100/v0.105.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.105.0			リリースノート
+/release/100/v0.106.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.106.0			リリースノート
+/release/100/v0.107.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.107.0			リリースノート
+/release/100/v0.108.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.108.0			リリースノート
+/release/100/v0.109.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.109.0			リリースノート
+/release/100/v0.111.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.111.0			リリースノート
+/release/112/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
+/release/112/v0.112.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.112.0			リリースノート
+/release/112/v0.113.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.113.0			リリースノート
+/release/112/v0.114.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.114.0			リリースノート
+/release/112/v0.115.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.115.0			リリースノート
+/release/112/v0.116.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.116.0			リリースノート
+/release/112/v0.117.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.117.0			リリースノート
+/release/112/v0.118.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.118.0			リリースノート
+/release/112/v0.119.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.119.0			リリースノート
+/release/112/v0.120.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.120.0			リリースノート
+/release/112/v0.121.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.121.0			リリースノート
+/release/112/v0.122.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.122.0			リリースノート
+/release/112/v0.123.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.123.0			リリースノート
+/release/112/v0.124.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.124.0			リリースノート
+/release/112/v0.124.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.124.1			リリースノート
+/release/112/v0.124.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.124.2			リリースノート
+/release/112/v0.125.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.125.0			リリースノート
+/release/112/v0.126.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.126.0			リリースノート
+/release/112/v0.127.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.127.0			リリースノート
+/release/112/v0.127.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.127.1			リリースノート
+/release/112/v0.127.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.127.2			リリースノート
+/release/128/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
+/release/128/v0.128.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.128.0			リリースノート
+/release/128/v0.128.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.128.1			リリースノート
+/release/128/v0.128.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.128.2			リリースノート
+/release/128/v0.128.3/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.128.3			リリースノート
+/release/128/v0.129.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.129.0			リリースノート
+/release/128/v0.129.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.129.1			リリースノート
+/release/128/v0.129.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.129.2			リリースノート
+/release/128/v0.129.3/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.129.3			リリースノート
+/release/128/v0.130.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.130.0			リリースノート
+/release/128/v0.130.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.130.1			リリースノート
+/release/131/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
+/release/131/v0.131.0/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.131.0			リリースノート
+/release/131/v0.131.1/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.131.1			リリースノート
+/release/131/v0.131.2/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.131.2			リリースノート
+/release/131/v0.131.3/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.131.3			リリースノート
+/release/131/v0.131.4/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.131.4			リリースノート
+/release/131/v_next/	redirect	https://github.com/vrm-c/UniVRM/releases			未リリース分の下書き
+/release/131/v_nextnext/	redirect	https://github.com/vrm-c/UniVRM/releases			未リリース分の下書き
+/release/how_to_release/	redirect	/			docs/release/ 内のリリースノート以外のページ。移さない（2026-12-16 決定）
+/release/how_to_translation/	redirect	/			docs/release/ 内のリリースノート以外のページ。移さない（2026-12-16 決定）
+/release/unitypackage/	redirect	/			docs/release/ 内のリリースノート以外のページ。移さない（2026-12-16 決定）
+/search/	redirect	/			旧検索ページ。新サイトの検索はヘッダーにある
+/showcase/	page	/showcase/	src/data/users.ts		ShowCase
+/site/vrm_application/	gone				旧サイトでも 404（link: /en/site/vrm_application/）
+/tags/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/tags/api/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/tags/detail/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/tags/fbx/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/tags/gltf/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/tags/mtoon-1-0/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/tags/unity/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/univrm/	page	/univrm/	docs/univrm/index.md		
+/univrm/blendshape/blendshape_setup/	page	/univrm/blendshape/blendshape_setup/	docs/univrm/blendshape/blendshape_setup.md		
+/univrm/blendshape/check_blendshape_normal/	page	/univrm/blendshape/check_blendshape_normal/	docs/univrm/blendshape/check_blendshape_normal.md		
+/univrm/blendshape/univrm_bake_blendshape/	page	/univrm/blendshape/univrm_bake_blendshape/	docs/univrm/blendshape/univrm_bake_blendshape.md		
+/univrm/blendshape/univrm_blendshape/	page	/univrm/blendshape/univrm_blendshape/	docs/univrm/blendshape/univrm_blendshape.md		
+/univrm/components/univrm_blendshape/	redirect	/univrm/blendshape/univrm_blendshape/			alias of docs/univrm/blendshape/univrm_blendshape.md（旧サイトでは 404）
+/univrm/components/univrm_firstperson/	redirect	/univrm/firstperson/univrm_firstperson/			alias of docs/univrm/firstperson/univrm_firstperson.md（旧サイトでは 404）
+/univrm/components/univrm_lookat/	redirect	/univrm/lookat/univrm_lookat/			alias of docs/univrm/lookat/univrm_lookat.md（旧サイトでは 404）
+/univrm/components/univrm_meta/	redirect	/univrm/meta/univrm_meta/			alias of docs/univrm/meta/univrm_meta.md（旧サイトでは 404）
+/univrm/components/univrm_secondary/	redirect	/univrm/springbone/univrm_secondary/			alias of docs/univrm/springbone/univrm_secondary.md（旧サイトでは 404）
+/univrm/error/	page	/univrm/error/	docs/univrm/error/index.md		
+/univrm/error/0_100_1_multiple_scripted_importers/	page	/univrm/error/0_100_1_multiple_scripted_importers/	docs/univrm/error/0_100_1_multiple_scripted_importers.md		
+/univrm/error/0_115_0_BlendshapeCollapse/	page	/univrm/error/0_115_0_BlendshapeCollapse/	docs/univrm/error/0_115_0_BlendshapeCollapse.md		
+/univrm/error/0_123_0_CapsuleCollider/	page	/univrm/error/0_123_0_CapsuleCollider/	docs/univrm/error/0_123_0_CapsuleCollider.md		
+/univrm/error/0_123_0_NullMaterial/	page	/univrm/error/0_123_0_NullMaterial/	docs/univrm/error/0_123_0_NullMaterial.md		
+/univrm/error/0_124_0_NoBoneWeight/	page	/univrm/error/0_124_0_NoBoneWeight/	docs/univrm/error/0_124_0_NoBoneWeight.md		
+/univrm/error/0_124_1_AvatarBuilderDupBone/	page	/univrm/error/0_124_1_AvatarBuilderDupBone/	docs/univrm/error/0_124_1_AvatarBuilderDupBone.md		
+/univrm/error/0_124_1_NullReferenceExceptionMeshAttachInfo/	page	/univrm/error/0_124_1_NullReferenceExceptionMeshAttachInfo/	docs/univrm/error/0_124_1_NullReferenceExceptionMeshAttachInfo.md		
+/univrm/error/0_124_2_could_not_include/	page	/univrm/error/0_124_2_could_not_include/	docs/univrm/error/0_124_2_could_not_include.md		
+/univrm/error/cs1061/	page	/univrm/error/cs1061/	docs/univrm/error/cs1061.md		
+/univrm/error/report_error/	page	/univrm/error/report_error/	docs/univrm/error/report_error.md		
+/univrm/error/skinnedmeshrenderer_rootbone/	page	/univrm/error/skinnedmeshrenderer_rootbone/	docs/univrm/error/skinnedmeshrenderer_rootbone.md		
+/univrm/error/spring_bake/	page	/univrm/error/spring_bake/	docs/univrm/error/spring_bake.md		
+/univrm/export/univrm_export/	page	/univrm/export/univrm_export/	docs/univrm/export/univrm_export.md		
+/univrm/export/vrm_size/	page	/univrm/export/vrm_size/	docs/univrm/export/vrm_size.md		
+/univrm/firstperson/univrm_firstperson/	page	/univrm/firstperson/univrm_firstperson/	docs/univrm/firstperson/univrm_firstperson.md		
+/univrm/humanoid/base_model/	page	/univrm/humanoid/base_model/	docs/univrm/humanoid/base_model.md		
+/univrm/humanoid/humanoid/	redirect	/univrm/humanoid/humanoid_overview/			alias of docs/univrm/humanoid/humanoid_overview.md（旧サイトでは 404）
+/univrm/humanoid/humanoid_overview/	page	/univrm/humanoid/humanoid_overview/	docs/univrm/humanoid/humanoid_overview.md		
+/univrm/humanoid/meshutility_humanoid/	page	/univrm/humanoid/meshutility_humanoid/	docs/univrm/humanoid/meshutility_humanoid.md		
+/univrm/import/prefab_importer_behaviour/	page	/univrm/import/prefab_importer_behaviour/	docs/univrm/import/prefab_importer_behaviour.md		
+/univrm/import/univrm_import/	page	/univrm/import/univrm_import/	docs/univrm/import/univrm_import.md		
+/univrm/install/	page	/univrm/install/	docs/univrm/install/index.mdx	インストール	
+/univrm/install/unity_version/	page	/univrm/install/unity_version/	docs/univrm/install/unity_version.md		
+/univrm/install/univrm_install/	page	/univrm/install/univrm_install/	docs/univrm/install/univrm_install.md		
+/univrm/install/univrm_install_samples/	page	/univrm/install/univrm_install_samples/	docs/univrm/install/univrm_install_samples.md	サンプルのインストール	
+/univrm/install/univrm_uninstall/	page	/univrm/install/univrm_uninstall/	docs/univrm/install/univrm_uninstall.md		
+/univrm/install/univrm_version/	page	/univrm/install/univrm_version/	docs/univrm/install/univrm_version.md	バージョンの確認	
+/univrm/lookat/lookat_blendshape/	page	/univrm/lookat/lookat_blendshape/	docs/univrm/lookat/lookat_blendshape.md		
+/univrm/lookat/lookat_bone/	page	/univrm/lookat/lookat_bone/	docs/univrm/lookat/lookat_bone.md		
+/univrm/lookat/lookat_uv/	page	/univrm/lookat/lookat_uv/	docs/univrm/lookat/lookat_uv.md		
+/univrm/lookat/univrm_lookat/	page	/univrm/lookat/univrm_lookat/	docs/univrm/lookat/univrm_lookat.md		
+/univrm/meta/univrm_meta/	page	/univrm/meta/univrm_meta/	docs/univrm/meta/univrm_meta.md		
+/univrm/programming/	page	/univrm/programming/	docs/univrm/programming/index.md	プログラミング	
+/univrm/settings/blendshape_setup/	redirect	/univrm/blendshape/blendshape_setup/			alias of docs/univrm/blendshape/blendshape_setup.md（旧サイトでは 404）
+/univrm/settings/lookat_settings/	redirect	/univrm/lookat/lookat_blendshape/			alias of docs/univrm/lookat/lookat_blendshape.md（旧サイトでは 404）
+/univrm/settings/prefab_importer_behaviour/	redirect	/univrm/import/prefab_importer_behaviour/			alias of docs/univrm/import/prefab_importer_behaviour.md（旧サイトでは 404）
+/univrm/settings/t_pose/	redirect	/univrm/humanoid/humanoid_overview/			alias of docs/univrm/humanoid/humanoid_overview.md（旧サイトでは 404）
+/univrm/shaders/	page	/univrm/shaders/	docs/univrm/shaders/index.md		
+/univrm/shaders/mtoon/	redirect	/univrm/shaders/shader_mtoon/			alias of docs/univrm/shaders/shader_mtoon.md（旧サイトでは 404）
+/univrm/shaders/shader_mtoon/	page	/univrm/shaders/shader_mtoon/	docs/univrm/shaders/shader_mtoon.md		
+/univrm/shaders/standard/	redirect	/univrm/shaders/univrm_standard/			alias of docs/univrm/shaders/univrm_standard.md（旧サイトでは 404）
+/univrm/shaders/univrm_shaders/	redirect	/univrm/shaders/			alias of docs/univrm/shaders/index.md（旧サイトでは 404）
+/univrm/shaders/univrm_standard/	page	/univrm/shaders/univrm_standard/	docs/univrm/shaders/univrm_standard.md		
+/univrm/shaders/univrm_unlit/	page	/univrm/shaders/univrm_unlit/	docs/univrm/shaders/univrm_unlit.md		
+/univrm/springbone/univrm_secondary/	page	/univrm/springbone/univrm_secondary/	docs/univrm/springbone/univrm_secondary.md		
+/univrm/univrm_bake_blendshape/	redirect	/univrm/blendshape/univrm_bake_blendshape/			alias of docs/univrm/blendshape/univrm_bake_blendshape.md（旧サイトでは 404）
+/univrm/univrm_export/	redirect	/univrm/export/univrm_export/			alias of docs/univrm/export/univrm_export.md（旧サイトでは 404）
+/univrm/univrm_install/	redirect	/univrm/install/univrm_install/			alias of docs/univrm/install/univrm_install.md（旧サイトでは 404）
+/univrm1/	page	/univrm1/	docs/univrm1/index.md		
+/univrm1/install/	page	/univrm1/install/	docs/univrm1/install.md		
+/univrm1/material/	page	/univrm1/material/	docs/univrm1/material/index.md		
+/univrm1/migrate_vrm0/	page	/univrm1/migrate_vrm0/	docs/univrm1/migrate_vrm0/index.md		
+/univrm1/migrate_vrm0/feature/	page	/univrm1/migrate_vrm0/feature/	docs/univrm1/migrate_vrm0/feature.md		
+/univrm1/migrate_vrm0/migrate_editor/	page	/univrm1/migrate_vrm0/migrate_editor/	docs/univrm1/migrate_vrm0/migrate_editor.md		
+/univrm1/prefab/	page	/univrm1/prefab/	docs/univrm1/prefab.md	Prefab の構成	
+/univrm1/vrm1_tutorial/	page	/univrm1/vrm1_tutorial/	docs/univrm1/vrm1_tutorial/index.md		
+/univrm1/vrm1_tutorial/constraint/	page	/univrm1/vrm1_tutorial/constraint/	docs/univrm1/vrm1_tutorial/constraint.md		
+/univrm1/vrm1_tutorial/expression/	page	/univrm1/vrm1_tutorial/expression/	docs/univrm1/vrm1_tutorial/expression.md		
+/univrm1/vrm1_tutorial/first_export_from_fbx/	page	/univrm1/vrm1_tutorial/first_export_from_fbx/	docs/univrm1/vrm1_tutorial/first_export_from_fbx.md		
+/univrm1/vrm1_tutorial/firstperson/	page	/univrm1/vrm1_tutorial/firstperson/	docs/univrm1/vrm1_tutorial/firstperson.md		
+/univrm1/vrm1_tutorial/lookat/	page	/univrm1/vrm1_tutorial/lookat/	docs/univrm1/vrm1_tutorial/lookat.md		
+/univrm1/vrm1_tutorial/material/	page	/univrm1/vrm1_tutorial/material/	docs/univrm1/vrm1_tutorial/material.md		
+/univrm1/vrm1_tutorial/meta/	page	/univrm1/vrm1_tutorial/meta/	docs/univrm1/vrm1_tutorial/meta.md		
+/univrm1/vrm1_tutorial/springbone/	page	/univrm1/vrm1_tutorial/springbone/	docs/univrm1/vrm1_tutorial/springbone/index.md		
+/univrm1/vrm1_tutorial/springbone/center/	page	/univrm1/vrm1_tutorial/springbone/center/	docs/univrm1/vrm1_tutorial/springbone/center.md		
+/univrm1/vrm1_tutorial/vrm_object/	page	/univrm1/vrm1_tutorial/vrm_object/	docs/univrm1/vrm1_tutorial/vrm_object.md		
+/vrm/	gone				旧サイトでも 404（link: /en/vrm/）
+/vrm/gltf/format/	page	/vrm/gltf/format/	docs/vrm/gltf/format.md		
+/vrm/gltf/vrm10_details/	page	/vrm/gltf/vrm10_details/	docs/vrm/gltf/vrm10_details.md		
+/vrm/how_to_make_vrm/	page	/vrm/how_to_make_vrm/	docs/vrm/how_to_make_vrm/index.md		
+/vrm/how_to_make_vrm/convert_from_humanoid_model/	page	/vrm/how_to_make_vrm/convert_from_humanoid_model/	docs/vrm/how_to_make_vrm/convert_from_humanoid_model.md		
+/vrm/how_to_make_vrm/setup_unity/	page	/vrm/how_to_make_vrm/setup_unity/	docs/vrm/how_to_make_vrm/setup_unity.md		
+/vrm/how_to_make_vrm/setup_vrm/	page	/vrm/how_to_make_vrm/setup_vrm/	docs/vrm/how_to_make_vrm/setup_vrm.md		
+/vrm/how_to_make_vrm/vrm_behavior_confirmation/	page	/vrm/how_to_make_vrm/vrm_behavior_confirmation/	docs/vrm/how_to_make_vrm/vrm_behavior_confirmation.md		
+/vrm/how_to_view_vrm/	page	/vrm/how_to_view_vrm/	docs/vrm/how_to_view_vrm.md		
+/vrm/material/	page	/vrm/material/	docs/vrm/material/index.md		
+/vrm/meta/	page	/vrm/meta/	docs/vrm/meta/index.md		
+/vrm/meta/license/	page	/vrm/meta/license/	docs/vrm/meta/license.md		
+/vrm/showcase/	page	/vrm/showcase/	docs/vrm/showcase.md		
+/vrm/vrm_about/	page	/vrm/vrm_about/	docs/vrm/vrm_about.md		
+/vrm/vrm_applications/	redirect	/showcase/			docusaurus.config.ts のリダイレクト
+/vrm/vrm_development/	page	/vrm/vrm_development/	docs/vrm/vrm_development.md		
+/vrm/vrm_features/	page	/vrm/vrm_features/	docs/vrm/vrm_features.md		
+/vrm1/	page	/vrm1/	docs/vrm1/index.md		
+/vrm1/changed/	page	/vrm1/changed/	docs/vrm1/changed.md		
+/vrm1/constraint/	page	/vrm1/constraint/	docs/vrm1/constraint.md		
+/vrm1/emission/	page	/vrm1/emission/	docs/vrm1/emission.md		
+/vrm1/expression/	page	/vrm1/expression/	docs/vrm1/expression.md		
+/vrm1/humanoid/	page	/vrm1/humanoid/	docs/vrm1/humanoid.md		
+/vrm1/lookat_firstperson/	page	/vrm1/lookat_firstperson/	docs/vrm1/lookat_firstperson.md		
+/vrm1/meta/	page	/vrm1/meta/	docs/vrm1/meta.md		
+/vrm1/mtoon/	page	/vrm1/mtoon/	docs/vrm1/mtoon.md		
+/vrm1/springbone/	page	/vrm1/springbone/	docs/vrm1/springbone/index.md		
+/vrm1/springbone/extended_collider/	page	/vrm1/springbone/extended_collider/	docs/vrm1/springbone/extended_collider.md		
+/vrma/	page	/vrma/	docs/vrma/index.md		
+/vrma/openxr/	page	/vrma/openxr/	docs/vrma/openxr.md		
+/vrma/univrm-vrma/vrma-export/	page	/vrma/univrm-vrma/vrma-export/	docs/vrma/univrm-vrma/vrma-export.md		
+/vrma/univrm-vrma/vrma-import/	page	/vrma/univrm-vrma/vrma-import/	docs/vrma/univrm-vrma/vrma-import.md		
+/vrma/vrma-application/	page	/vrma/vrma-application/	docs/vrma/vrma-application.md		

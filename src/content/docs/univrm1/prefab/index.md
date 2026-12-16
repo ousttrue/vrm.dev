@@ -1,5 +1,5 @@
 ---
-title: "prefab"
+title: "Prefab の構成"
 sourcePath: "docs/univrm1/prefab.md"
 ---
 vrm-1.0 ファイルを Editor インポートした場合

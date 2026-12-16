@@ -35,6 +35,6 @@ const { Content, headings } = await render(entry);
 // 旧サイトの MDXComponents.js と同じく、.mdx 内では import 無しで独自部品を使えるようにする
 const components = { GitHubIssue, GitHubRelease, GitHubMilestone, UniVRMSource };
 ---
-<DocLayout title={entry.data.title} baseId={baseId} locale={locale} headings={headings} untranslated={untranslated}>
+<DocLayout title={entry.data.title} baseId={baseId} locale={locale} headings={headings} untranslated={untranslated} empty={!entry.body?.trim()}>
   <Content components={components} />
 </DocLayout>

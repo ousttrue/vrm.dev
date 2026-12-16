@@ -88,6 +88,8 @@ main h1 { margin-top: 0.5rem; line-height: 1.3; }
 .content table { border-collapse: collapse; display: block; overflow-x: auto; }
 .content th, .content td { border: 1px solid var(--border); padding: 0.3rem 0.6rem; }
 .content pre { padding: 0.8rem 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.88rem; line-height: 1.5; }
+.content .code-title { margin: 1rem 0 0; padding: 0.3rem 1rem; border-radius: 6px 6px 0 0; background: var(--bg-soft); border-bottom: 1px solid var(--border); font-size: 0.85rem; font-family: ui-monospace, Consolas, monospace; }
+.content .code-title + pre { margin-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
 .content :not(pre) > code { background: var(--bg-soft); padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.9em; }
 
 .pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1rem; }
@@ -138,3 +140,7 @@ main h1 { margin-top: 0.5rem; line-height: 1.3; }
 .lang { display: flex; gap: 0.5rem; font-size: 0.9rem; }
 .lang a { color: var(--fg-muted); text-decoration: none; }
 .lang a[aria-current] { color: var(--fg); font-weight: 700; }
+
+/* 本文の無い目次ページに出す、配下のページの一覧 */
+.child-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.6rem; list-style: none; padding: 0; }
+.child-list li { border: 1px solid var(--border); border-left: 4px solid var(--key); border-radius: 6px; padding: 0.6rem 0.8rem; }

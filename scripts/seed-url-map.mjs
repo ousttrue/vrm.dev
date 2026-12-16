@@ -15,6 +15,7 @@
 //           undecided … まだ決めていない（note に論点）
 //   new     新 URL（サイト内は / 始まり、末尾 /）
 //   source  変換元（旧リポジトリからの相対パス）。action が page のときだけ
+//   title   ページのタイトルを手で決めるとき（空なら本文の見出しから作る）。action が page のときだけ
 //   note    補足
 //
 // 初版の方針（CLAUDE.md の決定事項に従う）:
@@ -58,7 +59,7 @@ const rows = fs.readFileSync('urls/old-urls.tsv', 'utf8').trim().split('\n').sli
   .map((l) => { const [url, status, kind, from] = l.split('\t'); return { url, status, kind, from }; });
 
 const out = [];
-const emit = (old, action, nw = '', source = '', note = '') => out.push({ old, action, new: nw, source, note });
+const emit = (old, action, nw = '', source = '', note = '') => out.push({ old, action, new: nw, source, title: '', note });
 
 // 英語版にしか無いページ（旧 vrm.dev.en にだけあるもの）の転送先
 const EN_ONLY = {
@@ -129,7 +130,7 @@ for (const [u, src] of docUrlToSource) {
 }
 
 out.sort((a, b) => (a.old < b.old ? -1 : 1));
-const header = ['old', 'action', 'new', 'source', 'note'];
+const header = ['old', 'action', 'new', 'source', 'title', 'note'];
 fs.writeFileSync(OUT, [header.join('\t'), ...out.map((r) => header.map((k) => r[k]).join('\t'))].join('\n') + '\n');
 
 const count = {};

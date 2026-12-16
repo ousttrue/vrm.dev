@@ -1,0 +1,44 @@
+---
+title: "VRMをインポートする"
+sourcePath: "docs/univrm/import/univrm_import.md"
+---
+## エディタモードでVRMファイルをインポートする
+
+### 1.Unityで空のプロジェクトを作る
+
+![figure](/images/vrm/unity_new_project.png)
+
+もしくは
+
+![figure](/images/vrm/new_project.jpg)
+
+Unityを起動し、プロジェクトを新規作成します。
+
+### 2.UnityにUniVRMをインストール
+
+[UniVRM/releases](https://github.com/vrm-c/UniVRM/releases)から最新のunitypackageをダウンロードし、`Assets/VRM`、`Assets/UniGLTF`及び`Assets/VRMShaders`にインストールします。
+**既存のUniVRMが存在している場合、あらかじめVRM、UniGLTF、VRMShaders、そしてMeshUtilityフォルダを削除することを推奨**しています。
+UniVRM-XXX.unitypackageファイルをUnityにインポートしてください。
+
+![package_import](/images/vrm/package_import.jpg)
+
+### 3.VRMファイルをUnity上に読み込む
+
+**VRMファイルを、UnityのAssetsにドラッグ＆ドロップする**だけで、VRMファイルがインポートされ**モデルデータのPrefabが生成されます**。
+
+![figure](/images/vrm/vrm_prefab.png)
+```
+
+**VRMから生成されたPrefabをシーンに配置します**。すると、モデルデータが表示されます。
+
+![figure](/images/vrm/alicia_scene2.png)
+```
+
+読み込まれたモデルデータをHierarchyで選択すると、インスペクタに各種情報が表示されます。
+
+![figure](/images/vrm/vrm_settings.png)
+
+## 関連セクション
+
+- [vrm独自の設定を行う](/vrm/how_to_make_vrm/setup_vrm/)
+- [VRMをエクスポートする](/univrm/export/univrm_export/)
