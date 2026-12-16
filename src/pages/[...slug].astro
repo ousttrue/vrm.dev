@@ -1,0 +1,40 @@
+---
+// src/content/docs の全ページを出力する。
+import { getCollection, render } from 'astro:content';
+import DocLayout from '../layouts/DocLayout.astro';
+import GitHubIssue from '../components/GitHubIssue.vue';
+import GitHubRelease from '../components/GitHubRelease.vue';
+import GitHubMilestone from '../components/GitHubMilestone.vue';
+import UniVRMSource from '../components/UniVRMSource.astro';
+import { slugOf, splitLocale } from '../lib/docs';
+import { defaultLocale, enabledLocales } from '../i18n/ui';
+
+export async function getStaticPaths() {
+  // トップページは src/pages/index.astro が担当する
+  const docs = (await getCollection('docs')).filter((e) => splitLocale(e.id).baseId !== 'index');
+  const paths = docs
+    .filter((entry) => enabledLocales.includes(splitLocale(entry.id).locale))
+    .map((entry) => {
+      const { locale, baseId } = splitLocale(entry.id);
+      return { params: { slug: slugOf(baseId, locale) }, props: { entry, locale, baseId, untranslated: false } };
+    });
+  // 訳の無いページは、日本語ページを「未翻訳」のお知らせ付きで各言語の URL に出す
+  for (const locale of enabledLocales.filter((l) => l !== defaultLocale)) {
+    const translated = new Set(docs.map((e) => splitLocale(e.id)).filter((x) => x.locale === locale).map((x) => x.baseId));
+    for (const entry of docs.filter((e) => splitLocale(e.id).locale === defaultLocale)) {
+      const { baseId } = splitLocale(entry.id);
+      if (translated.has(baseId)) continue;
+      paths.push({ params: { slug: slugOf(baseId, locale) }, props: { entry, locale, baseId, untranslated: true } });
+    }
+  }
+  return paths;
+}
+
+const { entry, locale, baseId, untranslated } = Astro.props;
+const { Content, headings } = await render(entry);
+// 旧サイトの MDXComponents.js と同じく、.mdx 内では import 無しで独自部品を使えるようにする
+const components = { GitHubIssue, GitHubRelease, GitHubMilestone, UniVRMSource };
+---
+<DocLayout title={entry.data.title} baseId={baseId} locale={locale} headings={headings} untranslated={untranslated}>
+  <Content components={components} />
+</DocLayout>

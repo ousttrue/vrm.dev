@@ -1,0 +1,58 @@
+---
+title: "VrmObject と Extract"
+sourcePath: "docs/univrm1/vrm1_tutorial/vrm_object.md"
+---
+## vrm-1.0 の subasset を extract する
+
+vrm-1.0 を import した状態では、付属するアセット(texture, material, meshなど)は fbx と同様に subasset になります。
+
+![img](/images/vrm10/tutorial/vrm1_subasset.jpg)
+
+この状態では、subasset の中身を変更することができません。
+extract により subasset を個別の Asset に展開します。
+
+### Texture/Material の Extract
+
+![img](/images/vrm10/tutorial/vrm_extract_material_before.jpg)
+
+vrm の subasset の texture と material を外部アセットに展開します。
+
+![img](/images/vrm10/tutorial/vrm_extract_material.jpg)
+![img](/images/vrm10/tutorial/vrm_extract_material_assets.jpg)
+
+### VRM 関連の Extract
+
+![img](/images/vrm10/tutorial/vrm_extract_vrm_before.jpg)
+
+vrm の subasset の vrmobject と expression を外部アセットに展開します。
+
+![img](/images/vrm10/tutorial/vrm_extract_vrm.jpg)
+
+## VrmObject
+
+VRM モデルには `VrmController` コンポーネントがアタッチされており、
+`VrmController` は `VrmObject` を参照します。
+
+![img](/images/vrm10/tutorial/vrm_controller.jpg)
+
+
+VrmObject は以下の４つの設定を持っています。
+これらの変更は、シーンではなくアセットに対する変更になります。
+
+![img](/images/vrm10/tutorial/vrm_object.jpg)
+
+## [Meta 画面](/univrm1/vrm1_tutorial/meta/)
+
+![img](/images/vrm10/tutorial/vrm_meta_settings.jpg)
+
+## [Expression 画面](/univrm1/vrm1_tutorial/expression/)
+
+![img](/images/vrm10/tutorial/vrm_expression_settings.jpg)
+
+## [LookAt 画面](/univrm1/vrm1_tutorial/lookat/)
+
+![img](/images/vrm10/tutorial/vrm_lookat_settings.jpg)
+
+## [FirstPerson 画面](/univrm1/vrm1_tutorial/firstperson/)
+
+![img](/images/vrm10/tutorial/vrm_firstperson_settings.jpg)

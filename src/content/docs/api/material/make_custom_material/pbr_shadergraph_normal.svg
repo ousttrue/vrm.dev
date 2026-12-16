@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   version="1.1"
+   id="svg1"
+   width="786.40338"
+   height="385.63635"
+   viewBox="0 0 786.40335 385.63635"
+   sodipodi:docname="pbr_shadergraph_normal.svg"
+   inkscape:version="1.4 (86a8ad7, 2024-10-11)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="0.99834983"
+     inkscape:cx="597.98678"
+     inkscape:cy="-20.533884"
+     inkscape:window-width="3840"
+     inkscape:window-height="2054"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g1" />
+  <g
+     inkscape:groupmode="layer"
+     inkscape:label="Image"
+     id="g1"
+     transform="translate(-1.0016529,-1146.8926)">
+    <image
+       width="1148"
+       height="1818"
+       preserveAspectRatio="none"
+       xlink:href="pbr_shadergraph.jpg"
+       id="image1" />
+    <rect
+       style="fill:#202020;fill-opacity:1;stroke:none;stroke-width:1.81929"
+       id="rect1"
+       width="202.33389"
+       height="262.43304"
+       x="543.89752"
+       y="1013.6728" />
+  </g>
+</svg>

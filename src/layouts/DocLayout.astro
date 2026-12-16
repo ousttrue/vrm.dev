@@ -1,0 +1,69 @@
+---
+// ドキュメントページの共通レイアウト：上部の帯、左のサイドバー、本文、右の目次。
+// キーカラーは <body data-key-color> で切り替える（src/styles/global.css）。
+import type { MarkdownHeading } from 'astro';
+import { getCollection } from 'astro:content';
+import Header from '../components/Header.astro';
+import SidebarItems from '../components/SidebarItems.astro';
+import Toc from '../components/Toc.astro';
+import { sectionOf, flatten } from '../sidebar';
+import { t, type Locale } from '../i18n/ui';
+import { keyColorOf, splitLocale, urlOf } from '../lib/docs';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  baseId: string;
+  locale: Locale;
+  headings: MarkdownHeading[];
+  /** 英訳が無く、日本語ページを代わりに表示しているとき true。 */
+  untranslated?: boolean;
+}
+const { title, baseId, locale, headings, untranslated } = Astro.props;
+
+const titles = new Map<string, string>();
+for (const e of await getCollection('docs')) {
+  const { locale: l, baseId: b } = splitLocale(e.id);
+  if (l === locale || !titles.has(b)) titles.set(b, e.data.title);
+}
+const section = sectionOf(baseId);
+const order = section ? flatten(section.items) : [];
+const i = order.indexOf(baseId);
+const prev = i > 0 ? order[i - 1] : undefined;
+const next = i >= 0 && i < order.length - 1 ? order[i + 1] : undefined;
+---
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | {t(locale, 'site.title')}</title>
+    <link rel="icon" href="/favicon.ico" />
+  </head>
+  <body data-key-color={keyColorOf(baseId)}>
+    <Header locale={locale} current={section} baseId={baseId} />
+    <div class="doc-grid">
+      <nav class="sidebar" aria-label={t(locale, 'sidebar.label')}>
+        {section && (
+          <>
+            <p class="sidebar-section">{section.label[locale]}</p>
+            <SidebarItems items={section.items} titles={titles} current={baseId} locale={locale} />
+          </>
+        )}
+      </nav>
+      {/* 未翻訳で日本語を代わりに出しているページは、その言語の検索索引に入れない */}
+      <main data-pagefind-body={untranslated ? undefined : true}>
+        <div class="key-band" aria-hidden="true"></div>
+        {untranslated && <p class="untranslated" data-pagefind-ignore>{t(locale, 'untranslated')}</p>}
+        <h1>{title}</h1>
+        <div class="content"><slot /></div>
+        <nav class="pager" data-pagefind-ignore>
+          {prev ? <a class="prev" href={urlOf(prev, locale)}>← {titles.get(prev) ?? prev}</a> : <span />}
+          {next ? <a class="next" href={urlOf(next, locale)}>{titles.get(next) ?? next} →</a> : <span />}
+        </nav>
+      </main>
+      <aside class="toc-column">
+        <Toc headings={headings} locale={locale} />
+      </aside>
+    </div>
+  </body>
+</html>

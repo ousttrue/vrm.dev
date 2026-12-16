@@ -12,7 +12,7 @@ VRM の公式ドキュメントサイト vrm.dev を、Docusaurus から Astro �
 
 - ジェネレーターは Astro 単体（Astro は内部で Vite を使う）。Starlight は使わない。必須の依存である i18next の README に AI アシスタント宛ての宣伝文があり、組織ルールで不採用になったため（`audit/2026-12-16-astro-starlight.md`）。VitePress はリリースが滞っているため見送った。
 - Starlight が持っていたドキュメント向けの部分（サイドバー、言語の切り替え、注記、検索 UI、目次）は自前で作る。
-- 直接の依存は astro、@astrojs/vue、@astrojs/mdx、vue、pagefind。版は `package.json` で完全固定（`^` を付けない）する。更新はまとめて行い、変更履歴を確認し、追加・更新した依存を監査してから上げる。
+- 直接の依存は astro、@astrojs/vue、@astrojs/mdx、@astrojs/markdown-satteri、vue、pagefind。版は `package.json` で完全固定（`^` を付けない）する。更新はまとめて行い、変更履歴を確認し、追加・更新した依存を監査してから上げる。
 - Node は 22.23.4 以上（astro 7.4 の要求）。
 - Astro のテレメトリーは止める。ローカルと CI の両方で `ASTRO_TELEMETRY_DISABLED=1` を設定する。開発用ツールバーも外部と通信するので、`devToolbar: { enabled: false }` にする。
 - 構成と URL は全面的に変えてよい。旧 URL は「移動先へ飛ばすだけの HTML」を別フォルダに生成して救う。
@@ -46,13 +46,14 @@ VRM の公式ドキュメントサイト vrm.dev を、Docusaurus から Astro �
 ## 旧サイトからの変換ルール
 
 - ページタイトル：コンテンツコレクションのスキーマで frontmatter の `title` を必須にする。旧ページにはほぼ無いので、本文の最初の見出しから生成し、その見出しは本文から外す。
-- 注記ボックス：Docusaurus の `:::info` `:::note` `:::tip` `:::warning` `:::danger` を、note / tip / caution / danger の 4 種の注記に変換する。info → note、warning → caution。書き方（remark-directive を監査して使う、自前の remark プラグイン、変換時に部品へ置き換える、のどれにするか）は試作で決める。
-- 独自 MDX 部品（GitHubIssue、GitHubRelease、GitHubMilestone、UniVRMSource）は Vue コンポーネント（Astro の Vue 連携）にする。部品を使うページは `.mdx` にし、それ以外は `.md` のままにする。
-- 画像キャプション（旧 `remark_plugin.ts`）は remark プラグインなので、Astro の Markdown 設定にそのまま流用することを先に試す。
+- 注記ボックス：Docusaurus の `:::info タイトル` などを、`:::note[タイトル]` 形式のコンテナ指令に変換する。種類は note / tip / caution / danger の 4 つで、info → note、warning → caution。
+- 独自 MDX 部品（GitHubIssue、GitHubRelease、GitHubMilestone）は Vue コンポーネントにする。UniVRMSource だけは、ビルド時に UniVRM のソースを取得して Astro の `<Code>` で表示するため、Astro コンポーネントにした（取得に失敗してもビルドは止めない）。部品は `src/pages/[...slug].astro` で `<Content components>` に渡すので、ページ側で import しない（旧サイトの MDXComponents.js と同じ）。部品を使うページは `.mdx` にし、それ以外は `.md` のままにする。
+- 画像キャプション（旧 `remark_plugin.ts`）：Astro 7 の標準の Markdown 処理は Sätteri で、remark プラグインは動かない（動かすには @astrojs/markdown-remark が要る）。そのため Sätteri の mdast プラグインとして書き直した（`src/markdown/figure.mjs`）。alt が `img` などの意味の無い文字列のときはキャプションを出さない。
 - サイドバー（旧 `sidebars.ts`）は、自前のサイドバー定義ファイルに 4 区分で書き直す。
 - 検索は Pagefind を使う。ビルド後に Pagefind で `dist/` の索引を作り、Pagefind 同梱の UI を使う。旧サイトの検索プラグイン（easyops-cn）は移さない。
 - 旧 frontmatter の `aliases`（旧 URL）は、リダイレクト HTML の生成元に使ってから削除する。
-- 変換は手作業でなくスクリプトで行い、スクリプトはリポジトリに残す。
+- 変換は手作業でなくスクリプトで行い、スクリプトはリポジトリに残す（`scripts/convert.mjs`）。
+- 試作の段階では、ページの URL は旧サイトと同じパス（例: `/vrm1/`、`/univrm1/install/`。末尾は `/`）にしている。サイト内の絶対リンクは、変換時に末尾を `/` にそろえる。
 - 旧サイトの全 URL 一覧（旧リポジトリの `scripts/dump_url.py` で作成）と新 URL の対応表を持ち、公開後に旧 URL を全件チェックする。
 
 ## 外部パッケージの扱い（組織ルール）
@@ -75,6 +76,17 @@ VRM の公式ドキュメントサイト vrm.dev を、Docusaurus から Astro �
 4. デザインの仕上げ：トップページ（目的別の入口）、キーカラー、ShowCase の外観。
 5. 英訳：新しい日本語版から訳し、`src/content/docs/en/` に置く。よく読まれるページから進める。
 
+## 構成
+
+- `src/content/docs/`：変換したページ。`src/content.config.ts` のスキーマで `title` を必須にしている。id はファイルのパス（拡張子なし、大文字小文字はそのまま）。
+- `src/pages/[...slug].astro`：全ページの出力。英語を有効にすると、訳の無いページは日本語ページを「未翻訳」のお知らせ付きで `/en/` 以下に出す（その言語の検索索引には入れない）。
+- `src/sidebar.ts`：上部メニューの 4 区分とサイドバーの定義。ページはタイトルを表示し、区分やグループのラベルは日英で持つ。
+- `src/lib/docs.ts`：id から URL・言語・キーカラーを決める。キーカラーはパスの先頭（`vrm1`・`vrma`・`univrm1` → オレンジ、`vrm`・`univrm` → 青、`gltf` → 緑）で決まる。
+- `src/i18n/ui.ts`：画面上の文言（日英）と、公開する言語（`enabledLocales`）。英語を公開するときは、ここと `astro.config.mjs` の `i18n.locales` の両方に `en` を足す。
+- `src/markdown/`：Sätteri の mdast プラグイン。`callout.mjs`（注記）と `figure.mjs`（キャプション）。Markdown の `directive` 機能を有効にすると、本文中の `12:30` の `:30` のような文字列までテキスト指令として解釈される。`callout.mjs` は、それを元の文字列に戻す処理も持っている。
+- `src/styles/global.css`：配色とレイアウト。キーカラーは `<body data-key-color>` で切り替える。
+- `public/`：旧 `static/` の images・licenses・favicons を変換スクリプトで複製したもの。
+
 ## コマンド
 
 ```sh
@@ -82,7 +94,10 @@ npm ci --ignore-scripts      # 依存のインストール（lockfile どおり�
 npm run dev                  # 開発サーバー
 npm run build                # dist/ へビルドし、続けて Pagefind で検索索引を作る
 npm run preview              # ビルド結果の確認（検索は build の後でしか動かない）
+node scripts/convert.mjs ../../vrm-c/vrm.dev [--static] vrm1 univrm1 ...   # 旧サイトから変換（対象は旧 docs/ からの相対パス）
 ```
+
+- 旧サイトのリポジトリは `C:/ghq/github.com/vrm-c/vrm.dev` に clone してある。
 
 - 実行前に環境変数 `ASTRO_TELEMETRY_DISABLED=1` を設定しておく（PowerShell なら `$env:ASTRO_TELEMETRY_DISABLED=1`）。
 

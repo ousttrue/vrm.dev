@@ -1,0 +1,29 @@
+---
+// トップページ（試作）。目的別の入口カードは手順 4「デザインの仕上げ」で作り込む。
+import Header from '../components/Header.astro';
+import { sections } from '../sidebar';
+import { t, defaultLocale } from '../i18n/ui';
+import { urlOf } from '../lib/docs';
+import '../styles/global.css';
+
+const locale = defaultLocale;
+---
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t(locale, 'site.title')}</title>
+    <link rel="icon" href="/favicon.ico" />
+  </head>
+  <body data-key-color="other">
+    <Header locale={locale} />
+    <div class="home">
+      <h1>VRM</h1>
+      <ul class="cards">
+        {sections.filter((s) => s.link).map((s) => (
+          <li><a class={`card-${s.id}`} href={urlOf(s.link, locale)}>{s.label[locale]}</a></li>
+        ))}
+      </ul>
+    </div>
+  </body>
+</html>

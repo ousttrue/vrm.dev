@@ -1,0 +1,43 @@
+---
+// サイドバーの項目を再帰的に描く。
+import type { SidebarItem } from '../sidebar';
+import type { Locale } from '../i18n/ui';
+import { urlOf } from '../lib/docs';
+
+interface Props {
+  items: SidebarItem[];
+  titles: Map<string, string>;
+  current: string;
+  locale: Locale;
+}
+const { items, titles, current, locale } = Astro.props;
+
+const contains = (it: SidebarItem): boolean =>
+  typeof it === 'string' ? it === current : 'items' in it ? it.link === current || it.items.some(contains) : false;
+---
+<ul>
+  {items.map((it) => {
+    if (typeof it === 'string') {
+      return (
+        <li>
+          <a href={urlOf(it, locale)} aria-current={it === current ? 'page' : undefined}>{titles.get(it) ?? it}</a>
+        </li>
+      );
+    }
+    if ('href' in it) {
+      return <li><a href={it.href} class="external">{it.label[locale]}</a></li>;
+    }
+    return (
+      <li>
+        <details open={contains(it) || undefined}>
+          <summary>
+            {it.link
+              ? <a href={urlOf(it.link, locale)} aria-current={it.link === current ? 'page' : undefined}>{it.label[locale]}</a>
+              : <span>{it.label[locale]}</span>}
+          </summary>
+          {it.items.length > 0 && <Astro.self items={it.items} titles={titles} current={current} locale={locale} />}
+        </details>
+      </li>
+    );
+  })}
+</ul>

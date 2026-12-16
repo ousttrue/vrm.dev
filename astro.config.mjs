@@ -1,0 +1,26 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import mdx from '@astrojs/mdx';
+import vue from '@astrojs/vue';
+import { satteri } from '@astrojs/markdown-satteri';
+import { calloutPlugin } from './src/markdown/callout.mjs';
+import { figurePlugin } from './src/markdown/figure.mjs';
+
+export default defineConfig({
+  site: 'https://vrm.dev',
+  trailingSlash: 'always',
+  integrations: [mdx(), vue()],
+  // 開発サーバーの起動中に astro.build と通信するため止める（audit/2026-12-16-astro.md）
+  devToolbar: { enabled: false },
+  markdown: {
+    processor: satteri({
+      features: { directive: true },
+      mdastPlugins: [calloutPlugin, figurePlugin],
+    }),
+  },
+  i18n: {
+    defaultLocale: 'ja',
+    locales: ['ja'], // 英訳を始めるときに 'en' を足す
+    routing: { prefixDefaultLocale: false },
+  },
+});

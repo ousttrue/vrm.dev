@@ -1,0 +1,20 @@
+---
+// ページ内の目次（h2・h3）。
+import type { MarkdownHeading } from 'astro';
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  headings: MarkdownHeading[];
+  locale: Locale;
+}
+const { headings, locale } = Astro.props;
+const items = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+{items.length > 0 && (
+  <nav class="toc" aria-labelledby="toc-title">
+    <p id="toc-title" class="toc-title">{t(locale, 'toc.title')}</p>
+    <ul>
+      {items.map((h) => <li class={`toc-d${h.depth}`}><a href={`#${h.slug}`}>{h.text}</a></li>)}
+    </ul>
+  </nav>
+)}

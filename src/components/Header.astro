@@ -1,0 +1,38 @@
+---
+// 上部の帯：サイト名、4 区分のメニュー、検索。
+import { sections, type Section } from '../sidebar';
+import { t, enabledLocales, localeNames, type Locale } from '../i18n/ui';
+import { urlOf } from '../lib/docs';
+
+interface Props {
+  locale: Locale;
+  current?: Section;
+  /** 表示中のページの id（言語の切り替え先を作るのに使う）。 */
+  baseId?: string;
+}
+const { locale, current, baseId = 'index' } = Astro.props;
+---
+<header class="site-header">
+  <a class="site-title" href={urlOf('index', locale)}>{t(locale, 'site.title')}</a>
+  <nav class="top-menu" aria-label={t(locale, 'sidebar.label')}>
+    <ul>
+      {sections.filter((s) => s.link).map((s) => (
+        <li><a href={urlOf(s.link, locale)} aria-current={s.id === current?.id ? 'true' : undefined}>{s.label[locale]}</a></li>
+      ))}
+    </ul>
+  </nav>
+  {enabledLocales.length > 1 && (
+    <nav class="lang" aria-label={t(locale, 'lang.label')}>
+      {enabledLocales.map((l) => (
+        <a href={urlOf(baseId, l)} hreflang={l} lang={l} aria-current={l === locale ? 'true' : undefined}>{localeNames[l]}</a>
+      ))}
+    </nav>
+  )}
+  <div class="search">
+    <!-- Pagefind 同梱の検索 UI。npm run build の後でしか動かない（dev では索引が無い）。 -->
+    <link href="/pagefind/pagefind-component-ui.css" rel="stylesheet" />
+    <script is:inline type="module" src="/pagefind/pagefind-component-ui.js"></script>
+    <pagefind-modal-trigger></pagefind-modal-trigger>
+    <pagefind-modal></pagefind-modal>
+  </div>
+</header>

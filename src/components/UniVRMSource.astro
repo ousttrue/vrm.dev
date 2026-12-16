@@ -1,0 +1,45 @@
+---
+// UniVRM のソースファイルを取ってきて、コードとして表示する。
+// 旧サイトは閲覧時にブラウザから取得していたが、ここではビルド時に取得して HTML に埋め込む
+// （JavaScript 不要、検索の対象にもなる）。シンタックスハイライトに Astro の <Code> を使うため、
+// この部品だけは Vue ではなく Astro コンポーネントにしている。
+import { Code } from 'astro:components';
+import { icons } from './icons';
+
+interface Props {
+  path: string;
+  hash?: string;
+}
+const { path, hash = 'master' } = Astro.props;
+const raw = `https://raw.githubusercontent.com/vrm-c/UniVRM/${hash}/Assets/${path}`;
+const blob = `https://github.com/vrm-c/UniVRM/blob/${hash}/Assets/${path}`;
+
+// 同じファイルを何度も取りに行かないよう、ビルド中はキャッシュする。
+// 取得に失敗してもビルドは止めず、警告を出してページにその旨を表示する
+// （上流でファイルが移動・削除されると 404 になる）。
+const cache = ((globalThis as any).__univrmSourceCache ??= new Map<string, Promise<string | null>>());
+if (!cache.has(raw)) {
+  cache.set(
+    raw,
+    fetch(raw).then(async (res) => {
+      if (res.ok) return res.text();
+      console.warn(`[UniVRMSource] ${res.status} ${raw}`);
+      return null;
+    }),
+  );
+}
+const code = await cache.get(raw);
+const lang = path.endsWith('.cs') ? 'csharp' : 'plaintext';
+---
+<figure class="univrm-source">
+  <figcaption>
+    <a href={blob}>
+      <svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={icons.code} /></svg>
+      {path}
+    </a>
+    <span class="univrm-source-hash">{hash}</span>
+  </figcaption>
+  {code !== null
+    ? <Code code={code} lang={lang} />
+    : <p class="univrm-source-missing">このファイルは取得できませんでした（上流で移動または削除された可能性があります）。</p>}
+</figure>
