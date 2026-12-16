@@ -1,0 +1,20 @@
+{
+  "name": "vrm-dev",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && pagefind --site dist",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "8.0.3",
+    "@astrojs/vue": "7.1.6",
+    "astro": "7.4.14",
+    "pagefind": "1.6.0",
+    "vue": "3.5.46"
+  }
+}
