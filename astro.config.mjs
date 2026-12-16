@@ -6,11 +6,13 @@ import { satteri } from '@astrojs/markdown-satteri';
 import { calloutPlugin } from './src/markdown/callout.mjs';
 import { figurePlugin } from './src/markdown/figure.mjs';
 import { codeTitlePlugin } from './src/markdown/code-title.mjs';
+import redirects from './src/integrations/redirects.mjs';
 
 export default defineConfig({
   site: 'https://vrm.dev',
   trailingSlash: 'always',
-  integrations: [mdx(), vue()],
+  // redirects は urls/url-map.tsv から旧 URL のリダイレクト HTML を作る（ビルドの最後に実行）
+  integrations: [mdx(), vue(), redirects()],
   // 開発サーバーの起動中に astro.build と通信するため止める（audit/2026-12-16-astro.md）
   devToolbar: { enabled: false },
   markdown: {

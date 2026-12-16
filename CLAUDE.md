@@ -55,7 +55,8 @@ VRM の公式ドキュメントサイト vrm.dev を、Docusaurus から Astro �
 - Docusaurus の `<DocCardList />` は外す。本文の無い目次ページには、レイアウトがサイドバーで配下にあるページの一覧を出す。
 - MDX の `import x from './y.svg'` で読み込んでいた SVG は、普通の画像にし、SVG が参照する jpg は SVG に埋め込む（旧 `custom_svg_loader.ts` と同じ）。
 - 検索は Pagefind を使う。ビルド後に Pagefind で `dist/` の索引を作り、Pagefind 同梱の UI を使う。旧サイトの検索プラグイン（easyops-cn）は移さない。
-- 旧 frontmatter の `aliases`（旧 URL）は、リダイレクト HTML の生成元に使ってから削除する。
+- 旧 frontmatter の `aliases`（旧 URL）は、URL 対応表に転送として入れ、ページには残さない。
+- リダイレクト HTML は、ビルドの最後に `src/integrations/redirects.mjs`（自前の Astro 連携）が URL 対応表から `dist/` に書き出す。`meta refresh` と `location.replace`（`#…` を引き継ぐ）の両方で転送し、`noindex` と `canonical` を付ける。同じ場所に本物のページがあればページを優先する（`/en/` 以下は黙って、それ以外はビルドを失敗させる）。転送先のページが無い場合もビルドを失敗させる。
 - 変換は手作業でなくスクリプトで行い、スクリプトはリポジトリに残す（`scripts/convert.mjs`）。
 - 新サイトの URL は、URL 対応表 `urls/url-map.tsv` が正本（説明は `urls/README.md`）。上部メニューの区分とは切り離す（区分は仮のもので、まだ変わる）。初版は旧 URL と同じパス。変換スクリプトはこの表を見て、出力先と本文中のサイト内リンクを決める。対応表は手で直す（`scripts/seed-url-map.mjs` は初版を作っただけ）。
 - 旧サイトの全 URL 一覧は `urls/old-urls.tsv`（`scripts/crawl-old-site.mjs` で、公開中のサイトの sitemap とリンクをたどって作成。説明は `urls/README.md`）。旧リポジトリの `scripts/dump_url.py` は Docusaurus 以前の構成向けで使えない。この一覧と新 URL の対応表を持ち、公開後に旧 URL を全件チェックする。
@@ -99,6 +100,8 @@ npm run dev                  # 開発サーバー
 npm run build                # dist/ へビルドし、続けて Pagefind で検索索引を作る
 npm run preview              # ビルド結果の確認（検索は build の後でしか動かない）
 node scripts/convert.mjs ../../vrm-c/vrm.dev [--static] [docs/vrm1 ...]   # 旧サイトから変換（対象を省くと url-map の全ページ）
+node scripts/convert-showcase.mjs ../../vrm-c/vrm.dev                     # ShowCase のデータを変換（旧データと突き合わせる）
+node scripts/check-old-urls.mjs dist [--external]                         # 旧 URL の全件チェック（build の後）。公開後は dist の代わりに https://vrm.dev
 ```
 
 - 旧サイトのリポジトリは `C:/ghq/github.com/vrm-c/vrm.dev` に clone してある。

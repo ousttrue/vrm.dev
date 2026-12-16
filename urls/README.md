@@ -55,7 +55,8 @@
 旧 URL ごとに、新サイトでどう扱うかを決める表。**新サイトの URL はこの表が正本**。上部メニューやサイドバーの区分とは切り離してある（区分を組み替えても URL は変わらない）。
 
 - 変換スクリプト（`scripts/convert.mjs`）は、`action` が `page` の行を変換し、`new` の URL に出力する。本文中のサイト内リンクも、この表で新 URL に書き換える。
-- リダイレクト HTML と、公開後の旧 URL の全件チェックも、この表から作る（未実装）。
+- リダイレクト HTML は、ビルドの最後に `src/integrations/redirects.mjs` がこの表の `redirect` の行から書き出す。
+- 旧 URL の全件チェックは `node scripts/check-old-urls.mjs dist`（ビルド結果）、公開後は `node scripts/check-old-urls.mjs https://vrm.dev`。`--external` を付けると、GitHub Releases などサイト外の転送先の実在も確かめる。
 - 初版は `scripts/seed-url-map.mjs` で作った。**以後は手で直す**（スクリプトを再実行すると手直しが消えるので、`--force` を付けない限り上書きしない）。
 - URL を変えたいときは、そのページの行の `new` を書き換え、旧 URL（`old`）はそのまま残す。旧 URL からは新 URL へ転送される。
 
