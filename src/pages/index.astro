@@ -4,6 +4,7 @@ import Header from '../components/Header.astro';
 import { sections } from '../sidebar';
 import { t, defaultLocale } from '../i18n/ui';
 import { localizeUrl } from '../lib/docs';
+import { homeLinks } from '../data/home-links';
 import '../styles/global.css';
 
 const locale = defaultLocale;
@@ -24,6 +25,16 @@ const locale = defaultLocale;
           <li><a class={`card-${s.id}`} href={localizeUrl(s.link, locale)}>{s.label[locale]}</a></li>
         ))}
       </ul>
+      {homeLinks.map((g) => (
+        <section class="home-links">
+          <h2>{g.label[locale]}</h2>
+          <ul>
+            {g.links.map((x) => (
+              <li><a href={x.href} rel="noopener">{x.title[locale]}</a> <span class="home-link-kind">{x.kind[locale]}</span></li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </div>
   </body>
 </html>
