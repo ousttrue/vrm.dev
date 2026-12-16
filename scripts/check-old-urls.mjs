@@ -66,7 +66,8 @@ for (const row of rows) {
     if (refreshTarget(html)) failures.push(`${row.old}: expected a page but got a redirect`);
     continue;
   }
-  // redirect
+  // redirect。転送先が自分自身（英語版の旧 URL に英語版のページがある場合）なら、ページとして開ければよい
+  if (row.new === row.old && !refreshTarget(html)) continue;
   let hops = 0;
   let first = null;
   let target;

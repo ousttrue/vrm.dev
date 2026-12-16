@@ -1,0 +1,65 @@
+---
+// ShowCase（VRM 対応アプリの一覧）。src/pages/showcase.astro と src/pages/en/showcase.astro から使う。データは src/data/showcase/（scripts/convert-showcase.mjs で旧サイトから変換）。
+// 表示順は旧サイトと同じく、updated の新しい順（updated の無いものはその後に、データの順で）。
+import Header from './Header.astro';
+import HeadIcons from './HeadIcons.astro';
+import ShowCase, { type Card } from './showcase/ShowCase.vue';
+import users from '../data/showcase/users.json';
+import tags from '../data/showcase/tags.json';
+import platforms from '../data/showcase/platforms.json';
+import { renderInlineMarkdown } from '../data/showcase/inline-markdown';
+import { sections } from '../sidebar';
+import { t, ui, type Locale } from '../i18n/ui';
+import { localizeUrl } from '../lib/docs';
+import '../styles/global.css';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const other: Locale = locale === 'ja' ? 'en' : 'ja';
+
+type Info = { title?: string; url?: string; description?: string; preview?: string };
+type User = { tags: string[]; platforms?: string[]; ja?: Info; en?: Info; updated?: string };
+// その言語の値が無ければ、もう一方の言語の値を使う（旧サイトと同じ）
+const value = (u: User, k: keyof Info) => u[locale]?.[k] || u[other]?.[k] || '';
+
+const sorted = (users as User[])
+  .map((u, i) => ({ u, i }))
+  .sort((a, b) => {
+    const A = a.u.updated, B = b.u.updated;
+    if (A && B) return A === B ? a.i - b.i : B < A ? -1 : 1;
+    if (A) return -1;
+    if (B) return 1;
+    return a.i - b.i;
+  })
+  .map(({ u }) => u);
+
+const cards: Card[] = sorted.map((u) => ({
+  title: value(u, 'title'),
+  url: value(u, 'url'),
+  descriptionHtml: renderInlineMarkdown(value(u, 'description')),
+  preview: value(u, 'preview'),
+  tags: u.tags,
+  platforms: u.platforms ?? [],
+}));
+const tagList = tags.map((x) => ({ name: x.name, label: x[locale], color: x.color }));
+const platformList = platforms.map((x) => ({ name: x.name, label: x.label, color: x.color }));
+const labels = Object.fromEntries(Object.keys(ui[locale]).filter((k) => k.startsWith('showcase.')).map((k) => [k, t(locale, k as any)]));
+const section = sections.find((s) => s.id === 'about');
+---
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t(locale, 'showcase.title')} | {t(locale, 'site.title')}</title>
+    <HeadIcons />
+  </head>
+  <body data-key-color="other">
+    <Header locale={locale} current={section} pageUrl="/showcase/" />
+    <main class="showcase" data-pagefind-body>
+      <div class="key-band" aria-hidden="true"></div>
+      <h1>{t(locale, 'showcase.title')}</h1>
+      <p><a href={localizeUrl('/vrm/showcase/', locale)}>{t(locale, 'showcase.register')}</a></p>
+      <ShowCase client:load cards={cards} tags={tagList} platforms={platformList} labels={labels} />
+    </main>
+  </body>
+</html>

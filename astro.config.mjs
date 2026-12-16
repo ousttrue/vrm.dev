@@ -28,7 +28,7 @@ export default defineConfig({
   },
   i18n: {
     defaultLocale: 'ja',
-    locales: ['ja'], // 英訳を始めるときに 'en' を足す
+    locales: ['ja', 'en'],
     routing: { prefixDefaultLocale: false },
   },
 });

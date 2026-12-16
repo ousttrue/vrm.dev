@@ -2,8 +2,8 @@
 export const locales = ['ja', 'en'] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = 'ja';
-/** 公開する言語。英訳を始めるときに 'en' を足す（astro.config.mjs の i18n.locales も合わせる）。 */
-export const enabledLocales: readonly Locale[] = ['ja'];
+/** 公開する言語（astro.config.mjs の i18n.locales と合わせる）。 */
+export const enabledLocales: readonly Locale[] = ['ja', 'en'];
 export const localeNames: Record<Locale, string> = { ja: '日本語', en: 'English' };
 
 export const ui = {

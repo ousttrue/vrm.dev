@@ -7,7 +7,7 @@ import Header from '../components/Header.astro';
 import SidebarItems from '../components/SidebarItems.astro';
 import Toc from '../components/Toc.astro';
 import { sectionOf, flatten, childrenOf } from '../sidebar';
-import { t, type Locale } from '../i18n/ui';
+import { t, defaultLocale, type Locale } from '../i18n/ui';
 import { keyColorOf, localizeUrl, splitLocale, urlOf } from '../lib/docs';
 import '../styles/global.css';
 
@@ -60,15 +60,16 @@ import HeadIcons from '../components/HeadIcons.astro';
       <main data-pagefind-body={untranslated ? undefined : true}>
         <div class="key-band" aria-hidden="true"></div>
         {untranslated && <p class="untranslated" data-pagefind-ignore>{t(locale, 'untranslated')}</p>}
-        <h1>{title}</h1>
-        <div class="content"><slot /></div>
+        {/* 未翻訳のページは本文が日本語なので、lang でそう示す */}
+        <h1 lang={untranslated ? defaultLocale : undefined}>{title}</h1>
+        <div class="content" lang={untranslated ? defaultLocale : undefined}><slot /></div>
         {children.length > 0 && (
           <ul class="child-list">
             {children.map((c) =>
               typeof c === 'string'
                 ? <li><a href={localizeUrl(c, locale)}>{titles.get(c) ?? c}</a></li>
                 : 'href' in c
-                  ? <li><a href={c.href}>{c.label[locale]}</a></li>
+                  ? <li><a href={/^https?:\/\//.test(c.href) ? c.href : localizeUrl(c.href, locale)}>{c.label[locale]}</a></li>
                   : <li>{c.link ? <a href={localizeUrl(c.link, locale)}>{c.label[locale]}</a> : c.label[locale]}</li>,
             )}
           </ul>

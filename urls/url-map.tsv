@@ -107,95 +107,95 @@ old	action	new	source	title	note
 /docs/univrm/shaders/univrm_vrmshaders/	gone				旧サイトでも 404（link: /release/068/v0.76.0/）
 /docs/univrm/univrm_workflow/	redirect	/vrm/how_to_make_vrm/			alias of docs/vrm/how_to_make_vrm/index.md（旧サイトでは 404）
 /en	gone				旧サイトでも 301（link: /blog/2024/01/02/translation/）
-/en/	redirect	/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/	redirect	/api/			英語版。英訳を始めるまで日本語ページへ転送
+/en/	redirect	/en/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/	redirect	/en/api/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
 /en/api/0_58_blendshape/	gone				旧サイトでも 404（link: /en/vrm/vrm_development/）
-/en/api/api_update/	redirect	/api/api_update/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/coordinate/	redirect	/api/coordinate/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/editor-import/scripted_importer/	redirect	/api/editor-import/scripted_importer/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/editor-import/vrm0x/	redirect	/api/editor-import/vrm0x/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/firstperson/	redirect	/api/firstperson/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/firstperson/first_person/	redirect	/api/firstperson/vrm1_firstperson/#自分と他人のアバターでの見え方			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/firstperson/vrm1_firstperson/	redirect	/api/firstperson/vrm1_firstperson/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/gltf/0_36_update/	redirect	/api/gltf/0_36_update/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/gltf/how_to_impl_extension/	redirect	/api/gltf/how_to_impl_extension/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/humanoid/	redirect	/api/humanoid/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/humanoid/UniHumanoid/	redirect	/api/humanoid/UniHumanoid/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/humanoid/Vrm10RuntimeControlRig/	redirect	/api/humanoid/Vrm10RuntimeControlRig/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/humanoid/runtime_vrma/	redirect	/api/humanoid/runtime_vrma/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/humanoid/useAnimator/	redirect	/api/humanoid/useAnimator/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/humanoid/vrm0_copy_rotation/	redirect	/api/humanoid/vrm0_copy_rotation/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/load/	redirect	/api/load/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/material/0_76_texture_deserializer/	redirect	/api/material/0_76_texture_deserializer/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/material/0_96_1_use_gamma_colorspace/	redirect	/api/material/0_96_1_use_gamma_colorspace/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/material/make_custom_material/	redirect	/api/material/make_custom_material/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/material/make_custom_material/IMaterialDescriptorGenerator/	redirect	/api/material/make_custom_material/IMaterialDescriptorGenerator/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/material/make_custom_material/custom_mtoon/	redirect	/api/material/make_custom_material/custom_mtoon/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/material/make_custom_material/custom_pbr/	redirect	/api/material/make_custom_material/custom_pbr/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/material/texture_manipulation/	redirect	/api/material/texture_manipulation/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/material/transparent_zwrite/	redirect	/api/material/transparent_zwrite/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/material/urp/	redirect	/api/material/urp/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/mesh/bake/	redirect	/api/mesh/bake/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/project/include_shaders/	redirect	/api/project/include_shaders/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/project/packages/	redirect	/univrm1/install/#必要なパッケージ			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/	redirect	/api/runtime-import/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/UniGLTF_GltfData/	redirect	/api/runtime-import/UniGLTF_GltfData/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/UniGLTF_GltfUtility/	redirect	/api/runtime-import/UniGLTF_GltfUtility/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/UniGLTF_IAwaitCaller/	redirect	/api/runtime-import/UniGLTF_IAwaitCaller/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/UniGLTF_RuntimeGltfInstance/	redirect	/api/runtime-import/UniGLTF_RuntimeGltfInstance/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/UniVRM10_Vrm10/	redirect	/api/runtime-import/UniVRM10_Vrm10/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/UniVRM10_Vrm10Instance/	redirect	/api/runtime-import/UniVRM10_Vrm10Instance/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/UniVRM10_Vrm10Runtime/	redirect	/api/runtime-import/UniVRM10_Vrm10Runtime/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/VRM_BlendShapeProxy/	redirect	/api/runtime-import/VRM_BlendShapeProxy/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/VRM_VRMData/	redirect	/api/runtime-import/VRM_VRMData/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/VRM_VrmUtility/	redirect	/api/runtime-import/VRM_VrmUtility/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/runtime-import/import_basisu/	redirect	/api/runtime-import/import_basisu/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/	redirect	/api/sample/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/sample_install/	redirect	/api/sample/sample_install/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/vrm0x/AnimationBridgeSample/	redirect	/api/sample/vrm0x/AnimationBridgeSample/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/vrm0x/FirstPersonSample/	redirect	/api/sample/vrm0x/FirstPersonSample/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/vrm0x/RuntimeExporterSample/	redirect	/api/sample/vrm0x/RuntimeExporterSample/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/vrm0x/SimpleViewer/	redirect	/api/sample/vrm0x/SimpleViewer/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/vrm10/ClothSample/	redirect	/api/sample/vrm10/ClothSample/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/vrm10/SimpleVrma/	redirect	/api/sample/vrm10/SimpleVrma/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/vrm10/VRM10FirstPersonSample/	redirect	/api/sample/vrm10/VRM10FirstPersonSample/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/vrm10/VRM10RuntimeExporterSample/	redirect	/api/sample/vrm10/VRM10RuntimeExporterSample/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/sample/vrm10/VRM10Viewer/	redirect	/api/sample/vrm10/VRM10Viewer/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/spring/spring_and_scaling/	redirect	/			英語版だけのページ（SpringBone の実装一覧）。日本語版に対応するページが無い（2026-12-16 決定）
-/en/api/springbone/vrm0/	redirect	/api/springbone/vrm0/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/springbone/vrm0/VRM_IVrm0XSpringBoneRuntime/	redirect	/api/springbone/vrm0/VRM_IVrm0XSpringBoneRuntime/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/springbone/vrm0/VRM_VRMSpringBone/	redirect	/api/springbone/vrm0/VRM_VRMSpringBone/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/springbone/vrm0/jobs/	redirect	/api/springbone/vrm0/jobs/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/springbone/vrm1/	redirect	/api/springbone/vrm1/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/springbone/vrm1/IVrm10SpringBoneRuntime/	redirect	/api/springbone/vrm1/IVrm10SpringBoneRuntime/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/springbone/vrm1/VRMC_springBone_extended_collider/	redirect	/vrm1/springbone/extended_collider/			英語版。英訳を始めるまで日本語ページへ転送
-/en/blog/	redirect	/			英語版の blog
-/en/blog/2024/01/01/contributing/	redirect	/			英語版の blog
-/en/blog/2024/01/02/translation/	redirect	/			英語版の blog
-/en/blog/2024/01/03/build/	redirect	/			英語版の blog
-/en/blog/2024/01/04/system/	redirect	/			英語版の blog
-/en/blog/2024/01/05/vrm_application/	redirect	/			英語版の blog
-/en/blog/2024/01/12/blog-post/	redirect	/			英語版の blog
-/en/blog/2024/01/17/english-url/	redirect	/			英語版の blog
-/en/blog/2024/02/19/api/	redirect	/			英語版の blog
-/en/blog/2024/07/03/	redirect	/			英語版の blog
-/en/blog/archive/	redirect	/			英語版の blog
-/en/blog/authors/	redirect	/			英語版の blog
-/en/blog/tags/	redirect	/			英語版の blog
-/en/blog/tags/maintenance/	redirect	/			英語版の blog
+/en/api/api_update/	redirect	/en/api/api_update/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/coordinate/	redirect	/en/api/coordinate/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/editor-import/scripted_importer/	redirect	/en/api/editor-import/scripted_importer/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/editor-import/vrm0x/	redirect	/en/api/editor-import/vrm0x/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/firstperson/	redirect	/en/api/firstperson/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/firstperson/first_person/	redirect	/en/api/firstperson/vrm1_firstperson/#自分と他人のアバターでの見え方			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/firstperson/vrm1_firstperson/	redirect	/en/api/firstperson/vrm1_firstperson/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/gltf/0_36_update/	redirect	/en/api/gltf/0_36_update/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/gltf/how_to_impl_extension/	redirect	/en/api/gltf/how_to_impl_extension/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/humanoid/	redirect	/en/api/humanoid/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/humanoid/UniHumanoid/	redirect	/en/api/humanoid/UniHumanoid/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/humanoid/Vrm10RuntimeControlRig/	redirect	/en/api/humanoid/Vrm10RuntimeControlRig/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/humanoid/runtime_vrma/	redirect	/en/api/humanoid/runtime_vrma/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/humanoid/useAnimator/	redirect	/en/api/humanoid/useAnimator/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/humanoid/vrm0_copy_rotation/	redirect	/en/api/humanoid/vrm0_copy_rotation/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/load/	redirect	/en/api/load/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/material/0_76_texture_deserializer/	redirect	/en/api/material/0_76_texture_deserializer/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/material/0_96_1_use_gamma_colorspace/	redirect	/en/api/material/0_96_1_use_gamma_colorspace/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/material/make_custom_material/	redirect	/en/api/material/make_custom_material/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/material/make_custom_material/IMaterialDescriptorGenerator/	redirect	/en/api/material/make_custom_material/IMaterialDescriptorGenerator/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/material/make_custom_material/custom_mtoon/	redirect	/en/api/material/make_custom_material/custom_mtoon/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/material/make_custom_material/custom_pbr/	redirect	/en/api/material/make_custom_material/custom_pbr/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/material/texture_manipulation/	redirect	/en/api/material/texture_manipulation/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/material/transparent_zwrite/	redirect	/en/api/material/transparent_zwrite/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/material/urp/	redirect	/en/api/material/urp/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/mesh/bake/	redirect	/en/api/mesh/bake/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/project/include_shaders/	redirect	/en/api/project/include_shaders/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/project/packages/	redirect	/en/univrm1/install/#required-packages			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/runtime-import/	redirect	/en/api/runtime-import/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/runtime-import/UniGLTF_GltfData/	redirect	/en/api/runtime-import/UniGLTF_GltfData/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/runtime-import/UniGLTF_GltfUtility/	redirect	/en/api/runtime-import/UniGLTF_GltfUtility/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/runtime-import/UniGLTF_IAwaitCaller/	redirect	/en/api/runtime-import/UniGLTF_IAwaitCaller/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/runtime-import/UniGLTF_RuntimeGltfInstance/	redirect	/en/api/runtime-import/UniGLTF_RuntimeGltfInstance/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/runtime-import/UniVRM10_Vrm10/	redirect	/en/api/runtime-import/UniVRM10_Vrm10/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/runtime-import/UniVRM10_Vrm10Instance/	redirect	/en/api/runtime-import/UniVRM10_Vrm10Instance/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/runtime-import/UniVRM10_Vrm10Runtime/	redirect	/en/api/runtime-import/UniVRM10_Vrm10Runtime/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/runtime-import/VRM_BlendShapeProxy/	redirect	/en/api/runtime-import/VRM_BlendShapeProxy/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/runtime-import/VRM_VRMData/	redirect	/en/api/runtime-import/VRM_VRMData/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/runtime-import/VRM_VrmUtility/	redirect	/en/api/runtime-import/VRM_VrmUtility/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/runtime-import/import_basisu/	redirect	/en/api/runtime-import/import_basisu/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/sample/	redirect	/en/api/sample/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/sample/sample_install/	redirect	/en/api/sample/sample_install/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/sample/vrm0x/AnimationBridgeSample/	redirect	/en/api/sample/vrm0x/AnimationBridgeSample/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/sample/vrm0x/FirstPersonSample/	redirect	/en/api/sample/vrm0x/FirstPersonSample/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/sample/vrm0x/RuntimeExporterSample/	redirect	/en/api/sample/vrm0x/RuntimeExporterSample/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/sample/vrm0x/SimpleViewer/	redirect	/en/api/sample/vrm0x/SimpleViewer/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/sample/vrm10/ClothSample/	redirect	/en/api/sample/vrm10/ClothSample/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/sample/vrm10/SimpleVrma/	redirect	/en/api/sample/vrm10/SimpleVrma/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/sample/vrm10/VRM10FirstPersonSample/	redirect	/en/api/sample/vrm10/VRM10FirstPersonSample/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/sample/vrm10/VRM10RuntimeExporterSample/	redirect	/en/api/sample/vrm10/VRM10RuntimeExporterSample/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/sample/vrm10/VRM10Viewer/	redirect	/en/api/sample/vrm10/VRM10Viewer/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/spring/spring_and_scaling/	redirect	/en/			英語版だけのページ（SpringBone の実装一覧）。日本語版に対応するページが無い（2026-12-16 決定）
+/en/api/springbone/vrm0/	redirect	/en/api/springbone/vrm0/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/springbone/vrm0/VRM_IVrm0XSpringBoneRuntime/	redirect	/en/api/springbone/vrm0/VRM_IVrm0XSpringBoneRuntime/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/springbone/vrm0/VRM_VRMSpringBone/	redirect	/en/api/springbone/vrm0/VRM_VRMSpringBone/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/springbone/vrm0/jobs/	redirect	/en/api/springbone/vrm0/jobs/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/springbone/vrm1/	redirect	/en/api/springbone/vrm1/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/springbone/vrm1/IVrm10SpringBoneRuntime/	redirect	/en/api/springbone/vrm1/IVrm10SpringBoneRuntime/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/api/springbone/vrm1/VRMC_springBone_extended_collider/	redirect	/en/vrm1/springbone/extended_collider/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/blog/	redirect	/en/			英語版の blog
+/en/blog/2024/01/01/contributing/	redirect	/en/			英語版の blog
+/en/blog/2024/01/02/translation/	redirect	/en/			英語版の blog
+/en/blog/2024/01/03/build/	redirect	/en/			英語版の blog
+/en/blog/2024/01/04/system/	redirect	/en/			英語版の blog
+/en/blog/2024/01/05/vrm_application/	redirect	/en/			英語版の blog
+/en/blog/2024/01/12/blog-post/	redirect	/en/			英語版の blog
+/en/blog/2024/01/17/english-url/	redirect	/en/			英語版の blog
+/en/blog/2024/02/19/api/	redirect	/en/			英語版の blog
+/en/blog/2024/07/03/	redirect	/en/			英語版の blog
+/en/blog/archive/	redirect	/en/			英語版の blog
+/en/blog/authors/	redirect	/en/			英語版の blog
+/en/blog/tags/	redirect	/en/			英語版の blog
+/en/blog/tags/maintenance/	redirect	/en/			英語版の blog
 /en/docs/univrm	gone				旧サイトでも 404（link: /release/079/v0.81.0/）
 /en/docs/univrm/export/univrm_export/	gone				旧サイトでも 404（link: /release/079/v0.81.0/）
 /en/docs/univrm/install/univrm_uninstall/	gone				旧サイトでも 404（link: /release/079/v0.81.0/）
 /en/docs/univrm/install/univrm_version/	gone				旧サイトでも 404（link: /release/079/v0.81.0/）
-/en/gltf/	redirect	/gltf/			英語版。英訳を始めるまで日本語ページへ転送
-/en/gltf/animation_exporter/	redirect	/gltf/animation_exporter/			英語版。英訳を始めるまで日本語ページへ転送
-/en/gltf/emission_glow/	redirect	/gltf/emission_glow/			英語版。英訳を始めるまで日本語ページへ転送
-/en/gltf/glb_export/	redirect	/gltf/glb_export/			英語版。英訳を始めるまで日本語ページへ転送
-/en/gltf/glb_import/	redirect	/gltf/glb_import/			英語版。英訳を始めるまで日本語ページへ転送
-/en/gltf/mesh_utility/	redirect	/gltf/mesh_utility/			英語版。英訳を始めるまで日本語ページへ転送
-/en/gltf/root_node/	redirect	/gltf/root_node/			英語版。英訳を始めるまで日本語ページへ転送
+/en/gltf/	redirect	/en/gltf/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/gltf/animation_exporter/	redirect	/en/gltf/animation_exporter/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/gltf/emission_glow/	redirect	/en/gltf/emission_glow/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/gltf/glb_export/	redirect	/en/gltf/glb_export/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/gltf/glb_import/	redirect	/en/gltf/glb_import/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/gltf/mesh_utility/	redirect	/en/gltf/mesh_utility/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/gltf/root_node/	redirect	/en/gltf/root_node/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
 /en/licenses/1.0/index.html	redirect	/licenses/1.0/index.html			英語版。static のファイルへ転送
-/en/markdown-page/	redirect	/			Docusaurus の見本ページ
+/en/markdown-page/	redirect	/en/			Docusaurus の見本ページ
 /en/release/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
 /en/release/055/	redirect	https://github.com/vrm-c/UniVRM/releases			リリースノートの一覧
 /en/release/055/v0.40/	redirect	https://github.com/vrm-c/UniVRM/releases/tag/v0.40			英語版のリリースノート
@@ -315,114 +315,114 @@ old	action	new	source	title	note
 /en/release/131/v0.131.4/	gone				旧サイトでも 404（link: /release/131/v0.131.4/）
 /en/release/131/v_next/	redirect	https://github.com/vrm-c/UniVRM/releases			未リリース分の下書き
 /en/release/131/v_nextnext/	redirect	https://github.com/vrm-c/UniVRM/releases			未リリース分の下書き
-/en/release/how_to_release/	redirect	/			docs/release/ 内のリリースノート以外のページ。移さない（2026-12-16 決定）
-/en/release/how_to_translation/	redirect	/			docs/release/ 内のリリースノート以外のページ。移さない（2026-12-16 決定）
-/en/release/unitypackage/	redirect	/			docs/release/ 内のリリースノート以外のページ。移さない（2026-12-16 決定）
-/en/search/	redirect	/			旧検索ページ。新サイトの検索はヘッダーにある
-/en/showcase/	redirect	/showcase/			英語版。英訳を始めるまで日本語ページへ転送
-/en/site/vrm_application/	redirect	/showcase/			英語版だけのページ（ShowCase への登録方法）
-/en/tags/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/en/tags/api/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/en/tags/detail/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/en/tags/fbx/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/en/tags/gltf/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/en/tags/mtoon-1-0/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/en/tags/unity/	redirect	/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
-/en/univrm/	redirect	/univrm/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/blendshape/blendshape_setup/	redirect	/univrm/blendshape/blendshape_setup/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/blendshape/check_blendshape_normal/	redirect	/univrm/blendshape/check_blendshape_normal/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/blendshape/univrm_bake_blendshape/	redirect	/univrm/blendshape/univrm_bake_blendshape/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/blendshape/univrm_blendshape/	redirect	/univrm/blendshape/univrm_blendshape/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/	redirect	/univrm/error/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/0_100_1_multiple_scripted_importers/	redirect	/univrm/error/0_100_1_multiple_scripted_importers/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/0_115_0_BlendshapeCollapse/	redirect	/univrm/error/0_115_0_BlendshapeCollapse/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/0_123_0_CapsuleCollider/	redirect	/univrm/error/0_123_0_CapsuleCollider/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/0_123_0_NullMaterial/	redirect	/univrm/error/0_123_0_NullMaterial/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/0_124_0_NoBoneWeight/	redirect	/univrm/error/0_124_0_NoBoneWeight/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/0_124_1_AvatarBuilderDupBone/	redirect	/univrm/error/0_124_1_AvatarBuilderDupBone/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/0_124_1_NullReferenceExceptionMeshAttachInfo/	redirect	/univrm/error/0_124_1_NullReferenceExceptionMeshAttachInfo/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/0_124_2_could_not_include/	redirect	/univrm/error/0_124_2_could_not_include/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/cs1061/	redirect	/univrm/error/cs1061/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/report_error/	redirect	/univrm/error/report_error/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/skinnedmeshrenderer_rootbone/	redirect	/univrm/error/skinnedmeshrenderer_rootbone/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/error/spring_bake/	redirect	/univrm/error/spring_bake/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/export/univrm_export/	redirect	/univrm/export/univrm_export/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/export/vrm_size/	redirect	/univrm/export/vrm_size/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/firstperson/univrm_firstperson/	redirect	/univrm/firstperson/univrm_firstperson/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/humanoid/base_model/	redirect	/univrm/humanoid/base_model/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/humanoid/humanoid_overview/	redirect	/univrm/humanoid/humanoid_overview/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/humanoid/meshutility_humanoid/	redirect	/univrm/humanoid/meshutility_humanoid/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/import/prefab_importer_behaviour/	redirect	/univrm/import/prefab_importer_behaviour/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/import/univrm_import/	redirect	/univrm/import/univrm_import/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/install/	redirect	/univrm/install/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/install/unity_version/	redirect	/univrm/install/unity_version/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/install/univrm_install/	redirect	/univrm/install/univrm_install/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/install/univrm_install_samples/	redirect	/univrm/install/univrm_install_samples/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/install/univrm_uninstall/	redirect	/univrm/install/univrm_uninstall/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/install/univrm_version/	redirect	/univrm/install/univrm_version/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/lookat/lookat_blendshape/	redirect	/univrm/lookat/lookat_blendshape/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/lookat/lookat_bone/	redirect	/univrm/lookat/lookat_bone/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/lookat/lookat_uv/	redirect	/univrm/lookat/lookat_uv/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/lookat/univrm_lookat/	redirect	/univrm/lookat/univrm_lookat/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/meta/univrm_meta/	redirect	/univrm/meta/univrm_meta/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/programming/	redirect	/univrm/programming/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/shaders/	redirect	/univrm/shaders/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/shaders/shader_mtoon/	redirect	/univrm/shaders/shader_mtoon/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/shaders/univrm_standard/	redirect	/univrm/shaders/univrm_standard/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/shaders/univrm_unlit/	redirect	/univrm/shaders/univrm_unlit/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm/springbone/univrm_secondary/	redirect	/univrm/springbone/univrm_secondary/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/	redirect	/univrm1/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/install/	redirect	/univrm1/install/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/material/	redirect	/univrm1/material/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/migrate_vrm0/	redirect	/univrm1/migrate_vrm0/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/migrate_vrm0/feature/	redirect	/univrm1/migrate_vrm0/feature/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/migrate_vrm0/migrate_editor/	redirect	/univrm1/migrate_vrm0/migrate_editor/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/prefab/	redirect	/univrm1/vrm1_tutorial/vrm_object/#prefab-の構成			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/	redirect	/univrm1/vrm1_tutorial/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/constraint/	redirect	/univrm1/vrm1_tutorial/constraint/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/expression/	redirect	/univrm1/vrm1_tutorial/expression/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/first_export_from_fbx/	redirect	/univrm1/vrm1_tutorial/first_export_from_fbx/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/firstperson/	redirect	/univrm1/vrm1_tutorial/firstperson/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/lookat/	redirect	/univrm1/vrm1_tutorial/lookat/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/material/	redirect	/univrm1/vrm1_tutorial/material/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/meta/	redirect	/univrm1/vrm1_tutorial/meta/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/springbone/	redirect	/univrm1/vrm1_tutorial/springbone/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/springbone/center/	redirect	/univrm1/vrm1_tutorial/springbone/center/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/vrm1_tutorial/vrm_object/	redirect	/univrm1/vrm1_tutorial/vrm_object/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/	redirect	/			英語版だけのページ（vrm/ の目次）
-/en/vrm/gltf/format/	redirect	/vrm/gltf/format/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/gltf/vrm10_details/	redirect	/vrm/gltf/vrm10_details/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/how_to_make_vrm/	redirect	/vrm/how_to_make_vrm/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/how_to_make_vrm/convert_from_humanoid_model/	redirect	/vrm/how_to_make_vrm/convert_from_humanoid_model/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/how_to_make_vrm/setup_unity/	redirect	/vrm/how_to_make_vrm/setup_unity/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/how_to_make_vrm/setup_vrm/	redirect	/vrm/how_to_make_vrm/setup_vrm/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/how_to_make_vrm/vrm_behavior_confirmation/	redirect	/vrm/how_to_make_vrm/vrm_behavior_confirmation/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/how_to_view_vrm/	redirect	/vrm/how_to_view_vrm/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/material/	redirect	/vrm/material/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/meta/	redirect	/vrm/meta/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/meta/license/	redirect	/vrm/meta/license/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/showcase/	redirect	/vrm/showcase/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/vrm_about/	redirect	/vrm/vrm_about/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/vrm_applications/	redirect	/showcase/			英語版だけのページ（対応アプリ一覧の旧ページ）
-/en/vrm/vrm_development/	redirect	/vrm/vrm_development/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm/vrm_features/	redirect	/vrm/vrm_features/			英語版。英訳を始めるまで日本語ページへ転送
+/en/release/how_to_release/	redirect	/en/			docs/release/ 内のリリースノート以外のページ。移さない（2026-12-16 決定）
+/en/release/how_to_translation/	redirect	/en/			docs/release/ 内のリリースノート以外のページ。移さない（2026-12-16 決定）
+/en/release/unitypackage/	redirect	/en/			docs/release/ 内のリリースノート以外のページ。移さない（2026-12-16 決定）
+/en/search/	redirect	/en/			旧検索ページ。新サイトの検索はヘッダーにある
+/en/showcase/	redirect	/en/showcase/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/site/vrm_application/	redirect	/en/showcase/			英語版だけのページ（ShowCase への登録方法）
+/en/tags/	redirect	/en/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/en/tags/api/	redirect	/en/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/en/tags/detail/	redirect	/en/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/en/tags/fbx/	redirect	/en/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/en/tags/gltf/	redirect	/en/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/en/tags/mtoon-1-0/	redirect	/en/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/en/tags/unity/	redirect	/en/			タグのページ。新サイトにタグは無い（2026-12-16 決定）
+/en/univrm/	redirect	/en/univrm/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/blendshape/blendshape_setup/	redirect	/en/univrm/blendshape/blendshape_setup/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/blendshape/check_blendshape_normal/	redirect	/en/univrm/blendshape/check_blendshape_normal/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/blendshape/univrm_bake_blendshape/	redirect	/en/univrm/blendshape/univrm_bake_blendshape/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/blendshape/univrm_blendshape/	redirect	/en/univrm/blendshape/univrm_blendshape/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/error/	redirect	/en/univrm/error/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/error/0_100_1_multiple_scripted_importers/	redirect	/en/univrm/error/0_100_1_multiple_scripted_importers/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/error/0_115_0_BlendshapeCollapse/	redirect	/en/univrm/error/0_115_0_BlendshapeCollapse/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/error/0_123_0_CapsuleCollider/	redirect	/en/univrm/error/0_123_0_CapsuleCollider/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/error/0_123_0_NullMaterial/	redirect	/en/univrm/error/0_123_0_NullMaterial/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/error/0_124_0_NoBoneWeight/	redirect	/en/univrm/error/0_124_0_NoBoneWeight/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/error/0_124_1_AvatarBuilderDupBone/	redirect	/en/univrm/error/0_124_1_AvatarBuilderDupBone/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/error/0_124_1_NullReferenceExceptionMeshAttachInfo/	redirect	/en/univrm/error/0_124_1_NullReferenceExceptionMeshAttachInfo/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/error/0_124_2_could_not_include/	redirect	/en/univrm/error/0_124_2_could_not_include/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/error/cs1061/	redirect	/en/univrm/error/cs1061/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/error/report_error/	redirect	/en/univrm/error/report_error/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/error/skinnedmeshrenderer_rootbone/	redirect	/en/univrm/error/skinnedmeshrenderer_rootbone/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/error/spring_bake/	redirect	/en/univrm/error/spring_bake/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/export/univrm_export/	redirect	/en/univrm/export/univrm_export/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/export/vrm_size/	redirect	/en/univrm/export/vrm_size/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/firstperson/univrm_firstperson/	redirect	/en/univrm/firstperson/univrm_firstperson/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/humanoid/base_model/	redirect	/en/univrm/humanoid/base_model/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/humanoid/humanoid_overview/	redirect	/en/univrm/humanoid/humanoid_overview/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/humanoid/meshutility_humanoid/	redirect	/en/univrm/humanoid/meshutility_humanoid/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/import/prefab_importer_behaviour/	redirect	/en/univrm/import/prefab_importer_behaviour/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/import/univrm_import/	redirect	/en/univrm/import/univrm_import/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/install/	redirect	/en/univrm/install/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/install/unity_version/	redirect	/en/univrm/install/unity_version/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/install/univrm_install/	redirect	/en/univrm/install/univrm_install/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/install/univrm_install_samples/	redirect	/en/univrm/install/univrm_install_samples/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/install/univrm_uninstall/	redirect	/en/univrm/install/univrm_uninstall/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/install/univrm_version/	redirect	/en/univrm/install/univrm_version/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/lookat/lookat_blendshape/	redirect	/en/univrm/lookat/lookat_blendshape/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/lookat/lookat_bone/	redirect	/en/univrm/lookat/lookat_bone/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/lookat/lookat_uv/	redirect	/en/univrm/lookat/lookat_uv/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/lookat/univrm_lookat/	redirect	/en/univrm/lookat/univrm_lookat/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/meta/univrm_meta/	redirect	/en/univrm/meta/univrm_meta/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/programming/	redirect	/en/univrm/programming/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/shaders/	redirect	/en/univrm/shaders/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/shaders/shader_mtoon/	redirect	/en/univrm/shaders/shader_mtoon/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/shaders/univrm_standard/	redirect	/en/univrm/shaders/univrm_standard/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/shaders/univrm_unlit/	redirect	/en/univrm/shaders/univrm_unlit/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm/springbone/univrm_secondary/	redirect	/en/univrm/springbone/univrm_secondary/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm1/	redirect	/en/univrm1/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm1/install/	redirect	/en/univrm1/install/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm1/material/	redirect	/en/univrm1/material/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm1/migrate_vrm0/	redirect	/en/univrm1/migrate_vrm0/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm1/migrate_vrm0/feature/	redirect	/en/univrm1/migrate_vrm0/feature/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm1/migrate_vrm0/migrate_editor/	redirect	/en/univrm1/migrate_vrm0/migrate_editor/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm1/prefab/	redirect	/en/univrm1/vrm1_tutorial/vrm_object/#prefab-structure			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm1/vrm1_tutorial/	redirect	/en/univrm1/vrm1_tutorial/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm1/vrm1_tutorial/constraint/	redirect	/en/univrm1/vrm1_tutorial/constraint/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm1/vrm1_tutorial/expression/	redirect	/en/univrm1/vrm1_tutorial/expression/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm1/vrm1_tutorial/first_export_from_fbx/	redirect	/en/univrm1/vrm1_tutorial/first_export_from_fbx/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm1/vrm1_tutorial/firstperson/	redirect	/en/univrm1/vrm1_tutorial/firstperson/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm1/vrm1_tutorial/lookat/	redirect	/en/univrm1/vrm1_tutorial/lookat/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm1/vrm1_tutorial/material/	redirect	/en/univrm1/vrm1_tutorial/material/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm1/vrm1_tutorial/meta/	redirect	/en/univrm1/vrm1_tutorial/meta/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm1/vrm1_tutorial/springbone/	redirect	/en/univrm1/vrm1_tutorial/springbone/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm1/vrm1_tutorial/springbone/center/	redirect	/en/univrm1/vrm1_tutorial/springbone/center/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/univrm1/vrm1_tutorial/vrm_object/	redirect	/en/univrm1/vrm1_tutorial/vrm_object/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm/	redirect	/en/			英語版だけのページ（vrm/ の目次）
+/en/vrm/gltf/format/	redirect	/en/vrm/gltf/format/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm/gltf/vrm10_details/	redirect	/en/vrm/gltf/vrm10_details/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm/how_to_make_vrm/	redirect	/en/vrm/how_to_make_vrm/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm/how_to_make_vrm/convert_from_humanoid_model/	redirect	/en/vrm/how_to_make_vrm/convert_from_humanoid_model/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm/how_to_make_vrm/setup_unity/	redirect	/en/vrm/how_to_make_vrm/setup_unity/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm/how_to_make_vrm/setup_vrm/	redirect	/en/vrm/how_to_make_vrm/setup_vrm/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm/how_to_make_vrm/vrm_behavior_confirmation/	redirect	/en/vrm/how_to_make_vrm/vrm_behavior_confirmation/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm/how_to_view_vrm/	redirect	/en/vrm/how_to_view_vrm/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm/material/	redirect	/en/vrm/material/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm/meta/	redirect	/en/vrm/meta/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm/meta/license/	redirect	/en/vrm/meta/license/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm/showcase/	redirect	/en/vrm/showcase/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm/vrm_about/	redirect	/en/vrm/vrm_about/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm/vrm_applications/	redirect	/en/showcase/			英語版だけのページ（対応アプリ一覧の旧ページ）
+/en/vrm/vrm_development/	redirect	/en/vrm/vrm_development/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm/vrm_features/	redirect	/en/vrm/vrm_features/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
 /en/vrm/vrm_meta/	gone				旧サイトでも 404（link: /en/vrm/vrm_features/）
-/en/vrm1/	redirect	/vrm1/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/changed/	redirect	/vrm1/changed/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/constraint/	redirect	/vrm1/constraint/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/emission/	redirect	/vrm1/emission/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/expression/	redirect	/vrm1/expression/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/humanoid/	redirect	/vrm1/humanoid/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/lookat_firstperson/	redirect	/vrm1/lookat_firstperson/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/meta/	redirect	/vrm1/meta/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/mtoon/	redirect	/vrm1/mtoon/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/springbone/	redirect	/vrm1/springbone/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrm1/springbone/extended_collider/	redirect	/vrm1/springbone/extended_collider/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrma/	redirect	/vrma/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrma/openxr/	redirect	/vrma/openxr/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrma/univrm-vrma/vrma-export/	redirect	/vrma/univrm-vrma/vrma-export/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrma/univrm-vrma/vrma-import/	redirect	/vrma/univrm-vrma/vrma-import/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrma/vrma-application/	redirect	/showcase/?flags=2			英語版。VRMA 対応アプリは ShowCase の絞り込みに統合
+/en/vrm1/	redirect	/en/vrm1/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm1/changed/	redirect	/en/vrm1/changed/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm1/constraint/	redirect	/en/vrm1/constraint/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm1/emission/	redirect	/en/vrm1/emission/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm1/expression/	redirect	/en/vrm1/expression/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm1/humanoid/	redirect	/en/vrm1/humanoid/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm1/lookat_firstperson/	redirect	/en/vrm1/lookat_firstperson/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm1/meta/	redirect	/en/vrm1/meta/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm1/mtoon/	redirect	/en/vrm1/mtoon/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm1/springbone/	redirect	/en/vrm1/springbone/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrm1/springbone/extended_collider/	redirect	/en/vrm1/springbone/extended_collider/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrma/	redirect	/en/vrma/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrma/openxr/	redirect	/en/vrma/openxr/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrma/univrm-vrma/vrma-export/	redirect	/en/vrma/univrm-vrma/vrma-export/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrma/univrm-vrma/vrma-import/	redirect	/en/vrma/univrm-vrma/vrma-import/			英語版の旧 URL。英語版のページ（英訳が無ければ日本語の内容に「未翻訳」のお知らせ）へ転送
+/en/vrma/vrma-application/	redirect	/en/showcase/?flags=2			英語版。VRMA 対応アプリは ShowCase の絞り込みに統合
 /gltf/	page	/gltf/	docs/gltf/index.md		
 /gltf/animation_exporter/	page	/gltf/animation_exporter/	docs/gltf/animation_exporter.md		
 /gltf/emission_glow/	page	/gltf/emission_glow/	docs/gltf/emission_glow.md		

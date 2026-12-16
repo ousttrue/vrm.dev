@@ -1,0 +1,48 @@
+---
+// トップページ（試作）。src/pages/index.astro（日本語）と src/pages/en/index.astro（英語）から使う。
+// 目的別の入口カードは手順 4「デザインの仕上げ」で作り込む。
+import Header from './Header.astro';
+import HeadIcons from './HeadIcons.astro';
+import { sections } from '../sidebar';
+import { t, type Locale } from '../i18n/ui';
+import { localizeUrl } from '../lib/docs';
+import { homeLinks } from '../data/home-links';
+import '../styles/global.css';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t(locale, 'site.title')} | {t(locale, 'home.tagline')}</title>
+    <meta name="description" content={t(locale, 'home.tagline')} />
+    <HeadIcons />
+  </head>
+  <body data-key-color="other">
+    <Header locale={locale} />
+    <header class="hero">
+      <h1>{t(locale, 'site.title')}</h1>
+      <p class="hero-tagline">{t(locale, 'home.tagline')}</p>
+      <a class="hero-button" href={localizeUrl('/vrm/vrm_about/', locale)}>{t(locale, 'home.about')}</a>
+    </header>
+    <div class="home">
+      <ul class="cards">
+        {sections.filter((s) => s.link).map((s) => (
+          <li><a class={`card-${s.id}`} href={localizeUrl(s.link, locale)}>{s.label[locale]}</a></li>
+        ))}
+      </ul>
+      {homeLinks.map((g) => (
+        <section class="home-links">
+          <h2>{g.label[locale]}</h2>
+          <ul>
+            {g.links.map((x) => (
+              <li><a href={x.href} rel="noopener">{x.title[locale]}</a> <span class="home-link-kind">{x.kind[locale]}</span></li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </body>
+</html>
