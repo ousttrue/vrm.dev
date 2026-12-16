@@ -53,6 +53,6 @@ VRM-1.0 の API を先に、VRM-0.x の API（旧版）を後に置いていま�
 ## その他
 
 - サンプル一覧：[サンプル](/api/sample/)
-- パッケージ構成：[Packages](/api/project/packages/)
+- パッケージ構成：[Packages](/univrm1/install/#必要なパッケージ)
 - glTF 拡張の実装：[glTF拡張の実装](/api/gltf/how_to_impl_extension/)
 - 座標系：[座標系の変換](/api/coordinate/)

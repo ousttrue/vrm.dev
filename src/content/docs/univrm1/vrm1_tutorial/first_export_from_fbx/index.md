@@ -276,7 +276,7 @@ fbx から最初に書き出すときは、モデルに `VRM10Object` が無い�
 ### 書き出した後の確認
 
 1. Console にエラーが出ていないことを確認する
-2. 取り込まれた `.vrm` の prefab のルートに `Vrm10Instance` が付き、`Vrm` に `VRM10Object` が入っていることを確認する（[Prefab の構成](/univrm1/prefab/)）
+2. 取り込まれた `.vrm` の prefab のルートに `Vrm10Instance` が付き、`Vrm` に `VRM10Object` が入っていることを確認する（[Prefab の構成](/univrm1/vrm1_tutorial/vrm_object/#prefab-の構成)）
 3. prefab をシーンに置き、向き・大きさ・T-Pose が意図どおりかを確認する
 4. `.vrm` の Inspector の `Vrm` タブで `Extract Meta And Expressions ...` を押し、`VRM10Object` を取り出す（[VrmObject と Extract](/univrm1/vrm1_tutorial/vrm_object/)）。以降の Meta・Expression などの設定は、取り出したアセットに対して行います
 

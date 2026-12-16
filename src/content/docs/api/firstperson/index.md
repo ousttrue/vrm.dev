@@ -10,7 +10,7 @@ VRM-1.0 のモデル（VRM-0.x のファイルを `Vrm10.LoadPathAsync` で VRM-
 
 :::
 
-[FirstPerson と Renderer の可視制御 ](/api/firstperson/first_person/)
+[FirstPerson と Renderer の可視制御 ](/api/firstperson/vrm1_firstperson/#自分と他人のアバターでの見え方)
 
 実行時に**VRMFirstPerson.Setup**を呼び出すことで、FirstPerson設定に応じた Renderer の可視制御を行うことができます。
 明示的に外部から呼び出してください。

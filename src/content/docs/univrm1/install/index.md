@@ -40,6 +40,34 @@ UniVRM は 3 つの UPM パッケージに分かれています。
 
 新しく作るアプリやモデルでは、VRM-1.0 の構成（`com.vrmc.gltf` と `com.vrmc.vrm`）を使ってください。
 
+3 つのパッケージは同じ版にそろえます（v0.131.5 では、`com.vrmc.vrm` と `com.vrmc.univrm` が `com.vrmc.gltf` の `0.131.5` に依存しています）。
+
+### 各パッケージの役割
+
+#### com.vrmc.gltf（UniGLTF）
+
+- glTF 2.0 の import / export（ランタイムと Editor）
+- `.gltf`・`.glb` の Editor import（ScriptedImporter）
+- `UniGLTF/UniUnlit` シェーダー
+- サンプル：`GltfViewer`
+
+#### com.vrmc.vrm（VRM-1.0）
+
+- VRM-1.0 の import / export（ランタイムと Editor）
+- `.vrm` の Editor import（ScriptedImporter）。VRM-0.x のファイルは、VRM-1.0 への変換（マイグレーション）を試みる。詳しくは [Editor でアップグレードする](/univrm1/migrate_vrm0/migrate_editor/)
+- MToon10 シェーダー（`VRM10/MToon10`、`VRM10/Universal Render Pipeline/MToon10`）
+- VRM Animation（`.vrma`）の読み書き
+- サンプル：`VRM10Viewer`、`VRM10FirstPersonSample`、`ClothSample`
+
+#### com.vrmc.univrm（VRM、旧版）
+
+- VRM-0.x の import / export（ランタイムと Editor）
+- `.vrm` の Editor import。VRM-1.0 のファイルは読み込めません
+- MToon（0.x）シェーダー（`VRM/MToon`）
+- サンプル：`SimpleViewer`、`FirstPersonSample`、`RuntimeExporterSample`、`AnimationBridgeSample`
+
+サンプルの取り込み方は [Install UniVRM Sample](/api/sample/sample_install/) を、シェーダーとビルドの設定は [プロジェクトに含めるシェーダーについて](/api/project/include_shaders/) を見てください。
+
 ## UPM（git URL）で導入する
 
 git URL で導入するには、PC に [git](https://git-scm.com/) が入っていて、環境変数 `PATH` から `git` を実行できる必要があります（[Unity マニュアル](https://docs.unity3d.com/Manual/upm-git.html)）。
@@ -112,6 +140,16 @@ VRM-1.0 と VRM-0.x の両方を使う場合は、`VRM-…` と `UniVRM-…` の
 - アプリに組み込む：[UniVRM API](/api/)。ビルドに含めるシェーダーは [プロジェクトに含めるシェーダーについて](/api/project/include_shaders/) を見てください
 - VRM-0.x のモデルを変換する：[Editor でアップグレードする](/univrm1/migrate_vrm0/migrate_editor/)
 
+## ほかの glTF インポーターと併用する
+
+`com.vrmc.gltf` は、`.gltf` と `.glb` の Editor import を既定で受け持ちます。
+UnityGLTF（`org.khronos.unitygltf`）や glTFast（`com.atteneder.gltfast`）など、ほかの glTF インポーターと同じプロジェクトで使う場合は、Scripting Define Symbols に次を加えると、UniGLTF のインポーターが既定ではなくなります（v0.131.5 の `GlbScriptedImporter.cs`・`GltfScriptedImporter.cs` で確認）。
+
+- `UNIGLTF_DISABLE_DEFAULT_GLB_IMPORTER`：`.glb`
+- `UNIGLTF_DISABLE_DEFAULT_GLTF_IMPORTER`：`.gltf`
+
+旧サイトでは、この併用について [#2461](https://github.com/vrm-c/UniVRM/pull/2461) を案内していました。
+
 ## 旧版
 
 ここからは、古い UniVRM・古い Unity 向けの情報です。
@@ -137,6 +175,7 @@ v0.125.0 より前は、シェーダーなどが別のパッケージ `com.vrmc.
 - VRM-0.x を併用する場合は、さらに `com.vrmc.univrm`
 
 `com.vrmc.gltf`・`com.vrmc.vrm`・`com.vrmc.univrm` は `com.vrmc.vrmshaders` に依存していたので、`com.vrmc.vrmshaders` が無いと動きません。
+`UniUnlit`、`MToon`、`MToon-1.0` のシェーダーはこのパッケージに入っていました。v0.125.0 で `com.vrmc.gltf` などに統合され、`com.vrmc.vrmshaders` は無くなりました（旧サイトの記載による）。個々のシェーダーの説明は [シェーダー](/univrm/shaders/)（旧版）にあります。
 
 この頃のリポジトリでは、パッケージは `Assets/` フォルダの下にありました。
 git URL は次の形です。

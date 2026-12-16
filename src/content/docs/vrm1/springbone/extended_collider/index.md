@@ -49,6 +49,8 @@ UniVRMで出力したモデルをはじめとして多くの場合、 `VRMC_spri
 UniVRM v0.131.5 では、コライダーの `Collider Type` が `SphereInside`・`CapsuleInside`・`Plane` のときにこの拡張を書き出し、読み込み時はこの拡張があればフォールバックの代わりにこちらの形状を使います。
 書き出すフォールバックは、`Plane` が平面の裏側に置いた半径 1000 の球、`SphereInside`・`CapsuleInside` が遠くに置いた半径 0 の球です。
 
+旧サイトの UniVRM の API ページでは、この拡張への対応を `v0.123.0` からとしていました（ソースの履歴では確認していません）。
+
 ほかの実装・アプリケーションの対応状況は、各実装の配布元で確認してください。
 
 :::note[照合した版]
@@ -63,4 +65,4 @@ UniVRM でのコライダーの設定方法（`Collider Type` の選び方と、
 
 - [VRMC_springBone](/vrm1/springbone/)
 - [SpringBone の設定](/univrm1/vrm1_tutorial/springbone/)
-- [VRMC_springBone_extended_collider-1.0（UniVRM の API）](/api/springbone/vrm1/VRMC_springBone_extended_collider/)
+- [VRMC_springBone_extended_collider-1.0 の正式仕様（日本語）](https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_springBone_extended_collider-1.0/README.ja.md)

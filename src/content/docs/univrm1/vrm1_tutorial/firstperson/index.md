@@ -130,7 +130,7 @@ async Task<Vrm10Instance> LoadAsync(string path)
 ```
 
 `SetupAsync(GameObject go, IAwaitCaller awaitCaller, bool isSelf = true, int? firstPersonOnlyLayer = default, int? thirdPersonOnlyLayer = default)` の `awaitCaller` は省略できません。
-`SetupAsync` はモデルに `RuntimeGltfInstance` があることを前提にしているので、実行時に読み込んだモデルに対して呼びます（Editor で取り込んだ prefab には `RuntimeGltfInstance` がありません。[Prefab の構成](/univrm1/prefab/)）。
+`SetupAsync` はモデルに `RuntimeGltfInstance` があることを前提にしているので、実行時に読み込んだモデルに対して呼びます（Editor で取り込んだ prefab には `RuntimeGltfInstance` がありません。[Prefab の構成](/univrm1/vrm1_tutorial/vrm_object/#prefab-の構成)）。
 
 `isSelf` を `false` にすると、本人以外のアバターとして扱い、レイヤーは変えずに `firstPersonOnly` の Renderer を非表示にするだけになります。
 

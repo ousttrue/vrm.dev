@@ -1,8 +1,8 @@
 ---
-title: "VrmObject と Extract"
+title: "取り込んだ VRM の構成と Extract"
 sourcePath: "docs/univrm1/vrm1_tutorial/vrm_object.md"
 ---
-VRM-1.0 の `.vrm` を Unity に取り込んだ後、マテリアルや Meta・Expression を編集できるようにする手順（Extract）と、それらの設定を持つ `VRM10Object` アセットについて説明します。
+VRM-1.0 の `.vrm` を Unity に取り込んだときに作られるアセットとコンポーネントの構成、マテリアルや Meta・Expression を編集できるようにする手順（Extract）、それらの設定を持つ `VRM10Object` アセットについて説明します。
 
 :::note[照合した版]
 
@@ -15,6 +15,16 @@ VRM-1.0 の `.vrm` を Unity に取り込んだ後、マテリアルや Meta・E
 
 `.vrm` を `Assets` に置くと、UniVRM（`com.vrmc.vrm`）が取り込み、prefab と、付属するアセット（mesh、material、texture、Humanoid の avatar、`VRM10Object`、Expression）を作ります。
 これらのアセットは fbx と同様に subasset（`.vrm` の子アセット）になります。
+
+```txt
+XXX.vrm                 VRM-1.0 ファイル。取り込むと prefab になる
+  ├ (prefab)            モデル本体
+  ├ mesh / material / texture
+  ├ humanoid            Animator 用の Humanoid の Avatar
+  ├ _vrm1_              VRM10Object（Meta・Expression の割り当て・LookAt・FirstPerson）
+  └ Expression          VRM10Expression。Expression ごとに 1 つ
+```
+
 
 ![img](/images/vrm10/tutorial/vrm1_subasset.jpg)
 
@@ -94,7 +104,7 @@ extract により subasset を個別のアセットファイルに取り出し�
 :::note[VRM10Object に含まれない設定]
 
 Humanoid のボーン割り当て、SpringBone、Constraint は、ヒエラルキー上のオブジェクトを参照するため `VRM10Object` には含まれず、prefab（シーン）上のコンポーネントとして持ちます。
-構成は [Prefab の構成](/univrm1/prefab/) を見てください。
+構成は [Prefab の構成](#prefab-の構成) を見てください。
 
 :::
 
@@ -113,3 +123,67 @@ Humanoid のボーン割り当て、SpringBone、Constraint は、ヒエラル�
 ## [FirstPerson 画面](/univrm1/vrm1_tutorial/firstperson/)
 
 ![img](/images/vrm10/tutorial/vrm_firstperson_settings.jpg)
+
+## Prefab の構成
+
+取り込んだモデルのヒエラルキーと、付くコンポーネントは次のとおりです。
+
+```txt
+(ルート)                     Animator, Humanoid, Vrm10Instance
+│                            （実行時に読み込んだ場合は RuntimeGltfInstance も）
+├ (glTF のノード)
+│   ├ メッシュを持つノード    SkinnedMeshRenderer、または MeshFilter + MeshRenderer
+│   ├ 揺れ物のノード          VRM10SpringBoneJoint
+│   ├ 当たり判定のノード      VRM10SpringBoneCollider
+│   └ Constraint のノード     Vrm10RollConstraint / Vrm10AimConstraint / Vrm10RotationConstraint
+└ secondary                  VRM10SpringBoneColliderGroup（コライダーグループの数だけ）
+```
+
+`secondary` は、VRM にコライダーグループがある場合に作られます。
+
+実行時に ControlRig を作る設定で読み込んだ場合（`Vrm10.LoadPathAsync` などの既定）は、ルートの下に `Runtime Control Rig` というオブジェクトも作られ、`Animator` の Avatar がそれ用のものに差し替わります。
+詳しくは [Vrm10Runtime](/api/runtime-import/UniVRM10_Vrm10Runtime/) を見てください。
+
+### ルートのコンポーネント
+
+| コンポーネント | 役割 |
+|--------------|------|
+| `Animator` | Humanoid の Avatar（サブアセットの `humanoid`）を持つ |
+| `Humanoid`（`UniHumanoid`） | Humanoid のボーンの割り当て |
+| `Vrm10Instance` | VRM-1.0 の機能の入口。`Vrm` 欄で `VRM10Object` を参照し、SpringBone の構成（Springs と ColliderGroups）を持つ。実行時は `Runtime`（`Vrm10Runtime`）から Expression・LookAt・SpringBone などを操作する |
+| `RuntimeGltfInstance`（`UniGLTF`） | 実行時に読み込んだ場合だけ付く。読み込んだリソースを持ち、破棄の窓口になる。Editor で取り込んだ prefab には付かない |
+
+`Vrm10Instance` の Inspector の主な項目は次のとおりです。
+
+| 項目 | 内容 |
+|------|------|
+| `Vrm` | `VRM10Object` |
+| `Update Type` | 実行時の更新のタイミング（`None`・`Update`・`LateUpdate`。初期値は `LateUpdate`） |
+| `Draw Look At Gizmo`、`Look At Target`、`Look At Target Type` | 視線の設定（[LookAt の設定](/univrm1/vrm1_tutorial/lookat/)） |
+| `SpringBone` の `Springs`・`ColliderGroups` ボタン | 揺れ物の設定画面を開く（[SpringBone の設定](/univrm1/vrm1_tutorial/springbone/)） |
+
+`Vrm` が空のときは、`Create new VRM10Object and default Expressions. select target folder` ボタンで、新しい `VRM10Object` とプリセットの Expression を作れます。
+
+### 設定の置き場所
+
+| 設定 | 置き場所 |
+|------|---------|
+| Meta、Expression、LookAt、FirstPerson | `VRM10Object` アセット（このページの [VRM10Object](#vrm10object)） |
+| Humanoid | ルートの `Animator`・`Humanoid` |
+| SpringBone | 各ノードの `VRM10SpringBoneJoint`・`VRM10SpringBoneCollider`・`VRM10SpringBoneColliderGroup` と、`Vrm10Instance` の SpringBone の構成（[SpringBone の設定](/univrm1/vrm1_tutorial/springbone/)） |
+| Constraint | 各ノードの Constraint コンポーネント（[Constraint の設定](/univrm1/vrm1_tutorial/constraint/)） |
+
+SpringBone・Constraint・Humanoid はヒエラルキー上のオブジェクトを参照するため、アセットの `VRM10Object` ではなく、prefab 上のコンポーネントとして持ちます。
+
+### 旧版の名前
+
+以前のこのページや画像に出てくる名前と、v0.131.5 の名前の対応です。
+
+| 旧版 | v0.131.5 |
+|------|----------|
+| `VrmController`（`VRM10Controller`） | `Vrm10Instance` |
+| `VrmObject` | `VRM10Object` |
+| `VrmSpringBone` | `VRM10SpringBoneJoint` など（上記）と、`Vrm10Instance` の SpringBone の構成 |
+| `VrmConstraint` | `Vrm10RollConstraint`・`Vrm10AimConstraint`・`Vrm10RotationConstraint` |
+| `RuntimeInstance` | `RuntimeGltfInstance` |
+| `XXX.vrm_assets` | `XXX.vrm1.Assets` など（上記） |

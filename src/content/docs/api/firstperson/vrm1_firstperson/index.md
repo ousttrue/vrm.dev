@@ -6,7 +6,7 @@ VRM-1.0 のモデルを VR アバターとして使うときに、一人称視�
 ヘッドマウントディスプレイ（HMD）のカメラ（一人称）と、それ以外のカメラ（三人称）で、メッシュの見え方をレイヤーで切り替えます。
 
 - 各 Renderer の設定（`auto` / `both` / `firstPersonOnly` / `thirdPersonOnly`）の意味：[視線と一人称](/vrm1/lookat_firstperson/)
-- 設定ごとの表示の一覧：[FirstPerson と Renderer の可視制御](/api/firstperson/first_person/)
+- 設定ごとの表示の一覧：[自分と他人のアバターでの見え方](#自分と他人のアバターでの見え方)
 - モデルへの設定のしかた（UniVRM の Inspector）：[FirstPerson の設定](/univrm1/vrm1_tutorial/firstperson/)
 - VRM-0.x（旧版）の `VRMFirstPerson` を使う場合：[`vrm-0.x` VRMFirstPersonの使い方](/api/firstperson/)
 
@@ -135,6 +135,31 @@ VRM10FirstPersonSample の `VRM10RuntimeLoader.LoadAsync` も同じ手順です�
 
 - 頭を取り除いたメッシュの GameObject は、元の Renderer の子として作られます。モデルの GameObject を破棄すれば一緒に破棄されます。
 - 作った Mesh は `RuntimeGltfInstance` のリソースに追加されます。`RuntimeGltfInstance.Dispose()` でモデルを破棄すると、Mesh も破棄されます。
+
+## 自分と他人のアバターでの見え方
+
+`SetupAsync` の `isSelf` で、自分のアバター（`true`、既定）か、自分以外のアバター（`false`）かを指定します。
+FirstPerson の設定とカメラの組み合わせによって、次のように見え方が決まります。
+
+- FP Camera：HMD と連動するカメラ
+- TP Camera：それ以外のすべてのカメラ
+
+| isSelf | FirstPerson設定 | FP Camera | TP Camera | レイヤーによる可視制御例                   |
+| ------ | --------------- | --------- | --------- | ------------------------------------------ |
+| true   | FirstPersonOnly | ✅        | ❌        | FIRSTPERSON                                |
+| true   | ThirdPersonOnly | ❌        | ✅        | THIRDPERSON                                |
+| true   | Both            | ✅        | ✅        | default                                    |
+| true   | Auto            | -         | -         | 元のメッシュを ThirdPersonOnly、頭を除いたコピーを FirstPersonOnly に分ける |
+| false  | FirstPersonOnly | ❌        | ❌        | 完全に描画されない。Rendererの描画を止める |
+| false  | ThirdPersonOnly | ✅        | ✅        | default                                    |
+| false  | Both            | ✅        | ✅        | default                                    |
+| false  | Auto            | ✅        | ✅        | default。Both と同じ扱いで、メッシュ分割など特別な処理はしない |
+
+- 自分のアバターで `auto` の SkinnedMeshRenderer から頭を除いたメッシュを作れなかった場合は、`both` と同じ扱いになります。
+- 自分のアバターで `auto` の MeshRenderer は、頭ボーンの下にあれば ThirdPersonOnly のレイヤーになり、それ以外は変更しません（両方のカメラに映ります）。
+- 自分以外のアバターでは、`firstPersonOnly` の Renderer を無効にし、ほかは何もしません。
+
+（UniVRM v0.131.5 の `VRM10ObjectFirstPerson.SetupAsync`・`SetupSelfRendererAsync` と照合）
 
 ## サンプル
 

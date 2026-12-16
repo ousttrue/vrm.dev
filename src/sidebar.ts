@@ -94,7 +94,6 @@ export const sections: Section[] = [
         link: '/univrm1/migrate_vrm0/',
         items: ['/univrm1/migrate_vrm0/feature/', '/univrm1/migrate_vrm0/migrate_editor/'],
       },
-      '/univrm1/prefab/',
     ],
   },
   {
@@ -160,7 +159,7 @@ export const sections: Section[] = [
     items: [
       '/vrm/vrm_development/',
       '/api/api_update/',
-      { label: l('プロジェクト', 'Project'), items: ['/api/project/packages/', '/api/project/include_shaders/'] },
+      { label: l('プロジェクト', 'Project'), items: ['/api/project/include_shaders/'] },
       {
         label: l('サンプル', 'Sample'),
         link: '/api/sample/',
@@ -234,7 +233,7 @@ export const sections: Section[] = [
       },
       {
         label: l('FirstPerson', 'FirstPerson'),
-        items: ['/api/firstperson/first_person/', '/api/firstperson/vrm1_firstperson/', '/api/firstperson/'],
+        items: ['/api/firstperson/vrm1_firstperson/', '/api/firstperson/'],
       },
       {
         label: l('SpringBone', 'SpringBone'),
@@ -242,7 +241,7 @@ export const sections: Section[] = [
           {
             label: l('vrm-1.0', 'vrm-1.0'),
             link: '/api/springbone/vrm1/',
-            items: ['/api/springbone/vrm1/IVrm10SpringBoneRuntime/', '/api/springbone/vrm1/VRMC_springBone_extended_collider/'],
+            items: ['/api/springbone/vrm1/IVrm10SpringBoneRuntime/'],
           },
           {
             label: l('vrm-0.x', 'vrm-0.x'),

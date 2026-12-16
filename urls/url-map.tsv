@@ -7,7 +7,7 @@ old	action	new	source	title	note
 /api/editor-import/scripted_importer/	page	/api/editor-import/scripted_importer/	docs/api/editor-import/scripted_importer.md		
 /api/editor-import/vrm0x/	page	/api/editor-import/vrm0x/	docs/api/editor-import/vrm0x.md		
 /api/firstperson/	page	/api/firstperson/	docs/api/firstperson/firstperson.md		
-/api/firstperson/first_person/	page	/api/firstperson/first_person/	docs/api/firstperson/first_person.md		
+/api/firstperson/first_person/	redirect	/api/firstperson/vrm1_firstperson/#自分と他人のアバターでの見え方			vrm-1.0 FirstPerson のページに統合
 /api/firstperson/vrm1_firstperson/	page	/api/firstperson/vrm1_firstperson/	docs/api/firstperson/vrm1_firstperson.md		
 /api/gltf/0_36_update/	page	/api/gltf/0_36_update/	docs/api/gltf/0_36_update.md		
 /api/gltf/how_to_impl_extension/	page	/api/gltf/how_to_impl_extension/	docs/api/gltf/how_to_impl_extension.md		
@@ -29,7 +29,7 @@ old	action	new	source	title	note
 /api/material/urp/	page	/api/material/urp/	docs/api/material/urp.md		
 /api/mesh/bake/	page	/api/mesh/bake/	docs/api/mesh/bake.md		
 /api/project/include_shaders/	page	/api/project/include_shaders/	docs/api/project/include_shaders.md		
-/api/project/packages/	page	/api/project/packages/	docs/api/project/packages.md		
+/api/project/packages/	redirect	/univrm1/install/#必要なパッケージ			Install のページに統合
 /api/runtime-import/	page	/api/runtime-import/	docs/api/runtime-import/index.md		
 /api/runtime-import/UniGLTF_GltfData/	page	/api/runtime-import/UniGLTF_GltfData/	docs/api/runtime-import/UniGLTF_GltfData.md		
 /api/runtime-import/UniGLTF_GltfUtility/	page	/api/runtime-import/UniGLTF_GltfUtility/	docs/api/runtime-import/UniGLTF_GltfUtility.md		
@@ -60,7 +60,7 @@ old	action	new	source	title	note
 /api/springbone/vrm0/jobs/	page	/api/springbone/vrm0/jobs/	docs/api/springbone/vrm0/jobs.md		
 /api/springbone/vrm1/	page	/api/springbone/vrm1/	docs/api/springbone/vrm1/index.md		
 /api/springbone/vrm1/IVrm10SpringBoneRuntime/	page	/api/springbone/vrm1/IVrm10SpringBoneRuntime/	docs/api/springbone/vrm1/IVrm10SpringBoneRuntime.md		
-/api/springbone/vrm1/VRMC_springBone_extended_collider/	page	/api/springbone/vrm1/VRMC_springBone_extended_collider/	docs/api/springbone/vrm1/VRMC_springBone_extended_collider.md		
+/api/springbone/vrm1/VRMC_springBone_extended_collider/	redirect	/vrm1/springbone/extended_collider/			VRMC_springBone_extended_collider の解説ページに統合
 /blog/	redirect	/			blog は移行しない
 /blog/2024/01/01/contributing/	redirect	/			blog は移行しない
 /blog/2024/01/02/translation/	redirect	/			blog は移行しない
@@ -115,7 +115,7 @@ old	action	new	source	title	note
 /en/api/editor-import/scripted_importer/	redirect	/api/editor-import/scripted_importer/			英語版。英訳を始めるまで日本語ページへ転送
 /en/api/editor-import/vrm0x/	redirect	/api/editor-import/vrm0x/			英語版。英訳を始めるまで日本語ページへ転送
 /en/api/firstperson/	redirect	/api/firstperson/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/firstperson/first_person/	redirect	/api/firstperson/first_person/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/firstperson/first_person/	redirect	/api/firstperson/vrm1_firstperson/#自分と他人のアバターでの見え方			英語版。英訳を始めるまで日本語ページへ転送
 /en/api/firstperson/vrm1_firstperson/	redirect	/api/firstperson/vrm1_firstperson/			英語版。英訳を始めるまで日本語ページへ転送
 /en/api/gltf/0_36_update/	redirect	/api/gltf/0_36_update/			英語版。英訳を始めるまで日本語ページへ転送
 /en/api/gltf/how_to_impl_extension/	redirect	/api/gltf/how_to_impl_extension/			英語版。英訳を始めるまで日本語ページへ転送
@@ -137,7 +137,7 @@ old	action	new	source	title	note
 /en/api/material/urp/	redirect	/api/material/urp/			英語版。英訳を始めるまで日本語ページへ転送
 /en/api/mesh/bake/	redirect	/api/mesh/bake/			英語版。英訳を始めるまで日本語ページへ転送
 /en/api/project/include_shaders/	redirect	/api/project/include_shaders/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/project/packages/	redirect	/api/project/packages/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/project/packages/	redirect	/univrm1/install/#必要なパッケージ			英語版。英訳を始めるまで日本語ページへ転送
 /en/api/runtime-import/	redirect	/api/runtime-import/			英語版。英訳を始めるまで日本語ページへ転送
 /en/api/runtime-import/UniGLTF_GltfData/	redirect	/api/runtime-import/UniGLTF_GltfData/			英語版。英訳を始めるまで日本語ページへ転送
 /en/api/runtime-import/UniGLTF_GltfUtility/	redirect	/api/runtime-import/UniGLTF_GltfUtility/			英語版。英訳を始めるまで日本語ページへ転送
@@ -168,7 +168,7 @@ old	action	new	source	title	note
 /en/api/springbone/vrm0/jobs/	redirect	/api/springbone/vrm0/jobs/			英語版。英訳を始めるまで日本語ページへ転送
 /en/api/springbone/vrm1/	redirect	/api/springbone/vrm1/			英語版。英訳を始めるまで日本語ページへ転送
 /en/api/springbone/vrm1/IVrm10SpringBoneRuntime/	redirect	/api/springbone/vrm1/IVrm10SpringBoneRuntime/			英語版。英訳を始めるまで日本語ページへ転送
-/en/api/springbone/vrm1/VRMC_springBone_extended_collider/	redirect	/api/springbone/vrm1/VRMC_springBone_extended_collider/			英語版。英訳を始めるまで日本語ページへ転送
+/en/api/springbone/vrm1/VRMC_springBone_extended_collider/	redirect	/vrm1/springbone/extended_collider/			英語版。英訳を始めるまで日本語ページへ転送
 /en/blog/	redirect	/			英語版の blog
 /en/blog/2024/01/01/contributing/	redirect	/			英語版の blog
 /en/blog/2024/01/02/translation/	redirect	/			英語版の blog
@@ -377,7 +377,7 @@ old	action	new	source	title	note
 /en/univrm1/migrate_vrm0/	redirect	/univrm1/migrate_vrm0/			英語版。英訳を始めるまで日本語ページへ転送
 /en/univrm1/migrate_vrm0/feature/	redirect	/univrm1/migrate_vrm0/feature/			英語版。英訳を始めるまで日本語ページへ転送
 /en/univrm1/migrate_vrm0/migrate_editor/	redirect	/univrm1/migrate_vrm0/migrate_editor/			英語版。英訳を始めるまで日本語ページへ転送
-/en/univrm1/prefab/	redirect	/univrm1/prefab/			英語版。英訳を始めるまで日本語ページへ転送
+/en/univrm1/prefab/	redirect	/univrm1/vrm1_tutorial/vrm_object/#prefab-の構成			英語版。英訳を始めるまで日本語ページへ転送
 /en/univrm1/vrm1_tutorial/	redirect	/univrm1/vrm1_tutorial/			英語版。英訳を始めるまで日本語ページへ転送
 /en/univrm1/vrm1_tutorial/constraint/	redirect	/univrm1/vrm1_tutorial/constraint/			英語版。英訳を始めるまで日本語ページへ転送
 /en/univrm1/vrm1_tutorial/expression/	redirect	/univrm1/vrm1_tutorial/expression/			英語版。英訳を始めるまで日本語ページへ転送
@@ -629,7 +629,7 @@ old	action	new	source	title	note
 /univrm1/migrate_vrm0/	page	/univrm1/migrate_vrm0/	docs/univrm1/migrate_vrm0/index.md		
 /univrm1/migrate_vrm0/feature/	page	/univrm1/migrate_vrm0/feature/	docs/univrm1/migrate_vrm0/feature.md		
 /univrm1/migrate_vrm0/migrate_editor/	page	/univrm1/migrate_vrm0/migrate_editor/	docs/univrm1/migrate_vrm0/migrate_editor.md		
-/univrm1/prefab/	page	/univrm1/prefab/	docs/univrm1/prefab.md	Prefab の構成	
+/univrm1/prefab/	redirect	/univrm1/vrm1_tutorial/vrm_object/#prefab-の構成			取り込んだ VRM の構成と Extract のページに統合
 /univrm1/vrm1_tutorial/	page	/univrm1/vrm1_tutorial/	docs/univrm1/vrm1_tutorial/index.md		
 /univrm1/vrm1_tutorial/constraint/	page	/univrm1/vrm1_tutorial/constraint/	docs/univrm1/vrm1_tutorial/constraint.md		
 /univrm1/vrm1_tutorial/expression/	page	/univrm1/vrm1_tutorial/expression/	docs/univrm1/vrm1_tutorial/expression.md		
