@@ -24,7 +24,7 @@ unitypackage の入手とインポートは [サンプルのインストール](
 ## 用意するファイル
 
 - VRM：VRM-1.0 のファイル。VRM-0.x のファイルも VRM-1.0 に変換して読み込みます（`canLoadVrm0X: true`）。UniVRM のリポジトリにある VRM-0.x のモデル [AliciaSolid_vrm-0.51.vrm](https://github.com/vrm-c/UniVRM/blob/v0.131.5/Tests/Models/Alicia_vrm-0.51/AliciaSolid_vrm-0.51.vrm) も使えます。
-- VRMA：`.vrma` のファイル。VRMA を書き出せるアプリは [VRMA対応アプリ](/vrma/vrma-application/) にあります。BVH があれば、UniVRM のメニュー `VRM1` → `Experimental` → `Convert BVH to VRM-Animation...` で VRMA に変換できます（[VRM-Animation export](/vrma/univrm-vrma/vrma-export/)）。
+- VRMA：`.vrma` のファイル。VRMA を書き出せるアプリは [VRMA対応アプリ](/showcase/?flags=2) にあります。BVH があれば、UniVRM のメニュー `VRM1` → `Experimental` → `Convert BVH to VRM-Animation...` で VRMA に変換できます（[VRM-Animation export](/vrma/univrm-vrma/vrma-export/)）。
 
 ## 使い方
 

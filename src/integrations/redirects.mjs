@@ -60,7 +60,8 @@ export default function redirects(options = {}) {
         const errors = [];
         for (const { old, new: target } of readRedirects(mapFile)) {
           if (!target) { errors.push(`${old}: redirect without target`); continue; }
-          if (!/^https?:\/\//.test(target) && !fs.existsSync(fileOf(target))) {
+          // 転送先にはクエリや # を付けてよい（例 /showcase/?flags=2）。存在の確認はパスの部分だけで行う
+          if (!/^https?:\/\//.test(target) && !fs.existsSync(fileOf(target.split(/[?#]/)[0]))) {
             errors.push(`${old}: target ${target} does not exist`);
             continue;
           }

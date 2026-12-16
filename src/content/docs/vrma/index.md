@@ -62,7 +62,7 @@ VRM アニメーション（VRM Animation、VRMA）は、VRM で定義された�
 ## 正式版のファイルの見分け方
 
 - 正式版（1.0）のファイルは、glTF のルートの `extensions.VRMC_vrm_animation.specVersion` が `"1.0"` です。
-- 仕様の策定中に、draft 版の仕様に対応したアプリケーションがありました（[VRMA対応アプリ](/vrma/vrma-application/)）。draft 版に対応したアプリケーションでは、正式版と動作が異なる場合があります。
+- 仕様の策定中に、draft 版の仕様に対応したアプリケーションがありました（[VRMA対応アプリ](/showcase/?flags=2)）。draft 版に対応したアプリケーションでは、正式版と動作が異なる場合があります。
 - 正式仕様は拡張子を定めていません。UniVRM（v0.131.5 のソースで確認）は `.vrma` を使い、glb 形式で書き出します。
 
 ## モデルとの互換性
@@ -115,7 +115,7 @@ UniVRM の VRM-1.0（`com.vrmc.vrm`）が VRM アニメーションに対応し�
 | BVH などから `.vrma` を作る | [VRM-Animation export](/vrma/univrm-vrma/vrma-export/) |
 | サンプルを見る | [SimpleVrma](/api/sample/vrm10/SimpleVrma/) |
 
-対応しているアプリケーションは [VRMA対応アプリ](/vrma/vrma-application/) を参照してください。
+対応しているアプリケーションは [VRMA対応アプリ（ShowCase の絞り込み）](/showcase/?flags=2) を参照してください。
 
 ## 仕様
 

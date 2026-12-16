@@ -39,7 +39,7 @@ async function load(url) {
     await sleep(100);
     return res.ok ? await res.text() : null;
   }
-  const p = decodeURI(url);
+  const p = decodeURI(url.split(/[?#]/)[0]); // dist ではクエリと # を無視してファイルを探す
   const file = path.join(base, p.endsWith('/') ? p + 'index.html' : p);
   return fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
 }

@@ -25,6 +25,7 @@ VRM の公式ドキュメントサイト vrm.dev を、Docusaurus から Astro �
 - リリースノートは移行しない。GitHub Releases へのリンクに切り替え、旧リリースノートの URL は対応する GitHub Releases のページへリダイレクトする。
 - ShowCase は掲載内容を完全に引き継ぐ（機能ではなく内容）。旧 `src/data/users.ts`・`tags.ts`・`platforms.ts` を `scripts/convert-showcase.mjs` で `src/data/showcase/*.json` に移し、画面は Astro のページ（`src/pages/showcase.astro`）＋Vue（`src/components/showcase/ShowCase.vue`）で作り直した。移行時点で 186 件（以前の「178 件」は数え間違い。公開中の旧ページも 186 件）。変換スクリプトは旧データとの突き合わせもする。旧ページとはタイトルと表示順が全件一致することを確認済み。
 - ShowCase のデータはタグ・プラットフォームを名前の配列で持つ。旧サイトのクエリ（`?flags=<数値>`、`?operator=AND`、`?name=`、`?platform=<数値>`）はそのまま使える（`src/data/showcase/flags.ts`）。説明文の Markdown は、インラインコード・リンク・改行・箇条書きだけを自前で HTML にする。
+- VRMA 対応アプリの一覧ページ（旧 `/vrma/vrma-application/`）は廃止し、ShowCase の「Vrmアニメーション」タグの絞り込み（`/showcase/?flags=2`）へ転送する。URL 対応表の転送先にはクエリを付けてよい。
 - 英語版：既存の英訳は使わない。日本語版の完成後に改めて翻訳する。ただしディレクトリと設定は最初から英語版を置ける形にする。
 
 ## ディレクトリと多言語

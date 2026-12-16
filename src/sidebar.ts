@@ -59,7 +59,8 @@ export const sections: Section[] = [
         items: [
           '/vrma/univrm-vrma/vrma-import/',
           '/vrma/univrm-vrma/vrma-export/',
-          '/vrma/vrma-application/',
+          // VRMA 対応アプリの一覧は ShowCase の「Vrmアニメーション」タグ（flags=2）の絞り込みに統合した
+          { label: l('VRMA対応アプリ', 'VRMA applications'), href: '/showcase/?flags=2' },
           '/vrma/openxr/',
         ],
       },

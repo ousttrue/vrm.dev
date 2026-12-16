@@ -422,7 +422,7 @@ old	action	new	source	title	note
 /en/vrma/openxr/	redirect	/vrma/openxr/			英語版。英訳を始めるまで日本語ページへ転送
 /en/vrma/univrm-vrma/vrma-export/	redirect	/vrma/univrm-vrma/vrma-export/			英語版。英訳を始めるまで日本語ページへ転送
 /en/vrma/univrm-vrma/vrma-import/	redirect	/vrma/univrm-vrma/vrma-import/			英語版。英訳を始めるまで日本語ページへ転送
-/en/vrma/vrma-application/	redirect	/vrma/vrma-application/			英語版。英訳を始めるまで日本語ページへ転送
+/en/vrma/vrma-application/	redirect	/showcase/?flags=2			英語版。VRMA 対応アプリは ShowCase の絞り込みに統合
 /gltf/	page	/gltf/	docs/gltf/index.md		
 /gltf/animation_exporter/	page	/gltf/animation_exporter/	docs/gltf/animation_exporter.md		
 /gltf/emission_glow/	page	/gltf/emission_glow/	docs/gltf/emission_glow.md		
@@ -673,4 +673,4 @@ old	action	new	source	title	note
 /vrma/openxr/	page	/vrma/openxr/	docs/vrma/openxr.md		
 /vrma/univrm-vrma/vrma-export/	page	/vrma/univrm-vrma/vrma-export/	docs/vrma/univrm-vrma/vrma-export.md		
 /vrma/univrm-vrma/vrma-import/	page	/vrma/univrm-vrma/vrma-import/	docs/vrma/univrm-vrma/vrma-import.md		
-/vrma/vrma-application/	page	/vrma/vrma-application/	docs/vrma/vrma-application.md		
+/vrma/vrma-application/	redirect	/showcase/?flags=2			VRMA 対応アプリの一覧は ShowCase の「Vrmアニメーション」タグの絞り込みに統合

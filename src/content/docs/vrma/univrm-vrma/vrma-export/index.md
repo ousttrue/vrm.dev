@@ -196,4 +196,4 @@ public static class BvhToVrmaExample
 
 - [VRM Animation](/vrma/)：形式の概要と、モデルとの互換性
 - [VRM-Animation import](/vrma/univrm-vrma/vrma-import/)
-- [VRMA対応アプリ](/vrma/vrma-application/)：ほかの変換ツール（bvh2vrma など）
+- [VRMA対応アプリ](/showcase/?flags=2)：ほかの変換ツール（bvh2vrma など）
